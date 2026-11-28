@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Version : 1.8 -->
+<!-- Version : 1.9 -->
 <html lang="fr">
 <head>
   <meta name="robots" content="noindex, nofollow">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="axiomes.css" />
   <link rel="stylesheet" href="presentation-page.css" />
   <link rel="stylesheet" href="evaluations.css" />
+  <link rel="stylesheet" href="pratiquer.css" />
 </head>
 
 
@@ -36,13 +37,12 @@
       <a href="#" data-nav="msc" onclick="setApp('mathsite'); loadMscPage()">MSC</a>
       <a href="#" data-nav="etudes" onclick="loadEtudes()">Études</a>
       <a href="#" data-nav="tableau" onclick="setApp('mathsite'); loadCorrespondanceTable()">Correspondances</a>
-      <a href="#" data-nav="exos-fondamentaux" onclick="setApp('mathsite'); loadExosFondamentauxHome()">Exercices</a>
-      <a href="#" data-nav="evaluations" onclick="setApp('mathsite'); loadEvaluationsPage()">Évaluations</a>
+      <!-- DM (Devoirs de Maison) : ouvre la page « Pratiquer » (pratiquer.js) qui regroupe Exercices,
+           Évaluations, Concours et les préparations -->
+      <a href="#" data-nav="dm" onclick="setApp('mathsite'); loadPratiquer('exercices')">DM (Devoirs de Maison)</a>
       <a href="#" data-nav="banque-images" onclick="setApp('mathsite'); loadBanqueImages()">Banque d'images</a>
       <a href="#" data-nav="axiomes" onclick="setApp('mathsite'); loadAxiomesPage()">Axiomes</a>
       <a href="#" data-nav="formules" class="nav-link-formules" onclick="loadSpecialisation()">Spécialisation</a>
-      <!-- Concours : la page des archives FFJM s'ouvre dans un nouvel onglet -->
-      <a href="concours.html" target="_blank" rel="noopener" data-nav="concours">Concours</a>
       <!-- Recherche : une loupe qui ouvre (et referme) la barre de recherche -->
       <div class="nav-search" id="nav-search">
         <button type="button" id="search-toggle" class="search-toggle" onclick="toggleSearchBar()" aria-controls="global-search" aria-expanded="false" aria-label="Rechercher" title="Rechercher">
@@ -132,6 +132,9 @@
   <script src="evaluations.js"></script>
   <!-- Anti-robot Cloudflare Turnstile des formulaires (rendu à la demande par evaluations.js) -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evalTurnstilePret" async defer></script>
+  <!-- Page « Pratiquer » (item DM du menu) : après exercices.js et evaluations.js, avant nav-history.js -->
+  <script src="pratiquer.js"></script>
+  <script src="examen-ffjm.js"></script>
   <!-- Historique de navigation du bouton « Retour » (accroche les fonctions chargées ci-dessus : à charger APRÈS msc.js, donc tout à la fin) -->
   <script src="nav-history.js"></script>
 <script src="famzak-progres.js" data-site="mathsite"></script>

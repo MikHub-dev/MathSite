@@ -1,0 +1,102 @@
+/* Version : 1.0 — page « Pratiquer » (pratiquer.js) */
+
+/* Hors de Pratiquer, sa barre n'existe pas à l'écran. Dans Pratiquer, elle remplace la barre du
+   site, et le menu de gauche (Niveaux) est masqué : la page prend toute la largeur. */
+#pratiquer-bar { display: none; }
+body.mode-pratiquer #navbar,
+body.mode-pratiquer #sidebar { display: none; }
+body.mode-pratiquer #pratiquer-bar { display: block; }
+body.mode-pratiquer #layout { height: calc(100vh - 112px); }
+
+#pratiquer-bar {
+  background: #1a1d24;
+  border-bottom: 1px solid #2a2d35;
+  padding: 10px 24px 0;
+}
+
+.prat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.prat-retours { display: flex; gap: 18px; flex-wrap: wrap; }
+
+.prat-retour {
+  color: #9fb3d6;
+  font-size: .85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.prat-retour:hover { color: #ffffff; }
+
+.prat-titre { display: flex; align-items: baseline; gap: 10px; }
+.prat-titre-main { font-size: 22px; font-weight: 700; color: #7aa2ff; }
+.prat-titre-sous { font-size: 13px; font-style: italic; color: #ff4d4d; }
+
+.prat-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+  margin-top: 8px;
+}
+
+.prat-onglets > a {
+  color: #7aa2ff;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  margin-right: 22px;
+  padding: 8px 0 10px;
+  border-bottom: 2px solid transparent;
+}
+.prat-onglets > a:hover { color: #ffffff; }
+.prat-onglets > a.active { color: #ffffff; border-bottom-color: #7aa2ff; }
+
+/* Barre de recherche : mêmes réglages que #global-search (styles.css) */
+.prat-onglets .nav-search { margin-left: auto; }
+.nav-search:not(.open) #prat-search { display: none; }
+#prat-search {
+  margin-left: 6px;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a2d35;
+  background: #14161c;
+  color: #ffffff;
+  font-weight: 400;
+  font-size: 14px;
+}
+#prat-search::placeholder { color: #ffffff; opacity: 1; }
+
+/* Concours : la page des archives dans un cadre pleine hauteur */
+.prat-concours { display: flex; flex-direction: column; height: 100%; }
+.prat-concours-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.prat-concours-head h1 { margin: 0 0 12px; }
+.prat-lien { color: #9fb3d6; font-size: .9rem; text-decoration: none; }
+.prat-lien:hover { color: #ffffff; }
+.prat-cadre {
+  flex: 1;
+  min-height: 70vh;
+  width: 100%;
+  border: 1px solid #2a2d35;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.prat-vide {
+  border: 1px dashed #2a2d35;
+  border-radius: 10px;
+  padding: 20px;
+  color: #9a9a9a;
+}
+
+@media (max-width: 700px) {
+  #pratiquer-bar { padding: 10px 16px 0; }
+  body.mode-pratiquer #layout { height: auto; min-height: calc(100vh - 150px); }
+  .prat-onglets .nav-search { margin-left: 0; }
+}
