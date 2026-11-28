@@ -1,4 +1,4 @@
-// Version : 1.1
+// Version : 1.2
 // =====================================================================
 // PAGE « PRATIQUER » — ouverte par l'item « DM (Devoirs de Maison) » du menu horizontal.
 //
@@ -22,7 +22,7 @@ const PRATIQUER_ONGLETS = [
   { key: "evaluations", label: "Évaluations", desc: "Les évaluations notées de chaque classe." },
   { key: "concours", label: "Concours", desc: "Les archives du championnat FFJM : sujets, fiches et quiz." },
   { key: "preparations-concours", label: "Préparations aux concours", desc: "L'examen FFJM chronométré : deux sujets par jour, 20 minutes chacun." },
-  { key: "autres-matieres", label: "Préparations aux autres matières", desc: "Les préparations des autres matières." }
+  { key: "autres-matieres", label: "Préparations aux autres matières", desc: "Maths, SVT, Latin : les fiches du cours (Sources) et leurs quiz et exercices (Évaluations)." }
 ];
 
 let pratiquerOnglet = "exercices";
@@ -284,6 +284,26 @@ function construirePratiquerIndex() {
     path: "Préparations aux concours",
     fields: [{ label: "Texte", text: "Examen FFJM 5e et Seconde : deux sujets par jour, 20 minutes chronométrées, correction par Claude, méthodes Claude, Gemini et Copilot, profil de raisonnement." }],
     run: () => loadPratiquer("preparations-concours")
+  });
+
+  // 5) Préparations aux autres matières : fiches (titre + transcription) et évaluations
+  (window.AUTRES_MATIERES_FICHES || []).forEach(f => pratiquerEntree(list, {
+    group: "preparations", label: f.titre, tag: { maths: "Maths", svt: "SVT", latin: "Latin" }[f.matiere] || "Autre", tagClass: "tag-theme",
+    path: "Préparations aux autres matières › Sources",
+    fields: [{ label: "Transcription", text: pratiquerTexte(f.html) }],
+    run: () => loadPreparationsAutresMatieres("sources", f.id)
+  }));
+  ((window.AUTRES_MATIERES_EVALUATIONS || {}).matieres || []).forEach(m => {
+    pratiquerEntree(list, {
+      group: "preparations", label: "Quiz-" + m.nom, tag: m.nom, tagClass: "tag-theme",
+      path: "Préparations aux autres matières › Évaluations", fields: [{ label: "Thème", text: m.titre }],
+      run: () => loadPreparationsAutresMatieres("quiz", m.cle)
+    });
+    pratiquerEntree(list, {
+      group: "preparations", label: "Exercices-" + m.nom, tag: m.nom, tagClass: "tag-theme",
+      path: "Préparations aux autres matières › Évaluations", fields: m.exercices.map(x => ({ label: x.titre, text: pratiquerTexte(x.enonce) })),
+      run: () => loadPreparationsAutresMatieres("exercices", m.cle)
+    });
   });
   return list;
 }
