@@ -1832,7 +1832,7 @@ const HOME_SECTION_CARDS = [
   { icon: "IconeAccueil.png", title: "Présentation du site", desc: "Le mode d'emploi : à quoi sert chaque rubrique et comment naviguer d'un bout à l'autre du site.", onclick: "location.href='carnet-visite-alpha-omega-math.html'" },
   { icon: "IconeEncyclopédie.png", title: "Études", desc: "La bibliothèque Encyclopédie : toutes les fiches, du Collège aux Grandes Écoles, par niveau, classe et chapitre.", onclick: "loadEtudes()", nav: "etudes" },
   { icon: "IconeCorrespondances.png", title: "Correspondances", desc: "Le tableau croisant notions et niveaux.", onclick: "setApp('mathsite'); loadCorrespondanceTable()", nav: "tableau" },
-  { icon: "IconeExercices.png", title: "Exercices", desc: "Des exercices ciblés pour s'entraîner.", onclick: "setApp('mathsite'); loadExosFondamentauxHome()", nav: "exos-fondamentaux" },
+  { icon: "IconeExercices.png", title: "Exercices", desc: "Des exercices ciblés pour s'entraîner.", onclick: "setApp('mathsite'); loadPratiquer('exercices')", nav: "exos-fondamentaux" },
   { icon: "IconeBanque.png", title: "Banque d'images", desc: "Les schémas et illustrations du site.", onclick: "setApp('mathsite'); loadBanqueImages()", nav: "banque-images" },
   { icon: "IconeFormules.png", title: "Spécialisation", desc: "Les formules regroupées par grand chapitre transversal.", onclick: "loadSpecialisation()", nav: "formules" },
   { icon: "IconeTopologie.png", title: "Dictionnaires de Mathématiques\nFR et EN", desc: "Deux références en ligne pour chercher une définition, en français et en anglais.", onclick: "loadDictionnaires()", titleWrap: true }
