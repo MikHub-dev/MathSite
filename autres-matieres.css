@@ -1,0 +1,82 @@
+/* Version : 1.0 — onglet « Préparations aux autres matières » de Pratiquer (autres-matieres.js) */
+
+.am h1 { margin-bottom: 8px; }
+.am-menu { display: flex; gap: 22px; border-bottom: 1px solid #2a2d35; margin: 0 0 18px; }
+.am-menu a { color: #7aa2ff; font-weight: 700; text-decoration: none; padding: 8px 0 10px; border-bottom: 2px solid transparent; }
+.am-menu a:hover { color: #ffffff; }
+.am-menu a.active { color: #ffffff; border-bottom-color: #7aa2ff; }
+
+/* Réponses de l'élève et annotations du professeur */
+.am-eleve { color: #9fc2ff; background: rgba(122, 162, 255, .12); border-radius: 4px; padding: 0 4px; font-style: italic; }
+.am-prof { color: #ff8080; background: rgba(255, 77, 77, .12); border-radius: 4px; padding: 0 4px; font-style: italic; }
+.am-precision { font-style: normal; font-size: .75em; opacity: .75; }
+.am-legende { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: .9rem; }
+
+/* Sources */
+.am-matiere h2 { color: #7aa2ff; margin: 26px 0 10px; }
+.am-fiche { background: #1a1d24; border: 1px solid #2a2d35; border-radius: 10px; margin: 0 0 10px; }
+.am-fiche > summary { display: flex; align-items: center; gap: 14px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.am-fiche > summary::-webkit-details-marker { display: none; }
+.am-fiche > summary::after { content: "▸"; margin-left: auto; color: #9fb3d6; transition: transform .2s; }
+.am-fiche[open] > summary::after { transform: rotate(90deg); }
+.am-fiche > summary img { width: 56px; height: 72px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid #2a2d35; flex: none; }
+.am-fiche-titre { display: flex; flex-direction: column; gap: 2px; font-weight: 700; color: #e6e6e6; }
+.am-liens { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 10px; }
+.am-lien { display: inline-flex; align-items: center; gap: 8px; color: #9fb3d6; text-decoration: none; background: #14161c; border: 1px solid #2a2d35; border-radius: 8px; padding: 6px 10px; font-size: .9rem; word-break: break-all; }
+.am-lien:hover { color: #ffffff; border-color: #7aa2ff; }
+.am-figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; padding: 4px 14px 12px; }
+.am-figures a { text-align: center; color: #9fb3d6; font-size: .8rem; text-decoration: none; }
+.am-figures img { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 4px; }
+.am-fiche > summary img { object-fit: contain; background: #fbfaf6; width: 96px; }
+.am-vignette { width: 56px; height: 72px; border-radius: 6px; background: #14161c; border: 1px solid #2a2d35; display: grid; place-items: center; color: #7aa2ff; font-weight: 700; flex: none; }
+.am-schemas { margin: 0 0 16px; }
+.am-schemas > summary { cursor: pointer; color: #7aa2ff; font-weight: 700; margin-bottom: 8px; }
+.am-schemas .am-figures { padding: 0; }
+.am-transcription { padding: 4px 18px 16px; border-top: 1px solid #2a2d35; line-height: 1.55; }
+.am-transcription h4 { color: #7aa2ff; margin: 18px 0 6px; }
+.am-transcription h5 { margin: 14px 0 4px; }
+.am-transcription table, .am-tab { border-collapse: collapse; margin: 10px 0; font-size: .9rem; }
+.am-transcription th, .am-transcription td, .am-tab th, .am-tab td { border: 1px solid #2a2d35; padding: 6px 8px; vertical-align: top; }
+.am-transcription th, .am-tab th { background: #14161c; }
+.am-transcription a, .am-enonce a, .am-correction a { color: #7aa2ff; word-break: break-all; }
+
+/* Évaluations */
+.am-date { font-size: 1.05rem; margin: 0 0 16px; }
+.am-evals { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.am-eval { background: #1a1d24; border: 1px solid #2a2d35; border-radius: 12px; padding: 16px; }
+.am-eval h2 { margin: 0; color: #7aa2ff; }
+.am-eval-liens { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.am-bouton { display: inline-flex; justify-content: space-between; align-items: baseline; gap: 10px; background: #7aa2ff; color: #0f1116; font-weight: 700; text-decoration: none; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-size: 1rem; font-family: inherit; }
+.am-bouton small { font-weight: 400; opacity: .8; }
+.am-bouton:hover { background: #a8c2ff; }
+.am-bouton-2 { background: #ffd166; }
+.am-bouton-2:hover { background: #ffe199; }
+.am-sources { font-size: .82rem; color: #9a9a9a; margin: 0; }
+.am-sources a { color: #9fb3d6; }
+.am-titre-page { color: #7aa2ff; margin: 14px 0 4px; }
+
+/* Quiz */
+.am-q { border: 1px solid #2a2d35; border-radius: 10px; margin: 0 0 12px; padding: 10px 14px 12px; background: #1a1d24; }
+.am-q legend { font-weight: 700; padding: 0 6px; }
+.am-num { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #7aa2ff; color: #0f1116; margin-right: 6px; font-size: .85rem; }
+.am-q label { display: block; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+.am-q label:hover { background: #14161c; }
+.am-q.am-ok { border-color: #3aa55d; }
+.am-q.am-ko { border-color: #ff4d4d; }
+.am-q label.am-bonne { background: rgba(58, 165, 93, .18); }
+.am-explication { margin-top: 8px; font-size: .92rem; color: #cfd6e4; }
+.am-explication a { color: #9fb3d6; margin-left: 6px; }
+.am-quiz-pied { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 30px; }
+.am-score { font-size: 1.05rem; }
+
+/* Exercices */
+.am-exo { background: #1a1d24; border: 1px solid #2a2d35; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; line-height: 1.55; }
+.am-exo h3 { margin: 0 0 6px; color: #ffd166; }
+.am-correction { margin-top: 10px; border-top: 1px dashed #2a2d35; padding-top: 8px; }
+.am-correction summary { cursor: pointer; color: #7aa2ff; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .am-figures { grid-template-columns: 1fr; padding: 4px 8px 12px; }
+  .am-fiche > summary img { width: 44px; height: 58px; }
+  .am-transcription { padding: 4px 12px 14px; overflow-x: auto; }
+}
