@@ -1,4 +1,4 @@
-// Version : 1.2
+// Version : 1.3
 // =====================================================================
 // PAGE « PRATIQUER » — ouverte par l'item « DM (Devoirs de Maison) » du menu horizontal.
 //
@@ -294,11 +294,12 @@ function construirePratiquerIndex() {
     run: () => loadPreparationsAutresMatieres("sources", f.id)
   }));
   ((window.AUTRES_MATIERES_EVALUATIONS || {}).matieres || []).forEach(m => {
-    pratiquerEntree(list, {
-      group: "preparations", label: "Quiz-" + m.nom, tag: m.nom, tagClass: "tag-theme",
-      path: "Préparations aux autres matières › Évaluations", fields: [{ label: "Thème", text: m.titre }],
-      run: () => loadPreparationsAutresMatieres("quiz", m.cle)
-    });
+    m.quiz.forEach((qz, k) => pratiquerEntree(list, {
+      group: "preparations", label: `Quiz-${m.nom} ${k + 1} : ${qz.titre}`, tag: m.nom, tagClass: "tag-theme",
+      path: "Préparations aux autres matières › Évaluations",
+      fields: [{ label: "Thème", text: m.titre }, { label: "Questions", text: qz.questions.map(q => q.q).join(" ") }],
+      run: () => loadPreparationsAutresMatieres("quiz", `${m.cle}:${k + 1}`)
+    }));
     pratiquerEntree(list, {
       group: "preparations", label: "Exercices-" + m.nom, tag: m.nom, tagClass: "tag-theme",
       path: "Préparations aux autres matières › Évaluations", fields: m.exercices.map(x => ({ label: x.titre, text: pratiquerTexte(x.enonce) })),
