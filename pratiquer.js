@@ -1,4 +1,4 @@
-// Version : 1.3
+// Version : 1.4
 // =====================================================================
 // PAGE « PRATIQUER » — ouverte par l'item « DM (Devoirs de Maison) » du menu horizontal.
 //
@@ -305,6 +305,11 @@ function construirePratiquerIndex() {
       path: "Préparations aux autres matières › Évaluations", fields: m.exercices.map(x => ({ label: x.titre, text: pratiquerTexte(x.enonce) })),
       run: () => loadPreparationsAutresMatieres("exercices", m.cle)
     });
+  });
+  if ((window.AUTRES_MATIERES_EVALUATIONS || {}).matieres) pratiquerEntree(list, {
+    group: "preparations", label: "Mes résultats (quiz et exercices notés)", tag: "Notes", tagClass: "tag-theme",
+    path: "Préparations aux autres matières › Mes résultats", fields: [{ label: "Contenu", text: "notes sur 20, corrections de Claude, points forts, manquements" }],
+    run: () => loadPreparationsAutresMatieres("resultats")
   });
   return list;
 }

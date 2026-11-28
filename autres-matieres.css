@@ -93,3 +93,31 @@
   .am-fiche > summary img { width: 44px; height: 58px; }
   .am-transcription { padding: 4px 12px 14px; overflow-x: auto; }
 }
+/* Zones de réponse, correction de Claude, Mes résultats (v1.2) */
+.am-astuce { color: #a8b0c0; font-size: 0.92em; margin: 0 0 12px; }
+.am-zone-titre { display: block; margin: 12px 0 4px; font-weight: 700; color: #cfd6e4; }
+.am-zone { width: 100%; box-sizing: border-box; background: #0f1116; color: #e8ecf3; border: 1px solid #343846; border-radius: 8px; padding: 8px 10px; font: inherit; line-height: 1.5; resize: vertical; }
+.am-zone:focus { outline: 2px solid #7aa2ff; border-color: transparent; }
+.am-rendre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.am-statut, .am-enregistre { color: #a8b0c0; font-size: 0.92em; }
+.am-enregistre { display: block; margin-top: 4px; }
+.am-retour:not(:empty) { margin-top: 12px; background: #141821; border: 1px solid #2f3a52; border-radius: 10px; padding: 10px 14px; }
+.am-note { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.am-note strong { font-size: 1.6em; color: #ffd166; }
+.am-note span, .am-quand { color: #a8b0c0; font-size: 0.88em; margin: 0; }
+.am-retour h4, .am-res-exo h4 { margin: 10px 0 4px; color: #cfd6e4; }
+.am-forts li::marker { content: "✓  "; color: #5ad19a; }
+.am-manques li::marker { content: "✗  "; color: #ff8a80; }
+.am-detail table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 0.92em; }
+.am-detail td { border-top: 1px solid #2a2d35; padding: 4px 6px; vertical-align: top; }
+.am-detail summary { cursor: pointer; color: #7aa2ff; }
+.am-v-juste td:nth-child(2) { color: #5ad19a; } .am-v-faux td:nth-child(2) { color: #ff8a80; } .am-v-partiel td:nth-child(2) { color: #ffd166; }
+.am-attente { color: #cfd6e4; }
+.am-verrou-corr { margin-top: 10px; color: #8a92a3; font-size: 0.92em; }
+.am-tableau { border-collapse: collapse; width: 100%; font-size: 0.92em; margin-bottom: 12px; display: block; overflow-x: auto; }
+.am-tableau th, .am-tableau td { border-bottom: 1px solid #2a2d35; padding: 6px 8px; text-align: left; vertical-align: top; }
+.am-tableau th { color: #a8b0c0; font-weight: 600; }
+.am-res-exo summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+.am-res-note { color: #ffd166; white-space: nowrap; }
+.am-ma-reponse { white-space: pre-wrap; background: #0f1116; border-radius: 8px; padding: 8px 10px; font: inherit; margin: 0; }
+.am-tableau a { color: #7aa2ff; }
