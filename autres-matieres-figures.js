@@ -3,7 +3,7 @@
 window.AUTRES_MATIERES_FIGURES = [
  {
   "nom": "maths-symetrique-point",
-  "titre": "Symétrique d'un point",
+  "titre": "Symétrique d'un point : le résultat et les 3 étapes au compas",
   "fiche": "maths-1",
   "src": "autres-matieres/svg/maths-symetrique-point.svg"
  },
@@ -20,6 +20,12 @@ window.AUTRES_MATIERES_FIGURES = [
   "src": "autres-matieres/svg/maths-triangle-quadrillage.svg"
  },
  {
+  "nom": "maths-figures-F-F-prime",
+  "titre": "Deux figures F et F' symétriques par rapport à O",
+  "fiche": "maths-1",
+  "src": "autres-matieres/svg/maths-figures-F-F-prime.svg"
+ },
+ {
   "nom": "maths-figures-usuelles",
   "titre": "Centre et axes des figures usuelles",
   "fiche": "maths-1",
@@ -27,7 +33,7 @@ window.AUTRES_MATIERES_FIGURES = [
  },
  {
   "nom": "maths-frise",
-  "titre": "Frise et axes de symétrie",
+  "titre": "Frise : motif élémentaire, symétrie axiale, axes de symétrie",
   "fiche": "maths-1",
   "src": "autres-matieres/svg/maths-frise.svg"
  },
@@ -45,7 +51,7 @@ window.AUTRES_MATIERES_FIGURES = [
  },
  {
   "nom": "svt-appareil-digestif",
-  "titre": "Appareil digestif à légender",
+  "titre": "Le devenir des aliments dans l'appareil digestif (à légender)",
   "fiche": "svt-3",
   "src": "autres-matieres/svg/svt-appareil-digestif.svg"
  },
@@ -80,10 +86,16 @@ window.AUTRES_MATIERES_FIGURES = [
   "src": "autres-matieres/svg/svt-amylase.svg"
  },
  {
-  "nom": "svt-villosite",
-  "titre": "Villosité : passage des nutriments dans le sang",
+  "nom": "svt-villosites-zooms",
+  "titre": "Des intestins aux capillaires : 3 zooms successifs",
   "fiche": "svt-9",
-  "src": "autres-matieres/svg/svt-villosite.svg"
+  "src": "autres-matieres/svg/svt-villosites-zooms.svg"
+ },
+ {
+  "nom": "svt-villosite-passage-sang",
+  "titre": "Passage des nutriments dans le sang au niveau d'une villosité",
+  "fiche": "svt-9",
+  "src": "autres-matieres/svg/svt-villosite-passage-sang.svg"
  },
  {
   "nom": "svt-modelisation-intestin",

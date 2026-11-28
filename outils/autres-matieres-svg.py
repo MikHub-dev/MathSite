@@ -13,6 +13,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "autres-matieres" / "svg"
 
 ENCRE, BLEU, ROUGE, VERT, GRIS, PAPIER = "#1f2633", "#2f6fdb", "#d6453d", "#2e9b57", "#8a93a6", "#fbfaf6"
+VIOLET = "#8a4fc7"
 STYLE = f"""<style>
   text {{ font-family: Inter, Arial, sans-serif; font-size: 14px; fill: {ENCRE}; }}
   .t {{ font-size: 16px; font-weight: 700; }}
@@ -70,16 +71,46 @@ def ecrire(nom, titre, fiche, contenu):
 # ---------------------------------------------------------------- MATHS
 def maths():
     # 1. Symétrique d'un point : O milieu de [AA'], codage, construction au compas
-    A, O = (90, 200), (300, 200)
+    A, O = (120, 110), (450, 110)
     A2 = sym(O, A)
-    c = txt(300, 34, "Symétrique d'un point par rapport à un point", "t")
+    c = txt(450, 34, "Symétrique d'un point par rapport à un point", "t")
     c += f'<path d="M{A[0]} {A[1]} L{A2[0]} {A2[1]}" class="trait"/>'
-    c += f'<path d="M505 156 A210 210 0 0 1 505 244" class="pointille"/>' + txt(490, 150, "arc de compas (rayon OA)", "p", ancre="end")
     c += codage(*A, *O, 2) + codage(*O, *A2, 2)
-    c += croix(*A, "A", -6, -14, ancre="end") + croix(*O, "O", 0, -16, couleur=BLEU, ancre="middle") + croix(*A2, "A'", 6, -14)
-    c += txt(300, 270, "O est le milieu du segment [AA'] : OA = OA' (même codage).")
-    c += txt(300, 296, "Méthode : tracer la demi-droite [AO), puis reporter la longueur AO au compas à partir de O.", "p")
-    ecrire("maths-symetrique-point", "Symétrique d'un point", "maths-1", svg(600, 320, c, "Symétrique d'un point"))
+    c += croix(*A, "A", 0, 28, ancre="middle") + croix(*O, "O", 0, 28, couleur=BLEU, ancre="middle") + croix(*A2, "A'", 0, 28, ancre="middle")
+    c += txt(450, 168, "A' est le symétrique de A par rapport à O : O est le milieu de [AA'].")
+    c += '<path d="M40 190 H860 M310 210 V470 M590 210 V470" stroke="#d9dce3" stroke-width="2"/>'
+
+    def compas(o, p, pointille=False, haut=95):
+        """Compas ouvert : pointe sèche en o, mine en p, tête au-dessus du milieu."""
+        mx, my = (o[0] + p[0]) / 2, (o[1] + p[1]) / 2
+        d = math.hypot(p[0] - o[0], p[1] - o[1])
+        nx, ny = -(p[1] - o[1]) / d, (p[0] - o[0]) / d
+        if ny > 0:
+            nx, ny = -nx, -ny
+        t = (mx + nx * haut, my + ny * haut)
+        st = f'stroke="{GRIS if pointille else ENCRE}" stroke-width="7" stroke-linecap="round"' + (' stroke-dasharray="3 6"' if pointille else "")
+        return (f'<path d="M{t[0]:.0f} {t[1]:.0f} L{o[0]} {o[1]} M{t[0]:.0f} {t[1]:.0f} L{p[0]:.0f} {p[1]:.0f}" fill="none" {st} opacity=".75"/>'
+                f'<rect x="{t[0]-9:.0f}" y="{t[1]-22:.0f}" width="18" height="22" rx="4" fill="#fff" stroke="{GRIS if pointille else ENCRE}" stroke-width="2"/>')
+    # Étape 1 : la demi-droite [AO)
+    a, o = (60, 400), (190, 340)
+    fin = (300, 289)
+    c += txt(170, 232, "Étape 1", "t") + txt(170, 252, "Tracer la demi-droite [AO).", "p")
+    c += f'<path d="M{a[0]} {a[1]} L{fin[0]} {fin[1]}" class="trait"/>' + croix(*a, "A", 0, 26, ancre="middle") + croix(*o, "O", 0, 28, couleur=BLEU, ancre="middle")
+    # Étape 2 : pointe du compas en O, écartement OA
+    o, a = (430, 400), (550, 345)
+    c += txt(450, 232, "Étape 2", "t") + txt(450, 252, "Pointe du compas en O, mine sur A :", "p") + txt(450, 268, "le compas « prend » la longueur OA.", "p")
+    c += f'<path d="M{o[0]+(o[0]-a[0])*.75:.0f} {o[1]+(o[1]-a[1])*.75:.0f} L{a[0]} {a[1]}" class="fin"/>' + compas(o, a, haut=70)
+    c += croix(*o, "O", 0, 28, couleur=BLEU, ancre="middle") + croix(*a, "A", 14, 8)
+    # Étape 3 : on reporte la longueur de l'autre côté de O
+    o = (750, 380); a = (850, 334); a2 = sym(o, a)
+    c += txt(730, 232, "Étape 3", "t") + txt(730, 252, "Sans changer l'écartement, reporter OA", "p") + txt(730, 268, "de l'autre côté de O : on obtient A'.", "p")
+    c += f'<path d="M{a2[0]-10} {a2[1]+5} L{a[0]} {a[1]}" class="fin"/>'
+    c += compas(o, a, pointille=True, haut=70) + compas(o, a2, haut=70)
+    c += f'<path d="M{a2[0]-14} {a2[1]-26} Q{a2[0]-22} {a2[1]} {a2[0]-12} {a2[1]+24}" class="pointille" style="stroke:{ROUGE}"/>'
+    c += croix(*a, "A", 10, 22) + croix(*o, "O", 0, 30, couleur=BLEU, ancre="middle") + croix(*a2, "A'", -4, 30, couleur=ROUGE, ancre="middle")
+    c += codage(*a, *o, 2) + codage(*o, *a2, 2)
+    c += txt(450, 494, "Les compas en pointillé gris : la position précédente (étape 2) ; le trait rouge : l'arc qui coupe la demi-droite en A'.", "p")
+    ecrire("maths-symetrique-point", "Symétrique d'un point : le résultat et les 3 étapes au compas", "maths-1", svg(900, 515, c, "Symétrique d'un point"))
 
     # 2. Droite, segment, cercle et leurs symétriques
     c = txt(450, 32, "Symétriques d'une droite, d'un segment et d'un cercle par rapport à O", "t")
@@ -129,6 +160,29 @@ def maths():
     c += txt(270, 400, "Même forme, mêmes longueurs, mêmes angles ; chaque côté est parallèle à son image.", "p")
     ecrire("maths-triangle-quadrillage", "Triangle et son symétrique sur quadrillage", "maths-1", svg(540, 420, c, "Triangle et son symétrique"))
 
+    # 3 bis. Deuxième exemple de la fiche : deux figures F et F' symétriques par rapport à O
+    O = (450, 215)
+    F = {"Z": (120, 70), "R": (310, 105), "S": (280, 200), "M": (95, 225)}
+    creux = (215, 150)
+    F2 = {k + "'": sym(O, p) for k, p in F.items()}
+    creux2 = sym(O, creux)
+    poly = lambda d, cr: " ".join(f"{x},{y}" for x, y in [d[k] for k in list(d)[:3]] + [list(d.values())[3], cr])
+    c = txt(450, 34, "Deux figures F et F' symétriques par rapport au point O", "t")
+    c += f'<polygon points="{poly(F, creux)}" fill="#5d6472" stroke="{ENCRE}" stroke-width="2"/>'
+    c += f'<polygon points="{poly(F2, creux2)}" fill="#7f9fdc" stroke="{BLEU}" stroke-width="2"/>'
+    for k in F:
+        p, q = F[k], F2[k + "'"]
+        c += f'<path d="M{p[0]} {p[1]} L{q[0]} {q[1]}" class="pointille"/>'
+    dec = {"Z": (-6, -12, "end"), "R": (10, -6, "start"), "S": (8, 20, "start"), "M": (-8, 20, "end")}
+    for k, (dx, dy, an) in dec.items():
+        c += croix(*F[k], k, dx, dy, ancre=an)
+        q = F2[k + "'"]
+        c += croix(*q, k + "'", -dx if an == "end" else -dx - 4, -dy + (8 if dy < 0 else -6), couleur=BLEU, ancre="start" if an == "end" else "end")
+    c += croix(*O, "O", 12, -10, couleur=ROUGE)
+    c += txt(190, 290, "figure F", "t") + txt(710, 150, "figure F'", "t", couleur=BLEU)
+    c += txt(450, 410, "F' est l'image de F par la symétrie de centre O : en faisant un demi-tour autour de O, F se superpose exactement à F'.", "p")
+    ecrire("maths-figures-F-F-prime", "Deux figures F et F' symétriques par rapport à O", "maths-1", svg(900, 430, c, "Figures F et F'"))
+
     # 4. Figures usuelles : centre et axes de symétrie
     c = txt(450, 32, "Centre (O) et axes de symétrie des figures usuelles", "t")
     cases = [
@@ -151,18 +205,32 @@ def maths():
                 f'<circle cx="{x+20}" cy="{y-12}" r="5" fill="{ENCRE}"/>')
     def miroir(ax, contenu):
         return f'<g transform="translate({2*ax} 0) scale(-1 1)">{contenu}</g>'
+    def grille(x, y, nx, ny, u=14):
+        return ("".join(f'<path d="M{x+i*u} {y} V{y+ny*u}" class="fin"/>' for i in range(nx + 1))
+                + "".join(f'<path d="M{x} {y+j*u} H{x+nx*u}" class="fin"/>' for j in range(ny + 1)))
     c = txt(450, 32, "Frise : un motif reproduit dans une seule direction", "t")
-    c += motif(50, 130) + txt(75, 160, "motif élémentaire", "p")
-    x0, pas = 180, 120
+    # 1) le motif élémentaire, sur quadrillage
+    c += txt(150, 62, "1. Motif élémentaire", "t")
+    c += grille(94, 76, 8, 6) + motif(122, 146)
+    # 2) le motif et son symétrique par rapport à un axe
+    c += txt(450, 62, "2. Symétrie axiale", "t")
+    c += grille(352, 76, 14, 6) + motif(378, 146) + miroir(450, motif(378, 146))
+    c += f'<path d="M450 70 V168" stroke="{ROUGE}" stroke-width="3"/>' + txt(450, 186, "axe", "p", couleur=ROUGE)
+    # 3) la frise : le motif double répété, avec ses axes
+    c += txt(750, 62, "3. On répète (translation)", "t")
+    c += grille(642, 76, 16, 6) + motif(650, 146) + miroir(700, motif(650, 146)) + motif(760, 146) + miroir(810, motif(760, 146))
+    c += '<path d="M40 200 H860" stroke="#d9dce3" stroke-width="2"/>'
+    c += txt(450, 228, "Axes de symétrie dans une frise", "t")
+    x0, pas = 120, 110
     for i in range(6):
         x = x0 + i * pas
-        ax = x + 55
-        c += motif(x + 5, 130) + miroir(ax, motif(x + 5, 130))
-        c += f'<path d="M{ax} 66 V146" class="pointille" style="stroke:{ROUGE}"/>'
+        ax = x + 52
+        c += motif(x + 2, 300) + miroir(ax, motif(x + 2, 300))
+        c += f'<path d="M{ax} 238 V316" class="pointille" style="stroke:{ROUGE}"/>'
         if i:
-            c += f'<path d="M{x - 5} 66 V146" class="pointille" style="stroke:{BLEU}"/>'
-    c += txt(450, 190, "Motif + son symétrique (axe rouge), répétés : les traits rouges et bleus sont des axes de symétrie de la frise.", "p")
-    ecrire("maths-frise", "Frise et axes de symétrie", "maths-1", svg(900, 210, c, "Frise"))
+            c += f'<path d="M{x - 3} 238 V316" class="pointille" style="stroke:{BLEU}"/>'
+    c += txt(450, 344, "Les traits rouges (au milieu de chaque motif double) et bleus (entre deux motifs) sont tous des axes de symétrie de la frise.", "p")
+    ecrire("maths-frise", "Frise : motif élémentaire, symétrie axiale, axes de symétrie", "maths-1", svg(900, 365, c, "Frise"))
 
     # 6. Droite graduée de −5 à 5, points A(2), B(−1), C(−5), D(5)
     x0, u, y = 70, 70, 120
@@ -195,8 +263,8 @@ def svt():
     c += txt(300, 310, "Les aliments apportent les nutriments dont l'organisme a besoin.", "p")
     ecrire("svt-pomme", "Ce que contient une pomme", "svt-3", svg(600, 330, c, "Pomme"))
 
-    # 8. Appareil digestif (schéma simplifié à légender)
-    c = txt(300, 32, "L'appareil digestif (schéma à légender)", "t")
+    # 8. Appareil digestif : le devenir des aliments (schéma à légender + légende de la fiche)
+    c = txt(450, 32, "Le devenir des aliments dans l'appareil digestif (schéma à légender)", "t")
     c += ('<path d="M222 130 C215 200 210 300 215 470" fill="none" stroke="#e3d5c3" stroke-width="170" stroke-linecap="round" opacity=".55"/>'  # silhouette
           '<ellipse cx="230" cy="78" rx="34" ry="22" fill="#f2b8b0" stroke="#b0605a" stroke-width="2"/>'  # bouche
           '<path d="M232 98 C236 150 238 190 244 222" fill="none" stroke="#c96f63" stroke-width="12" stroke-linecap="round"/>'  # oesophage
@@ -207,29 +275,62 @@ def svt():
           '<path d="M180 352 C210 340 240 372 270 352 C292 340 290 380 262 386 C232 392 206 376 186 392 C172 404 190 424 214 416 C240 408 262 424 282 414" fill="none" stroke="#e7a37c" stroke-width="11" stroke-linecap="round"/>'  # grêle
           '<path d="M160 462 C170 480 200 488 222 486 L222 520" fill="none" stroke="#c98d5e" stroke-width="14" stroke-linecap="round"/>'  # rectum
           '<circle cx="222" cy="528" r="6" fill="#7a3b2e"/>')
-    lab = [(78, 230, "1"), (112, 240, "2"), (180, 300, "3"), (170, 210, "foie"), (322, 308, "pancréas"), (430, 380, "4"), (100, 400, "5"), (222, 498, "rectum"), (228, 532, "6")]
+    # la pomme qui entre dans la bouche
+    c += ('<circle cx="150" cy="74" r="20" fill="#e4574c" stroke="#a93226" stroke-width="2"/><path d="M150 56 l3 -10" stroke="#6b4a2b" stroke-width="3"/>'
+          f'<path d="M174 76 H190" stroke="{ENCRE}" stroke-width="2" marker-end="url(#fd)"/>')
+    # Symboles de la légende
+    POINTS = f'stroke="{ENCRE}" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9" fill="none"'
+    NONUTIL = 'stroke="#7a4b2a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7 8 7" fill="none"'
+    suc = lambda x, y: f'<path d="M{x} {y-4} l4 7 h-8z" fill="{VIOLET}"/>'
+    nut = lambda x, y: f'<circle cx="{x}" cy="{y}" r="3.2" fill="{VERT}"/>'
+    c += f'<defs><marker id="fd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{ENCRE}"/></marker>'
+    c += f'<marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{VERT}"/></marker></defs>'
+    # trajet des aliments : bouche → œsophage → estomac → intestin grêle
+    c += f'<path d="M232 84 C236 150 238 190 250 232 C292 236 296 270 278 292 C262 306 250 320 262 340 C232 362 206 344 186 356 C200 372 260 360 272 372 C250 394 206 384 194 400 C206 418 250 406 276 412" {POINTS}/>'
+    # trajet des aliments digérés non utilisés : gros intestin → rectum → anus
+    c += f'<path d="M290 412 C300 440 296 456 270 462 H180 C170 476 196 486 222 488 V522" {NONUTIL}/>'
+    # libération des sucs : foie, pancréas, estomac (flèches + triangles)
+    c += f'<path d="M226 240 L252 262" stroke="{VIOLET}" stroke-width="2" marker-end="url(#fv2)"/><path d="M300 322 L282 340" stroke="{VIOLET}" stroke-width="2" marker-end="url(#fv2)"/>'
+    c += f'<defs><marker id="fv2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{VIOLET}"/></marker></defs>'
+    c += "".join(suc(x, y) for x, y in [(262, 250), (274, 268), (286, 256), (260, 280), (272, 344), (258, 352), (240, 300)])
+    # nutriments dans l'intestin grêle et absorption (flèches vertes vers le sang)
+    c += "".join(nut(x, y) for x, y in [(200, 364), (232, 372), (256, 378), (220, 398), (246, 402), (196, 410), (268, 404)])
+    c += "".join(f'<path d="M{x} {y} l{dx} {dy}" stroke="{VERT}" stroke-width="2" marker-end="url(#fa)"/>' for x, y, dx, dy in [(206, 372, -18, -14), (262, 384, 18, -12), (226, 412, -14, 16)])
+    # cases à légender
     lignes = [((264, 78), "1"), ((240, 160), "2"), ((300, 260), "3"), ((270, 352), "4"), ((308, 440), "5"), ((228, 528), "6")]
     for (x, y), n in lignes:
-        ty = y
-        c += f'<path d="M{x} {y} L460 {ty}" class="fin" style="stroke:{ENCRE}"/>' + f'<rect x="460" y="{ty-14}" width="120" height="26" rx="6" fill="#fff" stroke="{GRIS}"/>' + txt(472, ty + 4, n + ". ……………", ancre="start")
+        c += f'<path d="M{x} {y} L420 {y}" class="fin" style="stroke:{ENCRE}"/>' + f'<rect x="420" y="{y-14}" width="120" height="26" rx="6" fill="#fff" stroke="{GRIS}"/>' + txt(432, y + 4, n + ". ……………", ancre="start")
     c += txt(144, 236, "foie", "p", ancre="end") + txt(316, 342, "pancréas", "p", ancre="start") + txt(196, 512, "rectum", "p", ancre="end")
-    c += txt(300, 572, "À légender : bouche, œsophage, estomac, intestin grêle, gros intestin, anus.", "p")
-    ecrire("svt-appareil-digestif", "Appareil digestif à légender", "svt-3", svg(600, 590, c, "Appareil digestif"))
-    _ = lab
+    # légende
+    lx, ly = 580, 80
+    c += f'<rect x="{lx-14}" y="{ly-30}" width="320" height="380" rx="10" fill="#fff" stroke="#d9dce3"/>' + txt(lx, ly - 6, "Légende", "t", ancre="start")
+    items = [
+        (f'<path d="M{lx} {ly+24} H{lx+34}" stroke="{VIOLET}" stroke-width="2" marker-end="url(#fv2)"/>', ["Libération des sucs digestifs"]),
+        (suc(lx + 8, ly + 80) + suc(lx + 22, ly + 76), ["Sucs digestifs"]),
+        (nut(lx + 8, ly + 126) + nut(lx + 20, ly + 122) + nut(lx + 30, ly + 128), ["Nutriments"]),
+        (f'<path d="M{lx} {ly+172} H{lx+36}" {POINTS}/>', ["Trajet des aliments"]),
+        (f'<path d="M{lx} {ly+222} l30 -10" stroke="{VERT}" stroke-width="2" marker-end="url(#fa)"/>', ["Absorption des nutriments", "issus de la digestion des aliments"]),
+        (f'<path d="M{lx} {ly+290} H{lx+40}" {NONUTIL}/>', ["Trajet des aliments digérés", "et non utilisés par l'organisme"]),
+    ]
+    for k, (sym_, mots) in enumerate(items):
+        y = [ly + 28, ly + 80, ly + 128, ly + 176, ly + 222, ly + 290][k]
+        c += sym_ + "".join(txt(lx + 56, y + i * 18, m, ancre="start") for i, m in enumerate(mots))
+    c += txt(450, 572, "À légender : bouche, œsophage, estomac, intestin grêle, gros intestin, anus.", "p")
+    ecrire("svt-appareil-digestif", "Le devenir des aliments dans l'appareil digestif (à légender)", "svt-3", svg(900, 595, c, "Appareil digestif"))
 
     # 9. Expérience de Réaumur
     c = txt(400, 32, "Document 1 : l'expérience de Réaumur", "t")
     tube = lambda x, y, viande: (f'<rect x="{x}" y="{y}" width="56" height="30" rx="4" fill="#d9dde4" stroke="{ENCRE}" stroke-width="2"/>'
                                  f'<path d="M{x+4} {y+6} H{x+52} M{x+4} {y+24} H{x+52}" class="fin"/>'
                                  + (f'<ellipse cx="{x+28}" cy="{y+15}" rx="{viande}" ry="{min(9, viande)}" fill="#b5413a"/>' if viande else ""))
-    c += tube(60, 140, 18) + txt(88, 200, "tube en fer blanc", "p") + txt(88, 216, "+ morceau de viande", "p")
-    c += f'<path d="M140 155 H250" class="trait"/><path d="M250 155 l-10 -6 v12z" fill="{ENCRE}"/>' + txt(195, 140, "avalé", "p")
+    c += tube(60, 140, 18) + txt(88, 200, "tube en fer blanc intact", "p") + txt(88, 216, "+ morceau de viande", "p")
+    c += f'<path d="M140 155 H250" class="trait"/><path d="M250 155 l-10 -6 v12z" fill="{ENCRE}"/>' + txt(195, 124, "introduction du tube", "p") + txt(195, 140, "dans le tube digestif", "p")
     # buse (silhouette simple)
     c += (f'<path d="M300 210 C300 150 330 110 380 100 C400 96 420 104 428 118 L452 124 L430 132 C440 170 420 220 380 240 L360 300 L346 300 L352 244 C330 240 304 230 300 210Z" fill="#7b5a43" stroke="{ENCRE}" stroke-width="2"/>'
           f'<circle cx="414" cy="114" r="3.5" fill="#fff"/><path d="M330 170 C350 196 380 206 404 196" fill="none" stroke="#5a3f2e" stroke-width="3"/>')
     c += txt(380, 330, "une buse (oiseau)", "p")
-    c += f'<path d="M470 155 H580" class="trait"/><path d="M580 155 l-10 -6 v12z" fill="{ENCRE}"/>' + txt(525, 140, "rejeté 12 à 24 h après", "p")
-    c += tube(620, 140, 7) + txt(648, 200, "tube intact", "p") + txt(648, 216, "presque plus de viande", "p", couleur=ROUGE)
+    c += f'<path d="M470 155 H580" class="trait"/><path d="M580 155 l-10 -6 v12z" fill="{ENCRE}"/>' + txt(525, 124, "rejet du tube par l'oiseau", "p") + txt(525, 140, "12 à 24 h après", "p")
+    c += tube(620, 140, 7) + txt(648, 200, "tube intact", "p") + txt(648, 216, "reste de viande (très peu)", "p", couleur=ROUGE)
     c += txt(400, 370, "Le tube protège la viande des actions mécaniques : sa disparition montre une action chimique.", "p")
     ecrire("svt-reaumur", "Expérience de Réaumur", "svt-4", svg(800, 390, c, "Expérience de Réaumur"))
 
@@ -305,25 +406,89 @@ def svt():
     c += txt(600, 186, "glucose : petites molécules qui passent dans le sang", "p")
     ecrire("svt-amylase", "L'amylase coupe l'amidon en glucose", "svt-6", svg(800, 210, c, "Amylase"))
 
-    # 14. Villosité : passage des nutriments dans le sang
-    c = txt(400, 32, "Une villosité de l'intestin grêle : l'absorption des nutriments", "t")
-    c += '<rect x="40" y="60" width="720" height="290" rx="10" fill="#fdf3e7" stroke="#e6cfae"/>'
-    c += (f'<path d="M140 350 C140 240 250 90 400 90 C550 90 660 240 660 350" fill="#f4b7a6" stroke="#c0675a" stroke-width="3"/>'
-          f'<path d="M180 350 C180 260 270 128 400 128 C530 128 620 260 620 350" fill="#f9d4c8" stroke="#d98a7c" stroke-width="2" stroke-dasharray="4 4"/>')
-    c += f'<path d="M300 350 C300 230 340 175 400 175 C460 175 500 230 500 350" fill="none" stroke="{BLEU}" stroke-width="7"/>'
-    c += f'<path d="M500 350 C500 230 460 175 400 175" fill="none" stroke="{ROUGE}" stroke-width="7"/>'
-    for (xg, xd, y) in [(326, 474, 230), (311, 489, 270), (304, 496, 310)]:
-        c += f'<path d="M{xg} {y} Q400 {y-24} {xd} {y}" fill="none" stroke="#a5483c" stroke-width="2.5"/>'
-    for (x, y) in [(110, 120), (160, 90), (650, 110), (700, 160), (90, 200), (720, 230), (250, 70), (560, 72)]:
-        c += f'<circle cx="{x}" cy="{y}" r="6" fill="{VERT}"/>'
-    for (x1, y1, x2, y2) in [(190, 110, 250, 170), (620, 120, 560, 180), (120, 230, 200, 260)]:
-        c += f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{VERT}" stroke-width="2.5" marker-end="url(#fv)"/>'
-    c += f'<defs><marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{VERT}"/></marker></defs>'
-    c += txt(60, 82, "cavité intestinale (nutriments)", "p", ancre="start", couleur=VERT)
-    c += txt(400, 112, "paroi très fine", "p") + txt(400, 255, "capillaires", "p", couleur="#a5483c")
-    c += txt(290, 340, "sang entrant", "p", ancre="end", couleur=BLEU) + txt(512, 340, "sang sortant riche en nutriments", "p", ancre="start", couleur=ROUGE)
-    c += txt(400, 376, "Amidon → glucose ; protéines → acides aminés ; lipides → acides gras : ces nutriments passent dans le sang.", "p")
-    ecrire("svt-villosite", "Villosité : passage des nutriments dans le sang", "svt-9", svg(800, 395, c, "Villosité"))
+    # 14. Villosités : la séquence de zooms de la fiche (intestin → villosité → capillaires)
+    def loupe(x, y, ang=0):
+        return (f'<g transform="translate({x} {y}) rotate({ang})"><circle r="7" fill="#fff" stroke="{ENCRE}" stroke-width="2"/>'
+                f'<path d="M5 5 L12 12" stroke="{ENCRE}" stroke-width="3" stroke-linecap="round"/></g>')
+    def legende(x1, y1, x2, mot, ancre="start"):
+        return f'<path d="M{x1} {y1} L{x2} {y1}" class="fin" style="stroke:{ENCRE}"/>' + txt(x2 + (6 if ancre == "start" else -6), y1 + 5, mot, ancre=ancre)
+    dot = lambda x, y, r=3.5: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{VERT}"/>'
+    FONCE, CLAIR, PAROI = "#7d6f6a", "#efe7df", "#c9b3a8"
+    c = txt(450, 32, "Où deviennent les nutriments dans le tube digestif ? (zooms successifs)", "t")
+    c += f'<defs><marker id="fz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{ENCRE}"/></marker></defs>'
+    # --- Image 1 : l'intestin et sa coupe
+    c += txt(60, 66, "1. L'intestin coupé", "t", ancre="start")
+    c += f'<path d="M100 160 C160 140 230 150 300 200" fill="none" stroke="{FONCE}" stroke-width="84" stroke-linecap="round"/>'
+    cx, cy = 330, 215
+    c += f'<circle cx="{cx}" cy="{cy}" r="78" fill="{PAROI}" stroke="{FONCE}" stroke-width="6"/>'
+    plis = " ".join(f"{cx + (62 if k % 2 == 0 else 34) * math.cos(2*math.pi*k/16):.1f},{cy + (62 if k % 2 == 0 else 34) * math.sin(2*math.pi*k/16):.1f}" for k in range(16))
+    c += f'<polygon points="{plis}" fill="#e3d6cc" stroke="#9c7f73" stroke-width="2" stroke-linejoin="round"/>'
+    c += f'<circle cx="{cx}" cy="{cy}" r="26" fill="{CLAIR}"/>' + "".join(dot(cx + dx, cy + dy, 3) for dx, dy in [(-8, -6), (10, 4), (0, 14), (-14, 10), (12, -12)])
+    c += f'<circle cx="292" cy="256" r="24" fill="none" stroke="{ENCRE}" stroke-width="2.5"/>'
+    c += legende(240, 104, 470, "Intestin") + f'<path d="M240 104 L215 150" class="fin" style="stroke:{ENCRE}"/>'
+    c += legende(332, 150, 470, "Nutriment") + f'<path d="M332 150 L340 205" class="fin" style="stroke:{ENCRE}"/>'
+    c += legende(392, 215, 470, "Paroi interne")
+    c += legende(400, 262, 470, "Paroi externe")
+    # flèche zoom 1 → 2
+    c += f'<path d="M268 272 C220 300 140 310 110 352" fill="none" stroke="{ENCRE}" stroke-width="2.5" marker-end="url(#fz)"/>' + txt(186, 296, "Zoom", "p", ancre="end") + loupe(208, 300)
+    # --- Image 2 : une villosité (zoom sur la paroi interne)
+    c += txt(130, 374, "2. Zoom : une villosité", "t", ancre="start")
+    vx, vy, R = 190, 500, 105
+    c += f'<clipPath id="cl2"><circle cx="{vx}" cy="{vy}" r="{R}"/></clipPath><circle cx="{vx}" cy="{vy}" r="{R}" fill="{CLAIR}" stroke="{ENCRE}" stroke-width="2.5"/>'
+    bord = lambda sens: " ".join(f"{vx + sens*(16 + 7*math.sin(k*1.3))},{vy - 78 + k*8.6}" for k in range(19))
+    c += (f'<g clip-path="url(#cl2)"><rect x="{vx-R}" y="{vy+76}" width="{2*R}" height="40" fill="{PAROI}"/>'
+          f'<polygon points="{bord(-1)} {" ".join(reversed(bord(1).split()))}" fill="#e3d6cc" stroke="#9c7f73" stroke-width="2"/>'
+          f'<path d="M{vx} {vy-74} V{vy+92}" stroke="{FONCE}" stroke-width="5"/>'
+          f'<path d="M{vx-R} {vy+80} C{vx-60} {vy+60} {vx-30} {vy+86} {vx-18} {vy+78} M{vx+18} {vy+78} C{vx+30} {vy+86} {vx+60} {vy+60} {vx+R} {vy+80}" fill="none" stroke="#9c7f73" stroke-width="2"/></g>')
+    c += "".join(dot(vx + dx, vy + dy) for dx, dy in [(-70, -40), (-52, 10), (-80, 40), (-40, 56), (50, -60), (70, -20), (44, 24), (78, 50), (-20, -86), (30, -84)])
+    c += f'<circle cx="{vx+50}" cy="{vy+80}" r="16" fill="none" stroke="{ENCRE}" stroke-width="2.5"/>'
+    c += legende(vx + 22, vy - 30, 330, "Villosité")
+    # flèche zoom 2 → 3
+    c += f'<path d="M{vx+66} {vy+86} C330 610 380 570 420 530" fill="none" stroke="{ENCRE}" stroke-width="2.5" marker-end="url(#fz)"/>' + txt(330, 616, "Zoom", "p") + loupe(362, 598)
+    # --- Image 3 : la villosité et ses capillaires sanguins
+    c += txt(500, 374, "3. Zoom : les capillaires", "t", ancre="start")
+    wx, wy, R = 600, 500, 110
+    c += f'<clipPath id="cl3"><circle cx="{wx}" cy="{wy}" r="{R}"/></clipPath><circle cx="{wx}" cy="{wy}" r="{R}" fill="{CLAIR}" stroke="{ENCRE}" stroke-width="2.5"/>'
+    doigt = f"M{wx-R} {wy+80} C{wx-50} {wy+78} {wx-30} {wy+60} {wx-30} {wy} C{wx-30} {wy-60} {wx-22} {wy-74} {wx} {wy-74} C{wx+22} {wy-74} {wx+30} {wy-60} {wx+30} {wy} C{wx+30} {wy+60} {wx+50} {wy+78} {wx+R} {wy+80} V{wy+R} H{wx-R}Z"
+    c += f'<g clip-path="url(#cl3)"><path d="{doigt}" fill="#e3d6cc" stroke="#9c7f73" stroke-width="3"/>'
+    c += f'<path d="M{wx-R} {wy+92} C{wx-40} {wy+92} {wx-18} {wy+70} {wx-16} {wy} C{wx-16} {wy-50} {wx-10} {wy-58} {wx} {wy-58}" fill="none" stroke="{BLEU}" stroke-width="6"/>'
+    c += f'<path d="M{wx} {wy-58} C{wx+10} {wy-58} {wx+16} {wy-50} {wx+16} {wy} C{wx+18} {wy+70} {wx+40} {wy+92} {wx+R} {wy+92}" fill="none" stroke="{ROUGE}" stroke-width="6"/>'
+    c += "".join(f'<path d="M{wx-16} {wy+dy} L{wx+16} {wy+dy-14}" stroke="#a5483c" stroke-width="3"/>' for dy in (-34, -6, 22, 50))
+    c += '</g>'
+    c += "".join(dot(wx + dx, wy + dy) for dx, dy in [(-70, -50), (-60, 0), (-80, 40), (66, -56), (74, -6), (60, 40), (-6, -96), (40, -88)])
+    c += f'<path d="M{wx-48} {wy-2} L{wx-34} {wy-2}" stroke="{VERT}" stroke-width="2" marker-end="url(#fa3)"/><path d="M{wx+50} {wy-6} L{wx+34} {wy-6}" stroke="{VERT}" stroke-width="2" marker-end="url(#fa3)"/>'
+    c += f'<defs><marker id="fa3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{VERT}"/></marker></defs>'
+    c += legende(wx + 24, wy - 66, 740, "Villosité") + legende(wx + 66, wy - 6, 740, "Nutriment") + legende(wx + 18, wy + 40, 740, "Capillaire")
+    c += f'<path d="M{wx-R-60} {wy+92} H{wx-R+6}" stroke="{BLEU}" stroke-width="2.5" marker-end="url(#fz)"/>' + txt(wx - R - 30, wy + 116, "Sang pauvre", "p", couleur=BLEU) + txt(wx - R - 30, wy + 132, "en nutriments", "p", couleur=BLEU)
+    c += f'<path d="M{wx+R-6} {wy+92} H{wx+R+60}" stroke="{ROUGE}" stroke-width="2.5" marker-end="url(#fz)"/>' + txt(wx + R + 30, wy + 116, "Sang riche", "p", couleur=ROUGE) + txt(wx + R + 30, wy + 132, "en nutriments", "p", couleur=ROUGE)
+    c += txt(450, 676, "Chaque cercle agrandit la petite zone entourée dans l'image précédente.", "p")
+    ecrire("svt-villosites-zooms", "Des intestins aux capillaires : 3 zooms successifs", "svt-9", svg(900, 695, c, "Villosités : zooms"))
+
+    # 14 bis. Passage des nutriments de l'intestin grêle dans le sang au niveau d'une villosité
+    c = txt(400, 32, "Passage des nutriments de l'intestin grêle dans le sang au niveau d'une villosité", "t")
+    c += f'<rect x="40" y="56" width="720" height="300" rx="8" fill="#d9d4cf"/>'
+    c += "".join(f'<circle cx="{60 + (k*73) % 700}" cy="{70 + (k*41) % 270}" r="3" fill="#b2aaa3"/>' for k in range(70))
+    # la villosité (doigt clair) et la paroi
+    c += f'<path d="M40 300 C200 300 280 290 290 230 C300 140 330 96 400 96 C470 96 500 140 510 230 C520 290 600 300 760 300 V356 H40Z" fill="#f4f1ed" stroke="#b9afa6" stroke-width="2"/>'
+    # capillaire en boucle (bleu à gauche, rouge à droite) et ses ramifications
+    c += f'<path d="M150 336 C250 336 330 330 340 240 C346 170 360 132 400 132" fill="none" stroke="{BLEU}" stroke-width="12" stroke-linecap="round"/>'
+    c += f'<path d="M400 132 C440 132 454 170 460 240 C470 330 550 336 650 336" fill="none" stroke="{ROUGE}" stroke-width="12" stroke-linecap="round"/>'
+    c += "".join(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="#a5483c" stroke-width="7" stroke-linecap="round"/>' for x1, y1, x2, y2 in [(352, 172, 450, 190), (346, 214, 455, 198), (341, 250, 460, 266), (337, 292, 463, 278)])
+    c += "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="{VERT}"/>' for x, y in [(330, 112), (472, 112), (268, 180), (538, 196), (256, 252), (548, 262), (402, 76)])
+    c += f'<defs><marker id="fp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="{ENCRE}"/></marker></defs>'
+    c += "".join(f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{ENCRE}" stroke-width="2" marker-end="url(#fp)"/>' for x1, y1, x2, y2 in [(240, 190, 300, 196), (580, 206, 512, 210), (402, 62, 402, 92)])
+    def etiquette(x, y, mot, l=150):
+        return f'<rect x="{x}" y="{y}" width="{l}" height="28" rx="4" fill="#fff" stroke="{GRIS}"/>' + txt(x + l / 2, y + 19, mot)
+    c += etiquette(60, 72, "cavité intestinale", 160) + etiquette(590, 72, "nutriments")
+    c += f'<path d="M590 86 L480 108 M590 86 L410 76" class="fin" style="stroke:{ENCRE}"/>'
+    c += etiquette(590, 160, "capillaires") + f'<path d="M590 174 L456 190" class="fin" style="stroke:{ENCRE}"/>'
+    c += etiquette(590, 236, "absorption") + f'<path d="M590 250 L520 222" class="fin" style="stroke:{ENCRE}"/>'
+    c += etiquette(60, 220, "villosité intestinale", 170) + f'<path d="M230 234 L296 234" class="fin" style="stroke:{ENCRE}"/>'
+    c += txt(400, 384, "paroi interne", "p") + f'<path d="M400 372 L400 306" class="fin" style="stroke:{ENCRE}"/>'
+    c += f'<path d="M60 336 H140" stroke="{BLEU}" stroke-width="3" marker-end="url(#fp)"/>' + txt(100, 380, "sang entrant", "p", couleur=BLEU)
+    c += f'<path d="M660 336 H745" stroke="{ROUGE}" stroke-width="3" marker-end="url(#fp)"/>' + txt(690, 380, "sang sortant avec nutriments", "p", couleur=ROUGE)
+    c += txt(400, 412, "À la fin de la digestion : amidon → glucose ; protéines → acides aminés ; lipides → acides gras.", "p")
+    ecrire("svt-villosite-passage-sang", "Passage des nutriments dans le sang au niveau d'une villosité", "svt-9", svg(800, 430, c, "Passage des nutriments"))
 
     # 15. Modélisation : carton lisse / carton avec accordéon
     c = txt(400, 32, "Modélisation : pourquoi les replis augmentent la surface", "t")
