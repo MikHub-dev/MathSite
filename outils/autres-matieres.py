@@ -30,11 +30,12 @@ PHOTOS = [
     ["20261128_170238"],                                     # SVT – Bilan + corrigé Activité 2
     ["20261128_170215"],                                     # SVT – TP intestin grêle
     ["20261128_170220"],                                     # SVT – Villosités + bilan
+    ["latin-deuxieme-declinaison"],                          # Latin – La deuxième déclinaison (photo envoyée le 28/11 au soir)
     ["20261128_164937"],                                     # Latin – L'origine de Rome
 ]
 
-# Liens des codes QR trouvés sur les photos (aucun sur le lot du 28/11/2026).
-QR = {}
+# Liens des codes QR décodés sur les photos (clé = photo).
+QR = {"latin-deuxieme-declinaison": ["http://college.nathan.fr/dixit25-26"]}  # « Toutes les ressources » (Nathan)
 
 MATIERES = {"MATHÉMATIQUES": "maths", "SVT": "svt", "LATIN": "latin"}
 
@@ -49,7 +50,7 @@ def html(md):
         return f'<span class="{cls}">{avant}{m.group(2).strip()}</span>'
     out = re.sub(r"<strong>\[Élève([^:\]]*):(.*?)\]</strong>", lambda m: balise("am-eleve", m), out, flags=re.S)
     out = re.sub(r"<strong>\[Prof \(rouge\)([^:\]]*):(.*?)\]</strong>", lambda m: balise("am-prof", m), out, flags=re.S)
-    out = re.sub(r"(?<![\"=])(https://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener">\1</a>', out)
+    out = re.sub(r"(?<![\"=])(https?://[^\s<]+)", r'<a href="\1" target="_blank" rel="noopener">\1</a>', out)
     return out.strip()
 
 
@@ -68,7 +69,7 @@ def main():
         corps = bloc[m2.end():].strip().rstrip("-").strip()
         photos = PHOTOS[len(fiches)]
         liens = [{"type": "qr", "url": u, "photo": p} for p in photos for u in QR.get(p, [])]
-        for u in re.findall(r"https://[^\s)<>]+", corps):
+        for u in re.findall(r"https?://[^\s)<>;]+", corps):
             if u not in [l["url"] for l in liens]:
                 liens.append({"type": "imprime", "url": u})
         corps = re.sub(r"(?m)^###", "####", corps)

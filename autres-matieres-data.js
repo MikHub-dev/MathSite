@@ -99,6 +99,20 @@ window.AUTRES_MATIERES_FICHES = [
  {
   "id": "latin-10",
   "matiere": "latin",
+  "titre": "La deuxième déclinaison – Observons, Retenons",
+  "nbPhotos": 1,
+  "liens": [
+   {
+    "type": "qr",
+    "url": "http://college.nathan.fr/dixit25-26",
+    "photo": "latin-deuxieme-declinaison"
+   }
+  ],
+  "html": "<p><em>(Page de manuel imprimée, Nathan 2025, sans réponse manuscrite sur la photo. Code QR « Toutes les ressources » : <a href=\"http://college.nathan.fr/dixit25-26\" target=\"_blank\" rel=\"noopener\">http://college.nathan.fr/dixit25-26</a> ; adresse imprimée à côté : college.nathan.fr/dixit25-26. Pictogrammes « Leçon animée » et « Exercices interactifs ».)</em></p>\n<h4 id=\"observons\">Observons</h4>\n<p><strong>a.</strong> Soulignez les terminaisons des noms au nominatif.</p>\n<p><strong>b.</strong> Encadrez celles des noms à l’accusatif.</p>\n<p><strong>c.</strong> Surlignez en bleu celle du nom au génitif singulier.</p>\n<p><strong>d.</strong> Surlignez en jaune celle du nom au datif pluriel.</p>\n<p><em>Filius domini spectat servum.</em> Le fils du maître regarde l’esclave.</p>\n<p><em>Domini dant agros servis.</em> Les maîtres donnent des champs aux esclaves.</p>\n<h4 id=\"retenons\">Retenons</h4>\n<ul>\n<li>La deuxième déclinaison comporte des noms <strong>masculins</strong> et des noms <strong>neutres</strong>.</li>\n<li>Pour quelques noms, le nominatif et le vocatif singuliers sont en <strong>-er</strong>.</li>\n</ul>\n<p><strong>Exemples :</strong> <em>puer, i, m.</em> : l’enfant – <em>ager, agri, m.</em> : le champ.</p>\n<p><strong>La deuxième déclinaison</strong></p>\n<table style=\"width:100%;\">\n<colgroup>\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n<col style=\"width: 14%\" />\n</colgroup>\n<thead>\n<tr class=\"header\">\n<th>Cas</th>\n<th>dominus, i : le maître (masc.) — Singulier</th>\n<th>Pluriel</th>\n<th>ager, agri : le champ (masc.) — Singulier</th>\n<th>Pluriel</th>\n<th>templum, i : le temple (neutre) — Singulier</th>\n<th>Pluriel</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>Nominatif</td>\n<td>domin-us</td>\n<td>domin-i</td>\n<td>ager</td>\n<td>agr-i</td>\n<td>templ-um</td>\n<td>templ-a</td>\n</tr>\n<tr class=\"even\">\n<td>Vocatif</td>\n<td>domin-e</td>\n<td>domin-i</td>\n<td>ager</td>\n<td>agr-i</td>\n<td>templ-um</td>\n<td>templ-a</td>\n</tr>\n<tr class=\"odd\">\n<td>Accusatif</td>\n<td>domin-um</td>\n<td>domin-os</td>\n<td>agr-um</td>\n<td>agr-os</td>\n<td>templ-um</td>\n<td>templ-a</td>\n</tr>\n<tr class=\"even\">\n<td>Génitif</td>\n<td>domin-i</td>\n<td>domin-orum</td>\n<td>agr-i</td>\n<td>agr-orum</td>\n<td>templ-i</td>\n<td>templ-orum</td>\n</tr>\n<tr class=\"odd\">\n<td>Datif</td>\n<td>domin-o</td>\n<td>domin-is</td>\n<td>agr-o</td>\n<td>agr-is</td>\n<td>templ-o</td>\n<td>templ-is</td>\n</tr>\n<tr class=\"even\">\n<td>Ablatif</td>\n<td>domin-o</td>\n<td>domin-is</td>\n<td>agr-o</td>\n<td>agr-is</td>\n<td>templ-o</td>\n<td>templ-is</td>\n</tr>\n</tbody>\n</table>\n<h4 id=\"les-adjectifs-de-la-première-classe\">Les adjectifs de la première classe</h4>\n<ul>\n<li>On appelle « adjectifs de la première classe » les adjectifs du type <strong>bonus, a, um</strong> :\n<ul>\n<li><em>bonus</em> : nominatif masculin singulier ;</li>\n<li><em>bona</em> : nominatif féminin singulier ;</li>\n<li><em>bonum</em> : nominatif neutre singulier.</li>\n</ul></li>\n<li>Ils se déclinent avec les terminaisons de <strong>dominus / rosa / templum</strong>.</li>\n<li>L’adjectif <strong>s’accorde</strong> en <strong>genre</strong>, en <strong>nombre</strong> et en <strong>cas</strong> avec le <strong>nom</strong> auquel il se rapporte.</li>\n</ul>\n<p><strong>Exemple :</strong> <em>Multi discipuli novos libros legunt.</em> De nombreux élèves lisent de nouveaux livres.</p>\n<p><em>(Bas de page : « © Nathan 2025 – Photocopie non autorisée. »)</em></p>"
+ },
+ {
+  "id": "latin-11",
+  "matiere": "latin",
   "titre": "2. L'origine de Rome – Exerçons-nous",
   "nbPhotos": 1,
   "liens": [],

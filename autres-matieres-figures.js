@@ -104,15 +104,27 @@ window.AUTRES_MATIERES_FIGURES = [
   "src": "autres-matieres/svg/svt-modelisation-intestin.svg"
  },
  {
+  "nom": "latin-deuxieme-declinaison",
+  "titre": "Tableau de la 2e déclinaison (dominus, ager, templum)",
+  "fiche": "latin-10",
+  "src": "autres-matieres/svg/latin-deuxieme-declinaison.svg"
+ },
+ {
+  "nom": "latin-bonus-a-um",
+  "titre": "Adjectifs de la première classe : bonus, a, um",
+  "fiche": "latin-10",
+  "src": "autres-matieres/svg/latin-bonus-a-um.svg"
+ },
+ {
   "nom": "latin-rome",
   "titre": "Une rue de Rome (templa, statuae, via)",
-  "fiche": "latin-10",
+  "fiche": "latin-11",
   "src": "autres-matieres/svg/latin-rome.svg"
  },
  {
   "nom": "latin-equus",
   "titre": "Déclinaison de equus",
-  "fiche": "latin-10",
+  "fiche": "latin-11",
   "src": "autres-matieres/svg/latin-equus.svg"
  }
 ];

@@ -503,6 +503,56 @@ def svt():
 
 # ---------------------------------------------------------------- LATIN
 def latin():
+    # 16 a. Tableau de la deuxième déclinaison : dominus, ager, templum
+    ORANGE = "#c0392b"
+    def mot(radical, fin):
+        if not fin:
+            return radical
+        return f'{radical}-<tspan style="fill:{ORANGE};font-weight:700">{fin}</tspan>'
+    noms = [("dominus, i : le maître", "domin", [("us", "i"), ("e", "i"), ("um", "os"), ("i", "orum"), ("o", "is"), ("o", "is")]),
+            ("ager, agri : le champ", "agr", [(None, "i"), (None, "i"), ("um", "os"), ("i", "orum"), ("o", "is"), ("o", "is")]),
+            ("templum, i : le temple", "templ", [("um", "a"), ("um", "a"), ("um", "a"), ("i", "orum"), ("o", "is"), ("o", "is")])]
+    cas = ["Nominatif", "Vocatif", "Accusatif", "Génitif", "Datif", "Ablatif"]
+    x0, lc, lv, h = 30, 120, 120, 34
+    y0 = 56
+    c = txt(450, 36, "La deuxième déclinaison", "t")
+    TETE, JAUNE = "#c9d9ec", "#f6d77a"
+    c += f'<rect x="{x0+lc}" y="{y0}" width="{4*lv}" height="{h}" fill="{TETE}" stroke="#fff"/>' + txt(x0 + lc + 2 * lv, y0 + 22, "Masculin", "t")
+    c += f'<rect x="{x0+lc+4*lv}" y="{y0}" width="{2*lv}" height="{h}" fill="{TETE}" stroke="#fff"/>' + txt(x0 + lc + 5 * lv, y0 + 22, "Neutre", "t")
+    for k, (titre, _, _) in enumerate(noms):
+        x = x0 + lc + 2 * k * lv
+        c += f'<rect x="{x}" y="{y0+h}" width="{2*lv}" height="{h}" fill="#fff" stroke="#d9dce3"/>' + txt(x + lv, y0 + h + 22, titre)
+    y = y0 + 2 * h
+    c += f'<rect x="{x0}" y="{y}" width="{lc}" height="{h}" fill="{TETE}" stroke="#fff"/>' + txt(x0 + lc / 2, y + 22, "Cas", "t")
+    for k in range(6):
+        x = x0 + lc + k * lv
+        c += f'<rect x="{x}" y="{y}" width="{lv}" height="{h}" fill="{JAUNE}" stroke="#fff"/>' + txt(x + lv / 2, y + 22, "Singulier" if k % 2 == 0 else "Pluriel", "t")
+    for i, nom_cas in enumerate(cas):
+        yy = y + (i + 1) * h
+        c += f'<rect x="{x0}" y="{yy}" width="{lc}" height="{h}" fill="{TETE}" stroke="#fff"/>' + txt(x0 + lc / 2, yy + 22, nom_cas, "t")
+        for k, (_, rad, fins) in enumerate(noms):
+            sg, pl = fins[i]
+            for j, fin in enumerate((sg, pl)):
+                x = x0 + lc + (2 * k + j) * lv
+                contenu = "ager" if (rad == "agr" and fin is None) else mot(rad, fin)
+                c += f'<rect x="{x}" y="{yy}" width="{lv}" height="{h}" fill="{"#fff" if i % 2 else PAPIER}" stroke="#d9dce3"/>' + txt(x + lv / 2, yy + 22, contenu)
+    c += txt(450, 392, "En rouge : les terminaisons. ager garde son e au nominatif et au vocatif singuliers, puis perd le e (radical agr-).", "p")
+    c += txt(450, 410, "Les neutres (templum) ont le même mot au nominatif, au vocatif et à l'accusatif ; au pluriel, ils finissent en -a.", "p")
+    ecrire("latin-deuxieme-declinaison", "Tableau de la 2e déclinaison (dominus, ager, templum)", "latin-10", svg(900, 428, c, "La deuxième déclinaison"))
+
+    # 16 b. Les adjectifs de la première classe : bonus, a, um
+    c = txt(400, 34, "Les adjectifs de la première classe : bonus, a, um", "t")
+    rouge = lambda r, f: f'{r}<tspan style="fill:{ORANGE};font-weight:700">{f}</tspan>'
+    c += f'<rect x="320" y="56" width="160" height="40" rx="18" fill="#fff" stroke="{GRIS}" stroke-width="1.5"/>' + txt(400, 82, f'bon<tspan style="fill:{ORANGE};font-weight:700">us, a, um</tspan>', "t")
+    boites = [(150, "bonus", ("bon", "us"), "nominatif masculin", "comme dominus"), (400, "bona", ("bon", "a"), "nominatif féminin", "comme rosa"), (650, "bonum", ("bon", "um"), "nominatif neutre", "comme templum")]
+    for x, _, (r, f), l1, l2 in boites:
+        c += f'<path d="M400 96 L{x} 160" stroke="#5f7d8c" stroke-width="2"/>'
+        c += f'<rect x="{x-110}" y="160" width="220" height="100" rx="14" fill="#fff" stroke="{GRIS}" stroke-width="1.5"/>'
+        c += txt(x, 190, rouge(r, f), "t") + txt(x, 216, l1) + txt(x, 236, "singulier") + txt(x, 254, l2, "p", couleur=BLEU)
+    c += txt(400, 292, "L'adjectif s'accorde en genre, en nombre et en cas avec le nom auquel il se rapporte.", "p")
+    c += txt(400, 312, "Multi discipuli novos libros legunt. : multi → discipuli (nominatif masculin pluriel) ; novos → libros (accusatif masculin pluriel).", "p")
+    ecrire("latin-bonus-a-um", "Adjectifs de la première classe : bonus, a, um", "latin-10", svg(800, 330, c, "bonus, a, um"))
+
     # 16. Une place de Rome (remplace la case de bande dessinée, sous droits)
     c = txt(400, 32, "Une rue de Rome : templa, statuae, via", "t")
     c += '<rect x="20" y="50" width="760" height="300" fill="#dbe9f6"/><rect x="20" y="300" width="760" height="50" fill="#d9c7a3"/>'
@@ -519,7 +569,7 @@ def latin():
     c += statue(250, 210) + statue(550, 210)
     c += txt(135, 80, "templum", "p") + txt(400, 58, "templum magnum", "p") + txt(665, 108, "templum", "p") + txt(250, 202, "statua", "p") + txt(550, 202, "statua", "p")
     c += txt(400, 374, "Templa multa sunt. Via magna est. Statuae deorum novae sunt.", "p")
-    ecrire("latin-rome", "Une rue de Rome (templa, statuae, via)", "latin-10", svg(800, 390, c, "Une rue de Rome"))
+    ecrire("latin-rome", "Une rue de Rome (templa, statuae, via)", "latin-11", svg(800, 390, c, "Une rue de Rome"))
 
     # 17. Tableau de déclinaison de equus
     lignes = [("Nominatif", "equus", "equi"), ("Vocatif", "eque", "equi"), ("Accusatif", "equum", "equos"), ("Génitif", "equi", "equorum"),
@@ -532,7 +582,7 @@ def latin():
         fin = lambda m, col: "equ" + f'<tspan style="fill:{col};font-weight:700">{m[3:]}</tspan>'
         c += txt(140, y + 22, cas) + txt(310, y + 22, fin(s, ROUGE)) + txt(460, y + 22, fin(p, BLEU))
     c += txt(300, 312, "Radical equ- + terminaison. equorum (génitif pluriel) était l'intrus de la liste au singulier.", "p")
-    ecrire("latin-equus", "Déclinaison de equus", "latin-10", svg(600, 330, c, "Déclinaison de equus"))
+    ecrire("latin-equus", "Déclinaison de equus", "latin-11", svg(600, 330, c, "Déclinaison de equus"))
 
 
 def main():

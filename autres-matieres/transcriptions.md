@@ -476,6 +476,57 @@ La paroi intestinale, très fine, comprend de très nombreux replis appelés **v
 
 # LATIN
 
+## La deuxième déclinaison – Observons, Retenons
+
+*(Page de manuel imprimée, Nathan 2025, sans réponse manuscrite sur la photo. Code QR « Toutes les ressources » : http://college.nathan.fr/dixit25-26 ; adresse imprimée à côté : college.nathan.fr/dixit25-26. Pictogrammes « Leçon animée » et « Exercices interactifs ».)*
+
+### Observons
+
+**a.** Soulignez les terminaisons des noms au nominatif.
+
+**b.** Encadrez celles des noms à l'accusatif.
+
+**c.** Surlignez en bleu celle du nom au génitif singulier.
+
+**d.** Surlignez en jaune celle du nom au datif pluriel.
+
+*Filius domini spectat servum.* Le fils du maître regarde l'esclave.
+
+*Domini dant agros servis.* Les maîtres donnent des champs aux esclaves.
+
+### Retenons
+
+- La deuxième déclinaison comporte des noms **masculins** et des noms **neutres**.
+- Pour quelques noms, le nominatif et le vocatif singuliers sont en **-er**.
+
+**Exemples :** *puer, i, m.* : l'enfant – *ager, agri, m.* : le champ.
+
+**La deuxième déclinaison**
+
+| Cas | dominus, i : le maître (masc.) — Singulier | Pluriel | ager, agri : le champ (masc.) — Singulier | Pluriel | templum, i : le temple (neutre) — Singulier | Pluriel |
+|---|---|---|---|---|---|---|
+| Nominatif | domin-us | domin-i | ager | agr-i | templ-um | templ-a |
+| Vocatif | domin-e | domin-i | ager | agr-i | templ-um | templ-a |
+| Accusatif | domin-um | domin-os | agr-um | agr-os | templ-um | templ-a |
+| Génitif | domin-i | domin-orum | agr-i | agr-orum | templ-i | templ-orum |
+| Datif | domin-o | domin-is | agr-o | agr-is | templ-o | templ-is |
+| Ablatif | domin-o | domin-is | agr-o | agr-is | templ-o | templ-is |
+
+### Les adjectifs de la première classe
+
+- On appelle « adjectifs de la première classe » les adjectifs du type **bonus, a, um** :
+  - *bonus* : nominatif masculin singulier ;
+  - *bona* : nominatif féminin singulier ;
+  - *bonum* : nominatif neutre singulier.
+- Ils se déclinent avec les terminaisons de **dominus / rosa / templum**.
+- L'adjectif **s'accorde** en **genre**, en **nombre** et en **cas** avec le **nom** auquel il se rapporte.
+
+**Exemple :** *Multi discipuli novos libros legunt.* De nombreux élèves lisent de nouveaux livres.
+
+*(Bas de page : « © Nathan 2025 – Photocopie non autorisée. »)*
+
+---
+
 ## 2. L'origine de Rome – Exerçons-nous
 
 *(Fiche imprimée, sans réponse manuscrite sur la photo.)*
