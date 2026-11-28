@@ -1,4 +1,4 @@
-// Version : 1.0
+// Version : 1.1
 // =====================================================================
 // PAGE « PRATIQUER » — ouverte par l'item « DM (Devoirs de Maison) » du menu horizontal.
 //
@@ -28,28 +28,76 @@ const PRATIQUER_ONGLETS = [
 let pratiquerOnglet = "exercices";
 
 // --- Barre de la page (créée une fois, juste avant #layout) ---
+// Logo animé de Pratiquer (à droite de la barre) : un élève passe un examen sur un banc, le cartable à
+// ses pieds, une goutte de sueur au front ; en face, le prof répète ses trois conseils en bulles (cycle de 9 s).
+const PRATIQUER_LOGO = `
+  <div class="prat-logo">
+    <svg viewBox="0 0 330 118" role="img" aria-labelledby="prat-logo-titre">
+      <title id="prat-logo-titre">Pratiquer, Devoirs de Maison : un élève passe un examen pendant que son prof lui dit « Pratiquer, pratiquer, pratiquer », « Répéter, répéter, répéter », « Find a way or find excuses »</title>
+      <line x1="4" y1="113" x2="326" y2="113" class="pl-sol"/>
+      <!-- chaise -->
+      <path d="M30 46 V112 M30 80 H62 M60 80 V112" class="pl-chaise"/>
+      <!-- cartable aux pieds -->
+      <g class="pl-cartable">
+        <rect x="92" y="94" width="22" height="18" rx="4"/>
+        <path d="M92 101 H114" class="pl-rabat"/>
+        <path d="M98 94 v-4 h10 v4" class="pl-poignee"/>
+      </g>
+      <!-- banc d'examen -->
+      <path d="M78 74 H150 M86 76 V112 M142 76 V112" class="pl-banc"/>
+      <rect x="100" y="70" width="30" height="4" rx="1" class="pl-copie"/>
+      <!-- élève -->
+      <g class="pl-eleve">
+        <path d="M48 52 L52 80" class="pl-buste"/>
+        <path d="M52 80 H82 V111 H90" class="pl-jambe"/>
+        <g class="pl-bras"><path d="M50 58 L74 66 L104 69"/><path d="M104 69 L110 61" class="pl-crayon"/></g>
+        <circle cx="48" cy="38" r="11" class="pl-tete"/>
+        <path d="M37 35 Q42 24 56 28 Q60 31 59 36" class="pl-cheveux"/>
+        <circle cx="54" cy="39" r="1.4" class="pl-oeil"/>
+        <path d="M51 44 q3 1.5 5 -0.5" class="pl-bouche"/>
+        <path class="pl-goutte" d="M57 31 q2.2 3.2 0 4.6 q-2.2 -1.4 0 -4.6z"/>
+      </g>
+      <!-- prof -->
+      <g class="pl-prof">
+        <path d="M286 54 V86 M286 86 L278 112 M286 86 L294 112" class="pl-corps"/>
+        <path d="M286 62 L300 78" class="pl-bras-repos"/>
+        <g class="pl-index"><path d="M286 62 L268 54 L262 44"/></g>
+        <circle cx="286" cy="40" r="11" class="pl-tete-prof"/>
+        <path d="M276 36 h8 M276 36 a3 3 0 1 0 6 0" class="pl-lunettes"/>
+        <path d="M277 46 q3 2 6 0" class="pl-bouche-prof"/>
+      </g>
+      <!-- bulles -->
+      <g class="pl-bulle">
+        <path d="M76 2 H266 a8 8 0 0 1 8 8 V26 a8 8 0 0 1 -8 8 H262 L272 46 L246 34 H76 a8 8 0 0 1 -8 -8 V10 a8 8 0 0 1 8 -8z"/>
+        <text x="171" y="23" class="pl-mot pl-m1">Pratiquer, pratiquer, pratiquer !</text>
+        <text x="171" y="23" class="pl-mot pl-m2">Répéter, répéter, répéter !</text>
+        <text x="171" y="23" class="pl-mot pl-m3">Find a way or find excuses.</text>
+      </g>
+    </svg>
+  </div>`;
+
 function pratiquerBarre() {
   let bar = document.getElementById("pratiquer-bar");
   if (bar) return bar;
   bar = document.createElement("header");
   bar.id = "pratiquer-bar";
   bar.innerHTML = `
-    <div class="prat-top">
+    <div class="prat-gauche">
       <div class="prat-retours">
         <a href="#" class="prat-retour" onclick="quitterPratiquer(); return false;" title="Retour à l'accueil de MathSite">&larr; MathSite</a>
         <a href="https://famzak.github.io/" class="prat-retour" title="Retour à FamZakSites">&larr; FamZakSites</a>
       </div>
-      <div class="prat-titre"><span class="prat-titre-main">Pratiquer</span><span class="prat-titre-sous">Devoirs de Maison</span></div>
+      <nav class="prat-onglets" aria-label="Rubriques de Pratiquer">
+        ${PRATIQUER_ONGLETS.map(o => `<a href="#" data-prat="${o.key}" onclick="loadPratiquer('${o.key}'); return false;">${escapeHtml(o.label)}</a>`).join("")}
+        <div class="nav-search open" id="prat-search-box">
+          <button type="button" id="prat-search-toggle" class="search-toggle" onclick="document.getElementById('prat-search').focus()" aria-controls="prat-search" aria-label="Rechercher dans Pratiquer" title="Rechercher dans Pratiquer">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+          </button>
+          <input id="prat-search" placeholder="Rechercher dans Pratiquer…" title="+ = ET, espace = OU" aria-label="Rechercher dans Pratiquer" autocomplete="off" />
+        </div>
+      </nav>
     </div>
-    <nav class="prat-onglets" aria-label="Rubriques de Pratiquer">
-      ${PRATIQUER_ONGLETS.map(o => `<a href="#" data-prat="${o.key}" onclick="loadPratiquer('${o.key}'); return false;">${escapeHtml(o.label)}</a>`).join("")}
-      <div class="nav-search" id="prat-search-box">
-        <button type="button" id="prat-search-toggle" class="search-toggle" onclick="pratiquerToggleRecherche()" aria-controls="prat-search" aria-expanded="false" aria-label="Rechercher dans Pratiquer" title="Rechercher dans Pratiquer">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-        </button>
-        <input id="prat-search" placeholder="Rechercher... (+ = ET, espace = OU)" aria-label="Rechercher dans Pratiquer" autocomplete="off" />
-      </div>
-    </nav>`;
+    ${PRATIQUER_LOGO}`;
   const layout = document.getElementById("layout");
   layout.parentNode.insertBefore(bar, layout);
   return bar;
@@ -59,6 +107,8 @@ function entrerPratiquer(onglet) {
   pratiquerBarre();
   document.body.classList.add("mode-pratiquer");
   if (onglet) pratiquerOnglet = onglet;
+  const bar = document.getElementById("pratiquer-bar");
+  if (bar) document.documentElement.style.setProperty("--prat-h", bar.offsetHeight + "px");
   document.querySelectorAll("#pratiquer-bar [data-prat]").forEach(a =>
     a.classList.toggle("active", a.dataset.prat === pratiquerOnglet));
   if (typeof setActiveNav === "function") setActiveNav("dm");
@@ -337,8 +387,8 @@ function pratiquerSetRecherche(open) {
   const btn = document.getElementById("prat-search-toggle");
   const input = document.getElementById("prat-search");
   if (!box || !btn || !input) return;
-  box.classList.toggle("open", open);
-  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  // La barre de recherche reste toujours visible (juste après le dernier onglet).
+  box.classList.add("open");
   if (open) input.focus();
 }
 function pratiquerToggleRecherche() {
@@ -370,4 +420,10 @@ document.addEventListener("keydown", e => {
     const btn = document.getElementById("prat-search-toggle");
     if (btn) btn.focus();
   }
+});
+
+// Hauteur de la barre de Pratiquer (elle varie avec la largeur) : la zone de contenu prend le reste de l'écran.
+window.addEventListener("resize", () => {
+  const bar = document.getElementById("pratiquer-bar");
+  if (bar && document.body.classList.contains("mode-pratiquer")) document.documentElement.style.setProperty("--prat-h", bar.offsetHeight + "px");
 });
