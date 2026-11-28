@@ -121,6 +121,15 @@ function amLibelleLien(url) {
 }
 
 // --- Page Évaluations : date de création puis Quiz-X / Exercices-X ---
+// Liens des codes QR des fiches sources d'une matière : proposés comme une évaluation à faire.
+function amLiensQR(m) {
+  const vus = new Set();
+  return m.sources.flatMap(id => {
+    const f = amFiche(id);
+    return f ? f.liens.filter(l => l.type === "qr" && !vus.has(l.url) && vus.add(l.url)).map(l => ({ url: l.url, fiche: f.titre })) : [];
+  });
+}
+
 function amPageEvaluations() {
   const E = amEvals();
   return `
@@ -133,6 +142,7 @@ function amPageEvaluations() {
           <div class="am-eval-liens">
             <a href="#" class="am-bouton" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}'); return false;">Quiz-${escapeHtml(m.nom)} <small>${m.quiz.length} questions</small></a>
             <a href="#" class="am-bouton am-bouton-2" onclick="loadPreparationsAutresMatieres('exercices','${m.cle}'); return false;">Exercices-${escapeHtml(m.nom)} <small>${m.exercices.length} exercices</small></a>
+            ${amLiensQR(m).map((l, i, t) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="am-bouton am-bouton-qr" title="Code QR de la fiche « ${escapeHtml(l.fiche)} » : ${escapeHtml(l.url)}">Code QR-${escapeHtml(m.nom)}${t.length > 1 ? " " + (i + 1) : ""} ↗ <small>ressources en ligne</small></a>`).join("")}
           </div>
           <p class="am-sources">Fiches : ${m.sources.map(id => { const f = amFiche(id); return f ? `<a href="#" onclick="loadPreparationsAutresMatieres('sources','${id}'); return false;" title="${escapeHtml(f.titre)}">${escapeHtml(amCourt(f.titre))}</a>` : ""; }).join(" · ")}</p>
         </div>`).join("")}

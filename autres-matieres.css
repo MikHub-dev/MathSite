@@ -51,6 +51,10 @@
 .am-bouton:hover { background: #a8c2ff; }
 .am-bouton-2 { background: #ffd166; }
 .am-bouton-2:hover { background: #ffe199; }
+.am-bouton-qr { background: #7fd1a8; }
+.am-bouton-qr:hover { background: #a9e4c6; }
+.am-bouton-qr { white-space: nowrap; }
+.am-bouton-qr small { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .am-sources { font-size: .82rem; color: #9a9a9a; margin: 0; }
 .am-sources a { color: #9fb3d6; }
 .am-titre-page { color: #7aa2ff; margin: 14px 0 4px; }
