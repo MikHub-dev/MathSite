@@ -1,4 +1,4 @@
-// Version : 1.0
+// Version : 1.1
 // =====================================================================
 // ONGLET « PRÉPARATIONS AUX AUTRES MATIÈRES » de la page Pratiquer (pratiquer.js).
 //
@@ -140,7 +140,7 @@ function amPageEvaluations() {
           <h2>${escapeHtml(m.nom)}</h2>
           <p class="search-menu-path">${escapeHtml(m.titre)}</p>
           <div class="am-eval-liens">
-            <a href="#" class="am-bouton" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}'); return false;">Quiz-${escapeHtml(m.nom)} <small>${m.quiz.length} questions</small></a>
+            ${m.quiz.map((qz, k) => `<a href="#" class="am-bouton" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}:${k + 1}'); return false;" title="${escapeHtml(qz.titre)}"><span class="am-nw">Quiz-${escapeHtml(m.nom)} ${k + 1}</span> <small>${escapeHtml(qz.titre)}<span class="am-nw"> · ${qz.questions.length} q.</span></small></a>`).join("")}
             <a href="#" class="am-bouton am-bouton-2" onclick="loadPreparationsAutresMatieres('exercices','${m.cle}'); return false;">Exercices-${escapeHtml(m.nom)} <small>${m.exercices.length} exercices</small></a>
             ${amLiensQR(m).map((l, i, t) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="am-bouton am-bouton-qr" title="Code QR de la fiche « ${escapeHtml(l.fiche)} » : ${escapeHtml(l.url)}">Code QR-${escapeHtml(m.nom)}${t.length > 1 ? " " + (i + 1) : ""} ↗ <small>ressources en ligne</small></a>`).join("")}
           </div>
@@ -159,6 +159,14 @@ function amSchemasMatiere(m) {
 }
 
 function amMatiere(cle) { return amEvals().matieres.find(m => m.cle === cle); }
+// « maths:3 » → la matière et son 3e quiz (le 1er si le numéro manque).
+function amQuizDe(arg) {
+  const [cle, num] = String(arg || "").split(":");
+  const m = amMatiere(cle);
+  if (!m || !m.quiz.length) return null;
+  const k = Math.min(Math.max(Number(num) || 1, 1), m.quiz.length);
+  return { m, k, qz: m.quiz[k - 1], ref: `${m.cle}:${k}` };
+}
 
 function amRetourEvals() {
   return `<button class="back-btn" onclick="loadPreparationsAutresMatieres('evaluations')">← Évaluations</button>`;
@@ -172,16 +180,19 @@ function amMelange(n) {
   return t;
 }
 
-function amPageQuiz(cle) {
-  const m = amMatiere(cle);
-  if (!m) return amPageEvaluations();
+function amPageQuiz(arg) {
+  const Q = amQuizDe(arg);
+  if (!Q) return amPageEvaluations();
+  const { m, k, qz } = Q;
+  const nav = m.quiz.map((x, i) => `<a href="#" class="${i + 1 === k ? "active" : ""}" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}:${i + 1}'); return false;" title="${escapeHtml(x.titre)}">${i + 1}</a>`).join("");
   return `
     ${amRetourEvals()}
-    <h2 class="am-titre-page">Quiz-${escapeHtml(m.nom)}</h2>
-    <p class="subtitle">${escapeHtml(m.titre)} · ${m.quiz.length} questions · une seule bonne réponse par question.</p>
+    <h2 class="am-titre-page">Quiz-${escapeHtml(m.nom)} ${k} : ${escapeHtml(qz.titre)}</h2>
+    <p class="subtitle">${escapeHtml(m.titre)} · ${qz.questions.length} questions · une seule bonne réponse par question.</p>
+    <nav class="am-quiz-nav" aria-label="Les quiz de ${escapeHtml(m.nom)}">Quiz : ${nav}</nav>
     ${amSchemasMatiere(m)}
-    <form class="am-quiz" id="am-quiz" onsubmit="amCorrigerQuiz('${m.cle}'); return false;">
-      ${m.quiz.map((q, i) => `
+    <form class="am-quiz" id="am-quiz" onsubmit="amCorrigerQuiz('${Q.ref}'); return false;">
+      ${qz.questions.map((q, i) => `
         <fieldset class="am-q" id="am-q-${i}">
           <legend><span class="am-num">${i + 1}</span> ${escapeHtml(q.q)}</legend>
           ${amMelange(q.c.length).map(j => `<label data-choix="${j}"><input type="radio" name="q${i}" value="${j}"> ${escapeHtml(q.c[j])}</label>`).join("")}
@@ -189,18 +200,20 @@ function amPageQuiz(cle) {
         </fieldset>`).join("")}
       <div class="am-quiz-pied">
         <button type="submit" class="am-bouton">Corriger mon quiz</button>
-        <button type="button" class="back-btn" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}')">Recommencer</button>
+        <button type="button" class="back-btn" onclick="loadPreparationsAutresMatieres('quiz','${Q.ref}')">Recommencer</button>
+        ${k < m.quiz.length ? `<button type="button" class="back-btn" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}:${k + 1}')">Quiz suivant →</button>` : ""}
         <span id="am-score" class="am-score"></span>
       </div>
     </form>`;
 }
 
-function amCorrigerQuiz(cle) {
-  const m = amMatiere(cle);
+function amCorrigerQuiz(arg) {
+  const Q = amQuizDe(arg);
   const form = document.getElementById("am-quiz");
-  if (!m || !form) return;
+  if (!Q || !form) return;
+  const liste = Q.qz.questions;
   let bon = 0, vides = 0;
-  m.quiz.forEach((q, i) => {
+  liste.forEach((q, i) => {
     const fs = document.getElementById("am-q-" + i);
     const choix = form.querySelector(`input[name="q${i}"]:checked`);
     const rep = choix ? Number(choix.value) : -1;
@@ -216,9 +229,9 @@ function amCorrigerQuiz(cle) {
     ex.innerHTML = `<strong>${ok ? "Bravo !" : rep === -1 ? "Pas de réponse." : "À revoir."}</strong> ${escapeHtml(q.e)}
       ${f ? `<a href="#" onclick="loadPreparationsAutresMatieres('sources','${f.id}'); return false;">Revoir la fiche ↗</a>` : ""}`;
   });
-  const note20 = Math.round(bon / m.quiz.length * 200) / 10;
+  const note20 = Math.round(bon / liste.length * 200) / 10;
   const s = document.getElementById("am-score");
-  s.innerHTML = `${bon} / ${m.quiz.length} bonnes réponses, soit <strong>${String(note20).replace(".", ",")} / 20</strong>${vides ? ` (${vides} sans réponse)` : ""}.`;
+  s.innerHTML = `${bon} / ${liste.length} bonnes réponses, soit <strong>${String(note20).replace(".", ",")} / 20</strong>${vides ? ` (${vides} sans réponse)` : ""}.`;
   s.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 

@@ -1,10 +1,11 @@
-// Version : 1.0
+// Version : 1.1
 // =====================================================================
 // Évaluations de « Préparations aux autres matières » (page Évaluations de l'onglet).
 // Rédigées par Claude d'après les fiches de autres-matieres-data.js.
-// Une évaluation = une matière : un quiz court (10 à 20 questions, réponse expliquée)
-// et 3 à 5 exercices robustes (énoncé + correction rédigée, à faire sur le cahier).
-// q : question ; c : choix ; r : indice de la bonne réponse ; e : explication ; f : fiche source.
+// Une évaluation = une matière : plusieurs quiz de 15 questions (réponse expliquée), rangés par notion,
+// et des exercices robustes (énoncé + correction rédigée, à faire sur le cahier).
+// Les quiz et les exercices ajoutés le 28/11/2026 au soir sont dans autres-matieres-eval-<matière>.js
+// (window.AM_EVAL_PLUS), chargés AVANT ce fichier.
 // =====================================================================
 window.AUTRES_MATIERES_EVALUATIONS = {
   creeLe: "2026-11-28",
@@ -13,24 +14,7 @@ window.AUTRES_MATIERES_EVALUATIONS = {
       cle: "maths", nom: "Maths",
       titre: "Symétrie centrale et nombres relatifs",
       sources: ["maths-1", "maths-2"],
-      quiz: [
-        { q: "Le point A' est le symétrique du point A par rapport au point O si…", c: ["O est sur la droite (AA')", "O est le milieu du segment [AA']", "OA = 2 × OA'", "(AA') est perpendiculaire à O"], r: 1, e: "Définition du cours : O est le milieu de [AA']. Sur la figure, on code OA = OA' avec les mêmes petits traits.", f: "maths-1" },
-        { q: "Quel est le symétrique du point O par rapport à O ?", c: ["Il n'existe pas", "Un point à la même distance de O", "Le point O lui-même", "Tout le cercle de centre O"], r: 2, e: "Remarque du cours : le point O est son propre symétrique.", f: "maths-1" },
-        { q: "Le symétrique d'une droite par rapport à un point est…", c: ["une droite parallèle", "une droite perpendiculaire", "un segment", "la même droite, toujours"], r: 0, e: "La symétrie centrale conserve le parallélisme : l'image d'une droite est une droite parallèle (la même droite si elle passe par O).", f: "maths-1" },
-        { q: "[AB] mesure 5 cm. Son symétrique [A'B'] par rapport à O mesure…", c: ["2,5 cm", "5 cm", "10 cm", "ça dépend de la position de O"], r: 1, e: "La symétrie centrale conserve les longueurs : [A'B'] est un segment parallèle de même longueur.", f: "maths-1" },
-        { q: "Le symétrique d'un cercle de rayon 3 cm est…", c: ["un cercle de rayon 6 cm", "un cercle de rayon 3 cm", "un demi-cercle", "un cercle de même centre"], r: 1, e: "Un cercle de même rayon, dont le centre est le symétrique du centre de départ.", f: "maths-1" },
-        { q: "Un angle de 47° a pour symétrique un angle de…", c: ["133°", "47°", "94°", "43°"], r: 1, e: "La symétrie centrale conserve les angles (et les longueurs, et le parallélisme).", f: "maths-1" },
-        { q: "Combien d'axes de symétrie a un carré ?", c: ["1", "2", "4", "une infinité"], r: 2, e: "Tableau des figures usuelles : quatre axes de symétrie et un centre de symétrie O.", f: "maths-1" },
-        { q: "Laquelle de ces figures n'a PAS de centre de symétrie ?", c: ["Le rectangle", "Le losange", "Le cercle", "Le triangle équilatéral"], r: 3, e: "Rectangle, losange, carré et cercle ont un centre de symétrie (le point O du tableau). Le triangle équilatéral a 3 axes mais aucun centre.", f: "maths-1" },
-        { q: "(+5) + (−4) = ?", c: ["+9", "−1", "+1", "−9"], r: 2, e: "Signes contraires : on garde le signe de celui qui a la plus grande distance à zéro (+5) et on soustrait : 5 − 4 = 1. Résultat (+1).", f: "maths-2" },
-        { q: "(−5) + (+4) = ?", c: ["−1", "+1", "−9", "+9"], r: 0, e: "Signes contraires : le signe de −5 l'emporte, 5 − 4 = 1. Résultat (−1).", f: "maths-2" },
-        { q: "(−7) + (−6) = ?", c: ["+13", "−1", "−13", "+1"], r: 2, e: "Même signe : on garde le signe commun (−) et on additionne les distances à zéro : 7 + 6 = 13.", f: "maths-2" },
-        { q: "(−3) − (+8) = ?", c: ["−11", "+5", "−5", "+11"], r: 0, e: "Soustraire, c'est additionner l'opposé : (−3) + (−8) = (−11). C'est le piège corrigé en rouge sur la fiche (C = −9).", f: "maths-2" },
-        { q: "(+2) − (−9) = ?", c: ["−7", "+11", "−11", "+7"], r: 1, e: "(+2) − (−9) = (+2) + (+9) = (+11).", f: "maths-2" },
-        { q: "A = −(−3) + (−4) + (−5) − (+6) − (−4) + (+7). Combien vaut A ?", c: ["−1", "+1", "−11", "+29"], r: 0, e: "On transforme les soustractions : A = 3 − 4 − 5 − 6 + 4 + 7. Positifs : 3 + 4 + 7 = 14. Négatifs : 4 + 5 + 6 = 15. A = 14 − 15 = −1.", f: "maths-2" },
-        { q: "Sur une droite graduée, A a pour abscisse 2 et B a pour abscisse −1. AB = ?", c: ["1", "3", "−3", "2"], r: 1, e: "La distance est la différence entre la plus grande et la plus petite abscisse : 2 − (−1) = 2 + 1 = 3. Une distance n'est jamais négative.", f: "maths-2" },
-        { q: "C a pour abscisse −5 et D a pour abscisse 5. CD = ?", c: ["0", "5", "10", "−10"], r: 2, e: "5 − (−5) = 5 + 5 = 10.", f: "maths-2" }
-      ],
+      quiz: window.AM_EVAL_PLUS.maths.quiz,
       exercices: [
         {
           titre: "Construire un symétrique sur quadrillage",
@@ -57,32 +41,13 @@ window.AUTRES_MATIERES_EVALUATIONS = {
           enonce: "<p>À Moscou, un matin de janvier, il fait −7 °C à 6 h et +5 °C à 14 h. Le soir, la température baisse de 9 degrés.</p><p>1. Quel écart de température y a-t-il entre 6 h et 14 h ?<br>2. Quelle température fait-il le soir ?<br>3. Sur une droite graduée, place M (−7), N (5) et P (−4). Calcule MN, MP et NP.</p>",
           correction: "<p>1. Écart = 5 − (−7) = 5 + 7 = <strong>12 degrés</strong>.</p><p>2. 5 + (−9) = <strong>−4 °C</strong>.</p><p>3. MN = 5 − (−7) = 12 ; MP = −4 − (−7) = −4 + 7 = 3 ; NP = 5 − (−4) = 9. Vérification : MP + PN = 3 + 9 = 12 = MN, car P est entre M et N.</p>"
         }
-      ]
+      ].concat(window.AM_EVAL_PLUS.maths.exercices)
     },
     {
       cle: "svt", nom: "SVT",
       titre: "La digestion",
       sources: ["svt-3", "svt-4", "svt-5", "svt-6", "svt-7", "svt-8", "svt-9"],
-      quiz: [
-        { q: "La digestion, c'est…", c: ["l'évacuation des excréments", "la simplification des aliments en nutriments", "le passage du sang dans les organes", "la mastication seulement"], r: 1, e: "Vocabulaire de l'activité 1 : transformation mécanique (mastication, brassage) et chimique (enzymes) des aliments en nutriments.", f: "svt-3" },
-        { q: "Une enzyme est…", c: ["un organe du tube digestif", "un nutriment", "une substance qui permet une transformation chimique", "un aliment riche en sucre"], r: 2, e: "Une enzyme permet de transformer les aliments en nutriments (ex. : l'amylase).", f: "svt-3" },
-        { q: "Quel organe conduit le bol alimentaire jusqu'à l'estomac ?", c: ["L'œsophage", "L'intestin grêle", "Le gros intestin", "Le pancréas"], r: 0, e: "« Je ressemble à un tube qui peut se contracter » : l'œsophage (réponse a).", f: "svt-3" },
-        { q: "Où les nutriments sont-ils absorbés ?", c: ["Dans l'estomac", "Dans la bouche", "Dans l'intestin grêle", "Dans le rectum"], r: 2, e: "L'intestin grêle, très long et plein de replis, est le lieu de l'absorption des nutriments.", f: "svt-9" },
-        { q: "Quel est le rôle du gros intestin ?", c: ["Broyer les aliments", "Récupérer les restes non digérés et former les excréments", "Produire la salive", "Absorber tout le glucose"], r: 1, e: "Réponse g du « Qui suis-je ? » : il stocke les excréments avant leur évacuation par l'anus.", f: "svt-3" },
-        { q: "Dans l'expérience de Réaumur, la viande protégée par un tube en fer blanc a perdu de la matière. Cela montre que…", c: ["les dents broient la viande", "les aliments subissent aussi une action chimique", "la buse ne digère pas la viande", "le fer blanc se dissout"], r: 1, e: "Le tube empêche toute action mécanique ; pourtant la viande change : il y a une autre action, chimique.", f: "svt-7" },
-        { q: "Dans l'expérience de Spallanzani, quel est le facteur variable entre les tubes A et B ?", c: ["La température", "La présence de suc gastrique", "La durée", "Le morceau de viande"], r: 1, e: "Le prof l'a écrit en rouge : seul le suc gastrique change entre A et B (même viande, même eau, 37 °C, 4 h).", f: "svt-4" },
-        { q: "L'eau iodée devient bleu-noir. Cela indique la présence…", c: ["de glucose", "d'amidon", "de protéines", "d'eau"], r: 1, e: "Test de l'amidon : bleu-noir = amidon présent ; jaune-orangé = absence d'amidon.", f: "svt-6" },
-        { q: "La bandelette-test devient verte. Cela signifie…", c: ["absence de glucose", "présence d'amidon", "présence de glucose (test positif)", "le test a raté"], r: 2, e: "Tube 2 en fin d'expérience : bandelette verte, test positif, présence de glucose.", f: "svt-6" },
-        { q: "L'amylase transforme…", c: ["le glucose en amidon", "l'amidon en glucose", "les protéines en acides aminés", "les lipides en acides gras"], r: 1, e: "Conclusion du TP : l'amylase transforme l'amidon en glucose, qui fournit l'énergie aux muscles.", f: "svt-6" },
-        { q: "Où trouve-t-on l'amylase utilisée dans le TP ?", c: ["Dans le sang", "Dans la salive", "Dans le gros intestin", "Dans les muscles"], r: 1, e: "Amylase salivaire : « enzyme présente dans notre salive » (Bilan).", f: "svt-7" },
-        { q: "À quelle température la solution de digestion est-elle active dans le TP ?", c: ["0 °C", "20 °C", "37 °C", "100 °C"], r: 2, e: "Placée à 37 °C (la température du corps) pendant 20 minutes.", f: "svt-5" },
-        { q: "À la fin de la digestion, les protéines deviennent…", c: ["du glucose", "des acides gras", "des acides aminés", "de l'amidon"], r: 2, e: "N.B. : amidon → glucose ; protéines → acides aminés ; lipides → acides gras.", f: "svt-9" },
-        { q: "À la fin de la digestion, les lipides (graisses) deviennent…", c: ["des acides gras", "des acides aminés", "du glucose", "des vitamines"], r: 0, e: "Voir le N.B. de la page Villosités.", f: "svt-9" },
-        { q: "À quoi servent les villosités intestinales ?", c: ["À broyer les aliments", "À augmenter la surface d'échange et faciliter l'absorption", "À fabriquer les excréments", "À ralentir le sang"], r: 1, e: "Bilan : de très nombreux replis appelés villosités augmentent la surface d'échange.", f: "svt-9" },
-        { q: "Quelle est la longueur de l'intestin grêle ?", c: ["50 cm", "1 à 2 m", "5 à 7 m", "20 m"], r: 2, e: "Situation-problème du TP de modélisation : entre 5 et 7 mètres, rangés grâce aux replis.", f: "svt-8" },
-        { q: "Après l'absorption, les nutriments passent…", c: ["dans le sang, par les capillaires", "dans l'air des poumons", "dans le gros intestin", "dans l'estomac"], r: 0, e: "Ils traversent la paroi très fine de la villosité et passent dans les capillaires : le sang sortant est riche en nutriments.", f: "svt-9" },
-        { q: "Lequel de ces organes ne produit PAS de suc digestif ?", c: ["Les glandes salivaires", "Le pancréas", "Le foie", "Le cœur"], r: 3, e: "Bilan : sucs produits par les glandes salivaires, le foie, le pancréas et des glandes de l'estomac et de l'intestin grêle.", f: "svt-7" }
-      ],
+      quiz: window.AM_EVAL_PLUS.svt.quiz,
       exercices: [
         {
           titre: "Le voyage de la pomme (à présenter à l'oral)",
@@ -104,34 +69,13 @@ window.AUTRES_MATIERES_EVALUATIONS = {
           enonce: "<p>Dans le TP de modélisation, Marc a mesuré : carton sans feuille, surface intérieure 114 cm² ; carton avec la feuille pliée en accordéon, surface 294,5 cm².</p><p>1. Quelle surface est la plus grande ? Écris la comparaison correctement avec le signe &lt; ou &gt;.<br>2. Combien de fois environ la surface est-elle multipliée par les replis ? (arrondis au dixième)<br>3. L'intestin grêle mesure environ 6 m et un élève de 5e mesure 1,50 m. Combien de fois l'intestin est-il plus long que l'élève ?<br>4. En deux phrases, explique pourquoi les replis et la grande longueur sont utiles.</p>",
           correction: "<p>1. La surface avec replis est la plus grande : <strong>294,5 cm² &gt; 114 cm²</strong> (sur la fiche, le signe était écrit à l'envers).</p><p>2. 294,5 ÷ 114 ≈ <strong>2,6</strong> : la surface est multipliée par environ 2,6.</p><p>3. 6 ÷ 1,5 = <strong>4</strong> : l'intestin est 4 fois plus long que l'élève. Il tient dans l'abdomen parce qu'il est replié.</p><p>4. Plus la surface de la paroi est grande, plus les nutriments peuvent passer vite dans le sang. Les replis et les villosités augmentent cette surface d'échange sans prendre plus de place dans le ventre.</p>"
         }
-      ]
+      ].concat(window.AM_EVAL_PLUS.svt.exercices)
     },
     {
       cle: "latin", nom: "Latin",
       titre: "La 2e déclinaison et L'origine de Rome : déclinaisons, être et adjectifs",
       sources: ["latin-10", "latin-11"],
-      quiz: [
-        { q: "La deuxième déclinaison comporte des noms…", c: ["féminins seulement", "masculins et neutres", "neutres seulement", "masculins, féminins et neutres"], r: 1, e: "Leçon « La deuxième déclinaison » : des noms masculins (dominus, ager) et des noms neutres (templum).", f: "latin-10" },
-        { q: "Quel est le génitif singulier de ager (le champ) ?", c: ["ageri", "agri", "agrum", "agro"], r: 1, e: "ager, agri, m. : le e disparaît dès qu'on ajoute une terminaison. Radical agr- : agri = « du champ ».", f: "latin-10" },
-        { q: "Dans « Domini dant agros servis », servis est au…", c: ["nominatif pluriel", "accusatif pluriel", "datif pluriel", "génitif singulier"], r: 2, e: "-is : datif (ou ablatif) pluriel. Ici datif, complément d'attribution : « aux esclaves ».", f: "latin-10" },
-        { q: "Quelle forme de bonus, a, um accorder à templum (nominatif neutre singulier) ?", c: ["bonus", "bona", "bonum", "boni"], r: 2, e: "L'adjectif s'accorde en genre, en nombre et en cas : templum bonum (neutre, singulier, nominatif).", f: "latin-10" },
-        { q: "Quel est le génitif singulier de equus (cheval) ?", c: ["equum", "equi", "equo", "eque"], r: 1, e: "equus, i, m. : le dictionnaire donne le génitif (equi). Il se traduit par « du cheval ».", f: "latin-11" },
-        { q: "Dans la liste equo – equi – equorum – equus – eque – equum – equo, quel est l'intrus ?", c: ["eque", "equorum", "equum", "equi"], r: 1, e: "equorum est un génitif PLURIEL : il n'a rien à faire dans la déclinaison au singulier.", f: "latin-11" },
-        { q: "Dans quel ordre récite-t-on les cas ?", c: ["nominatif, vocatif, accusatif, génitif, datif, ablatif", "nominatif, génitif, accusatif, datif, vocatif, ablatif", "accusatif, nominatif, datif, génitif, ablatif, vocatif", "nominatif, accusatif, ablatif, datif, génitif, vocatif"], r: 0, e: "Ordre habituel des manuels de collège : nominatif, vocatif, accusatif, génitif, datif, ablatif. D'où : equus, eque, equum, equi, equo, equo.", f: "latin-11" },
-        { q: "« eque » est au…", c: ["nominatif", "vocatif", "datif", "ablatif"], r: 1, e: "Le vocatif sert à appeler : « Ô cheval ! ». Pour les noms en -us, il est en -e.", f: "latin-11" },
-        { q: "« puellam » est au…", c: ["nominatif singulier", "accusatif singulier", "génitif pluriel", "ablatif singulier"], r: 1, e: "puella, ae, f. : -am est la terminaison de l'accusatif singulier (complément d'objet).", f: "latin-11" },
-        { q: "Le pluriel de « servum et puellam » est…", c: ["servi et puellae", "servos et puellas", "servis et puellis", "servorum et puellarum"], r: 1, e: "Accusatif pluriel : -os pour servus, -as pour puella.", f: "latin-11" },
-        { q: "Le nominatif pluriel de templum est…", c: ["templi", "templos", "templa", "templae"], r: 2, e: "Les neutres font leur nominatif et leur accusatif pluriels en -a : templa.", f: "latin-11" },
-        { q: "Traduis : « Servus spectat. »", c: ["L'esclave regarde.", "Les esclaves regardent.", "On regarde l'esclave.", "L'esclave est regardé."], r: 0, e: "servus est au nominatif singulier (sujet) ; spectat : 3e personne du singulier de specto.", f: "latin-11" },
-        { q: "Traduis : « Templum servus spectat. »", c: ["Le temple regarde l'esclave.", "L'esclave regarde le temple.", "L'esclave du temple regarde.", "Les temples regardent l'esclave."], r: 1, e: "C'est la terminaison qui compte, pas la place du mot : servus (nominatif) est sujet, templum (accusatif neutre) est COD.", f: "latin-11" },
-        { q: "Dans « Dei templum servus spectat », dei veut dire…", c: ["les dieux", "du dieu", "au dieu", "ô dieu"], r: 1, e: "dei est ici génitif singulier, complément du nom templum : « L'esclave regarde le temple du dieu ».", f: "latin-11" },
-        { q: "Traduis : « Magni dei templum servus spectat. »", c: ["Le grand esclave regarde le temple du dieu.", "L'esclave regarde le temple du grand dieu.", "L'esclave regarde le grand temple des dieux.", "Le dieu regarde le grand temple de l'esclave."], r: 1, e: "magni s'accorde avec dei (génitif singulier masculin) : « du grand dieu ».", f: "latin-11" },
-        { q: "« sumus » signifie…", c: ["ils sont", "nous sommes", "vous êtes", "je suis"], r: 1, e: "Verbe esse : sum, es, est, sumus, estis, sunt.", f: "latin-11" },
-        { q: "Traduis : « Estis boni. »", c: ["Ils sont bons.", "Vous êtes bons.", "Nous sommes bons.", "Tu es bon."], r: 1, e: "estis = vous êtes ; boni est un adjectif attribut au nominatif pluriel masculin.", f: "latin-11" },
-        { q: "Dans « Puellae pulchrae sunt », l'adjectif est…", c: ["puellae", "pulchrae", "sunt", "il n'y en a pas"], r: 1, e: "pulchrae (belles) s'accorde avec puellae : nominatif pluriel féminin. « Les jeunes filles sont belles. »", f: "latin-11" },
-        { q: "Comment dit-on « Les temples sont nombreux » ?", c: ["Templum multum est.", "Templa multa sunt.", "Templi multi sunt.", "Templa multae sunt."], r: 1, e: "Sujet neutre pluriel templa, adjectif accordé au neutre pluriel multa, verbe sunt.", f: "latin-11" },
-        { q: "Selon la légende, qui a fondé Rome ?", c: ["Jules César", "Romulus", "Énée", "Auguste"], r: 1, e: "Culture du chapitre « L'origine de Rome » : Romulus, élevé avec son jumeau Rémus par une louve, fonde Rome en 753 av. J.-C. selon la tradition.", f: "latin-11" }
-      ],
+      quiz: window.AM_EVAL_PLUS.latin.quiz,
       exercices: [
         {
           titre: "La deuxième déclinaison : repérer, décliner, accorder",
@@ -158,7 +102,7 @@ window.AUTRES_MATIERES_EVALUATIONS = {
           enonce: "<p>Traduis en latin (accorde bien les adjectifs) :</p><p>1. Les esclaves sont mauvais.<br>2. Nous sommes grands. <em>(garçons)</em><br>3. La déesse est belle.<br>4. Les temples des dieux sont nouveaux.<br>5. Les statues sont nombreuses.</p><p>Puis écris une phrase de ton choix qui décrit l'image d'Alix (exercice 5 b de la fiche).</p><p><em>Vocabulaire : statua, ae, f. : la statue ; via, ae, f. : la rue ; multus, a, um : nombreux ; novus, a, um : nouveau ; malus, a, um : mauvais ; magnus, a, um : grand ; pulcher, chra, chrum : beau.</em></p>",
           correction: "<p>1. Servi mali sunt.</p><p>2. Magni sumus.</p><p>3. Dea pulchra est.</p><p>4. Deorum templa nova sunt.</p><p>5. Statuae multae sunt.</p><p>Exemple de phrase libre : <em>Via magna est et templa multa sunt.</em> (La rue est grande et les temples sont nombreux.)</p>"
         }
-      ]
+      ].concat(window.AM_EVAL_PLUS.latin.exercices)
     }
   ]
 };
