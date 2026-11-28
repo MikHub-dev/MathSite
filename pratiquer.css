@@ -1,18 +1,23 @@
-/* Version : 1.0 — page « Pratiquer » (pratiquer.js) */
+/* Version : 1.1 — page « Pratiquer » (pratiquer.js) */
 
 /* Hors de Pratiquer, sa barre n'existe pas à l'écran. Dans Pratiquer, elle remplace la barre du
    site, et le menu de gauche (Niveaux) est masqué : la page prend toute la largeur. */
 #pratiquer-bar { display: none; }
 body.mode-pratiquer #navbar,
 body.mode-pratiquer #sidebar { display: none; }
-body.mode-pratiquer #pratiquer-bar { display: block; }
-body.mode-pratiquer #layout { height: calc(100vh - 112px); }
+body.mode-pratiquer #layout { height: calc(100vh - var(--prat-h, 120px)); }
 
 #pratiquer-bar {
   background: #1a1d24;
   border-bottom: 1px solid #2a2d35;
-  padding: 10px 24px 0;
+  padding: 8px 24px 0;
+  display: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 16px;
 }
+body.mode-pratiquer #pratiquer-bar { display: grid; }
+.prat-gauche { min-width: 0; }
 
 .prat-top {
   display: flex;
@@ -22,7 +27,7 @@ body.mode-pratiquer #layout { height: calc(100vh - 112px); }
   flex-wrap: wrap;
 }
 
-.prat-retours { display: flex; gap: 18px; flex-wrap: wrap; }
+.prat-retours { display: flex; padding-top: 2px; gap: 18px; flex-wrap: wrap; }
 
 .prat-retour {
   color: #9fb3d6;
@@ -56,12 +61,14 @@ body.mode-pratiquer #layout { height: calc(100vh - 112px); }
 .prat-onglets > a:hover { color: #ffffff; }
 .prat-onglets > a.active { color: #ffffff; border-bottom-color: #7aa2ff; }
 
-/* Barre de recherche : mêmes réglages que #global-search (styles.css) */
-.prat-onglets .nav-search { margin-left: auto; }
-.nav-search:not(.open) #prat-search { display: none; }
+/* Barre de recherche : toujours visible, juste après « Préparations aux autres matières » */
+.prat-onglets .nav-search { display: flex; align-items: center; position: relative; margin: 0 0 2px; flex: 1 1 160px; max-width: 320px; }
+#prat-search-toggle { position: absolute; left: 8px; padding: 0; background: none; border: 0; cursor: text; display: flex; }
+#prat-search-toggle svg { fill: none; stroke: #9fb3d6; stroke-width: 2.2; stroke-linecap: round; }
 #prat-search {
-  margin-left: 6px;
-  width: 220px;
+  display: block;
+  padding-left: 36px !important;
+  width: 100%;
   box-sizing: border-box;
   padding: 8px 12px;
   border-radius: 8px;
@@ -96,7 +103,52 @@ body.mode-pratiquer #layout { height: calc(100vh - 112px); }
 }
 
 @media (max-width: 700px) {
-  #pratiquer-bar { padding: 10px 16px 0; }
+  #pratiquer-bar { padding: 10px 16px 0; grid-template-columns: 1fr; }
+  .prat-logo { grid-row: 1; justify-content: center; }
+  .prat-onglets .nav-search { flex: 1 1 100%; }
   body.mode-pratiquer #layout { height: auto; min-height: calc(100vh - 150px); }
   .prat-onglets .nav-search { margin-left: 0; }
 }
+
+/* Logo animé : l'élève en examen et son prof (pratiquer.js, PRATIQUER_LOGO) */
+.prat-logo { align-self: stretch; display: flex; align-items: center; padding-bottom: 4px; }
+.prat-logo svg { display: block; height: 112px; width: auto; overflow: visible; }
+.prat-logo .pl-sol { stroke: #2a2d35; stroke-width: 2; }
+.prat-logo .pl-chaise, .prat-logo .pl-banc { fill: none; stroke: #b08a5f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.prat-logo .pl-copie { fill: #f3f5fb; }
+.prat-logo .pl-cartable rect { fill: #ff4d4d; }
+.prat-logo .pl-rabat { stroke: #b52d2d; stroke-width: 2; }
+.prat-logo .pl-poignee { fill: none; stroke: #ff4d4d; stroke-width: 2.4; stroke-linejoin: round; }
+.prat-logo .pl-eleve path, .prat-logo .pl-prof path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.prat-logo .pl-buste { stroke: #7aa2ff; stroke-width: 9; }
+.prat-logo .pl-jambe { stroke: #3d4f80; stroke-width: 6; }
+.prat-logo .pl-bras path { stroke: #7aa2ff; stroke-width: 5; }
+.prat-logo .pl-bras .pl-crayon { stroke: #ffd166; stroke-width: 2.4; }
+.prat-logo .pl-tete, .prat-logo .pl-tete-prof { fill: #f2c9a0; }
+.prat-logo .pl-cheveux { stroke: #4a3426 !important; stroke-width: 5; }
+.prat-logo .pl-oeil { fill: #1a1d24; }
+.prat-logo .pl-bouche, .prat-logo .pl-bouche-prof { stroke: #7a4b32 !important; stroke-width: 1.6; }
+.prat-logo .pl-goutte { fill: #8fd3ff; stroke: none !important; }
+.prat-logo .pl-corps { stroke: #f0a36a !important; stroke-width: 8; }
+.prat-logo .pl-corps + .pl-bras-repos, .prat-logo .pl-index path { stroke: #f0a36a !important; stroke-width: 5; }
+.prat-logo .pl-lunettes { stroke: #1a1d24 !important; stroke-width: 1.6; }
+.prat-logo .pl-bulle path { fill: #f3f5fb; }
+.prat-logo .pl-mot { font: 700 12.5px system-ui, sans-serif; fill: #1a1d24; text-anchor: middle; opacity: 0; }
+.prat-logo .pl-m1 { animation: pl-mot 9s infinite 0s; }
+.prat-logo .pl-m2 { animation: pl-mot 9s infinite 3s; }
+.prat-logo .pl-m3 { animation: pl-mot 9s infinite 6s; fill: #c0392b; }
+@keyframes pl-mot { 0% { opacity: 0; } 3%, 30% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
+.prat-logo .pl-bras { transform-origin: 74px 66px; animation: pl-ecrit .6s ease-in-out infinite alternate; }
+@keyframes pl-ecrit { from { transform: translateX(-2px) rotate(-2deg); } to { transform: translateX(2px) rotate(2deg); } }
+.prat-logo .pl-goutte { animation: pl-sueur 2.4s ease-in infinite; }
+@keyframes pl-sueur { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+.prat-logo .pl-index { transform-origin: 286px 62px; animation: pl-doigt 1s ease-in-out infinite alternate; }
+@keyframes pl-doigt { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .prat-logo .pl-bras, .prat-logo .pl-goutte, .prat-logo .pl-index { animation: none; }
+  .prat-logo .pl-goutte { opacity: 1; }
+}
+
+/* Taille du logo selon la largeur (après les règles de base pour les remplacer) */
+@media (max-width: 1500px) { .prat-logo svg { height: 92px; } }
+@media (max-width: 1150px) { .prat-logo svg { height: 76px; } }
