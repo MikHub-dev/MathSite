@@ -1,0 +1,69 @@
+{
+  "titre": "Angles : triangles, angles supplémentaires et droites parallèles",
+  "chapitre": "Angles et parallélisme",
+  "date": "2026-11-29",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses en citant la propriété utilisée.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Un triangle a deux angles de 47° et de 68°. Quelle est la mesure du troisième angle, en degrés ?</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Quelle est la mesure de l'angle supplémentaire d'un angle de 112° ?</p>",
+      "choix": [
+        "22°",
+        "68°",
+        "78°",
+        "248°"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un triangle ABC est isocèle en A et l'angle en A mesure 36°. Quelle est la mesure de l'angle ABC, en degrés ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>Deux droites parallèles (d) et (d') sont coupées par une sécante (s) en A et en B. En A, un des angles formés mesure 58°.</p><p>a) En B, quelle est la mesure de l'angle alterne-interne à cet angle ? Cite la propriété.</p><p>b) En B, quelle est la mesure de l'angle correspondant à cet angle ?</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Dans un triangle EFG, l'angle F mesure 20° de plus que l'angle E, et l'angle G mesure 40°.</p><p>a) Écris une équation qui traduit la somme des angles du triangle.</p><p>b) Calcule les mesures des angles E et F.</p><p>c) Vérifie ton résultat.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Charpente et métallerie",
+      "enonce": "<p>À la question 5, tu as utilisé la propriété : la somme des angles d'un triangle vaut 180°. Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+        "Un charpentier prolonge une poutre et cherche l'angle qui complète un angle de 112° pour former un angle plat",
+        "Un métallier fabrique un portique triangulaire dont deux angles mesurent 50° et 70° et cherche la mesure du troisième angle",
+        "Un charpentier additionne les longueurs des trois côtés d'un triangle pour commander les barres de bordure",
+        "Un métallier cherche l'angle qui complète un angle de 35° pour obtenir un angle droit"
+      ]
+    }
+  ]
+}

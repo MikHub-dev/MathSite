@@ -1,0 +1,69 @@
+{
+  "titre": "Symétrie centrale : symétrique d'un point et centre d'un parallélogramme",
+  "chapitre": "Symétrie centrale",
+  "date": "2026-11-29",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Dans un repère, on rappelle que le milieu d'un segment a pour coordonnées les moyennes de celles de ses extrémités.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit A' le symétrique du point A par la symétrie centrale de centre O. Quelle affirmation est toujours vraie ?</p>",
+      "choix": [
+        "A' est le milieu de [OA]",
+        "O est le milieu de [AA']",
+        "OA' = 2 × OA",
+        "Les droites (OA) et (OA') sont perpendiculaires"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Dans un repère d'origine O, le point A a pour coordonnées (4 ; −3). Quelle est l'ordonnée de son symétrique A' par rapport à O ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le point M(−2 ; 5) a pour symétrique M' par rapport au point I(1 ; 1). Quelle est l'abscisse de M' ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>ABCD est un parallélogramme de centre O. On donne AC = 10 cm, BD = 7 cm et l'angle ABC mesure 70°.</p><p>a) Quel est le symétrique de A par la symétrie de centre O ? Et celui de B ? Justifie.</p><p>b) Calcule OA et OB.</p><p>c) Quelle est la mesure de l'angle CDA ? Justifie avec une propriété de la symétrie centrale.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Dans un repère, on donne les points A(1 ; 2), B(6 ; 3) et C(7 ; 6). On veut placer le point D tel que ABCD soit un parallélogramme.</p><p>a) Calcule les coordonnées du centre O du parallélogramme (milieu de [AC]).</p><p>b) En déduire les coordonnées de D, symétrique de B par rapport à O.</p><p>c) Vérifie ton résultat en comparant les « déplacements » de A vers B et de D vers C.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Parcs d'attractions",
+      "enonce": "<p>À la question 5, tu as utilisé la propriété : le centre O de la symétrie est le milieu de [AA']. Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+        "Un technicien calcule le périmètre d'une grande roue de 40 m de diamètre",
+        "Un technicien mesure l'angle entre deux cabines voisines d'une grande roue qui en compte 12",
+        "Un technicien calcule la durée d'un tour sachant que la roue en fait 3 par heure",
+        "Un technicien cherche la position de la cabine diamétralement opposée à une cabine donnée, par rapport à l'axe de la roue"
+      ]
+    }
+  ]
+}

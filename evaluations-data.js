@@ -4,6 +4,290 @@ window.EVALUATIONS = {
  "2026-2027": {
   "5e": [
    {
+    "id": "2026-11-29-lot-1",
+    "total": 10,
+    "titre": "Angles : triangles, angles supplémentaires et droites parallèles",
+    "chapitre": "Angles et parallélisme",
+    "date": "2026-11-29",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses en citant la propriété utilisée.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Un triangle a deux angles de 47° et de 68°. Quelle est la mesure du troisième angle, en degrés ?</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Quelle est la mesure de l'angle supplémentaire d'un angle de 112° ?</p>",
+      "choix": [
+       "22°",
+       "68°",
+       "78°",
+       "248°"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un triangle ABC est isocèle en A et l'angle en A mesure 36°. Quelle est la mesure de l'angle ABC, en degrés ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>Deux droites parallèles (d) et (d') sont coupées par une sécante (s) en A et en B. En A, un des angles formés mesure 58°.</p><p>a) En B, quelle est la mesure de l'angle alterne-interne à cet angle ? Cite la propriété.</p><p>b) En B, quelle est la mesure de l'angle correspondant à cet angle ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Dans un triangle EFG, l'angle F mesure 20° de plus que l'angle E, et l'angle G mesure 40°.</p><p>a) Écris une équation qui traduit la somme des angles du triangle.</p><p>b) Calcule les mesures des angles E et F.</p><p>c) Vérifie ton résultat.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Charpente et métallerie",
+      "enonce": "<p>À la question 5, tu as utilisé la propriété : la somme des angles d'un triangle vaut 180°. Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+       "Un charpentier prolonge une poutre et cherche l'angle qui complète un angle de 112° pour former un angle plat",
+       "Un métallier fabrique un portique triangulaire dont deux angles mesurent 50° et 70° et cherche la mesure du troisième angle",
+       "Un charpentier additionne les longueurs des trois côtés d'un triangle pour commander les barres de bordure",
+       "Un métallier cherche l'angle qui complète un angle de 35° pour obtenir un angle droit"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-2",
+    "total": 10,
+    "titre": "Priorités opératoires : parenthèses et calcul en une ligne",
+    "chapitre": "Calcul et priorités opératoires",
+    "date": "2026-11-29",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Détaille les étapes de tes calculs.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule : 15 − 4 × 3.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Quelle est la valeur de 24 ÷ (2 + 4) × 3 ?</p>",
+      "choix": [
+       "4",
+       "12",
+       "24",
+       "36"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule : 4 + 6 × (9 − 5) ÷ 8.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>Place des parenthèses pour que l'égalité soit vraie : 3 + 5 × 4 − 2 = 30. Justifie en effectuant le calcul.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Léa achète 4 cahiers à 2,30 € l'un et 3 stylos à 1,40 € l'un. Elle paie avec un billet de 20 €.</p><p>a) Écris en une seule ligne un calcul qui donne la monnaie rendue, puis effectue-le.</p><p>b) Un élève a écrit : 20 − 4 × 2,30 + 3 × 1,40. Explique pourquoi son calcul ne convient pas.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Électricité et facturation",
+      "enonce": "<p>À la question 5, tu as utilisé la règle de priorité : on effectue la multiplication avant l'addition (a + b × c). Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+       "Un électricien partage équitablement une facture de 240 € entre 4 clients",
+       "Un électricien compare deux câbles de 12 m et de 15 m et cherche la différence de leurs longueurs",
+       "Un électricien ajoute un forfait de déplacement de 45 € au coût de 3 heures de travail à 38 € l'heure",
+       "Un électricien convertit une puissance de 2,5 kW en watts"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-3",
+    "total": 10,
+    "titre": "Symétrie centrale : symétrique d'un point et centre d'un parallélogramme",
+    "chapitre": "Symétrie centrale",
+    "date": "2026-11-29",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Dans un repère, on rappelle que le milieu d'un segment a pour coordonnées les moyennes de celles de ses extrémités.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit A' le symétrique du point A par la symétrie centrale de centre O. Quelle affirmation est toujours vraie ?</p>",
+      "choix": [
+       "A' est le milieu de [OA]",
+       "O est le milieu de [AA']",
+       "OA' = 2 × OA",
+       "Les droites (OA) et (OA') sont perpendiculaires"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Dans un repère d'origine O, le point A a pour coordonnées (4 ; −3). Quelle est l'ordonnée de son symétrique A' par rapport à O ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le point M(−2 ; 5) a pour symétrique M' par rapport au point I(1 ; 1). Quelle est l'abscisse de M' ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>ABCD est un parallélogramme de centre O. On donne AC = 10 cm, BD = 7 cm et l'angle ABC mesure 70°.</p><p>a) Quel est le symétrique de A par la symétrie de centre O ? Et celui de B ? Justifie.</p><p>b) Calcule OA et OB.</p><p>c) Quelle est la mesure de l'angle CDA ? Justifie avec une propriété de la symétrie centrale.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Dans un repère, on donne les points A(1 ; 2), B(6 ; 3) et C(7 ; 6). On veut placer le point D tel que ABCD soit un parallélogramme.</p><p>a) Calcule les coordonnées du centre O du parallélogramme (milieu de [AC]).</p><p>b) En déduire les coordonnées de D, symétrique de B par rapport à O.</p><p>c) Vérifie ton résultat en comparant les « déplacements » de A vers B et de D vers C.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Parcs d'attractions",
+      "enonce": "<p>À la question 5, tu as utilisé la propriété : le centre O de la symétrie est le milieu de [AA']. Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+       "Un technicien calcule le périmètre d'une grande roue de 40 m de diamètre",
+       "Un technicien mesure l'angle entre deux cabines voisines d'une grande roue qui en compte 12",
+       "Un technicien calcule la durée d'un tour sachant que la roue en fait 3 par heure",
+       "Un technicien cherche la position de la cabine diamétralement opposée à une cabine donnée, par rapport à l'axe de la roue"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-4",
+    "total": 10,
+    "titre": "Fractions : égalité, simplification, comparaison et addition",
+    "chapitre": "Fractions",
+    "date": "2026-11-29",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Donne les résultats sous forme de fractions irréductibles lorsque c'est possible.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle fraction est égale à 5/6 ?</p>",
+      "choix": [
+       "10/12",
+       "15/20",
+       "10/18",
+       "6/5"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Simplifie la fraction 36/48 pour obtenir une fraction irréductible (écris-la sous la forme a/b).</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule 2/3 + 5/12 et donne le résultat sous la forme a/b.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 3,
+      "enonce": "<p>a) Compare 7/9 et 5/6 en justifiant.</p><p>b) Range dans l'ordre croissant les fractions 2/3, 3/4, 5/6 et 7/9.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 10,
+      "points": 3,
+      "enonce": "<p>Un jardinier aménage un terrain de 60 m². Il consacre 2/5 de la surface aux légumes et 1/4 aux fleurs. Le reste est de la pelouse.</p><p>a) Quelle fraction du terrain est occupée par les légumes et les fleurs ?</p><p>b) Quelle fraction du terrain est occupée par la pelouse ?</p><p>c) Quelle est l'aire de la pelouse, en m² ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Musique",
+      "enonce": "<p>À la question 5, tu as additionné des fractions de dénominateurs différents en les mettant d'abord au même dénominateur. Dans laquelle de ces situations le fait-on ?</p>",
+      "choix": [
+       "Un compositeur calcule la part d'une mesure occupée par une blanche (1/2 de mesure) suivie d'une noire (1/4 de mesure)",
+       "Un ingénieur du son cherche lequel de deux curseurs est le plus avancé, l'un à 2/3 de sa course et l'autre à 3/4",
+       "Un musicien additionne la durée de 5 morceaux de 3 minutes chacun",
+       "Un luthier convertit une longueur de 1,2 m en centimètres"
+      ]
+     }
+    ]
+   },
+   {
     "id": "2026-11-22-lot-1",
     "total": 10,
     "titre": "Proportionnalité : tableau, pourcentages et échelle",
@@ -3036,6 +3320,322 @@ window.EVALUATIONS = {
    }
   ],
   "seconde": [
+   {
+    "id": "2026-11-29-lot-1",
+    "total": 10,
+    "titre": "Puissances et racines carrées : calculs, écriture scientifique et radicaux",
+    "chapitre": "Puissances et racines carrées",
+    "date": "2026-11-29",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie chaque calcul. Écris les résultats sous la forme la plus simple.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'écriture simplifiée de 2³ × 2⁴ ?</p>",
+      "choix": [
+       "2¹²",
+       "4⁷",
+       "2⁷",
+       "4¹²"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On écrit 0,00045 sous la forme 4,5 × 10ⁿ. Quelle est la valeur de l'entier relatif n ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On écrit √75 sous la forme a√3, avec a entier. Quelle est la valeur de a ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Donne l'écriture scientifique des nombres suivants, en détaillant le calcul :</p><p>A = (6 × 10⁴) × (5 × 10⁻⁷)</p><p>B = (9 × 10⁻³) ÷ (3 × 10²)</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Écris A = √18 + √50 − √8 sous la forme a√2, avec a entier.</p><p>b) Développe et simplifie B = (√2 + √3)².</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>La lumière se propage dans le vide à la vitesse c = 3 × 10⁸ m/s. La distance entre le Soleil et la Terre est d'environ 1,5 × 10¹¹ m.</p><p>a) Calcule, en secondes, le temps que met la lumière du Soleil pour atteindre la Terre, puis exprime-le en minutes et secondes.</p><p>b) La distance entre la Terre et Neptune est d'environ 4,5 × 10⁹ km à un moment donné. Calcule le temps que met la lumière pour la parcourir, en heures, arrondi au centième.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Nanotechnologies et électronique",
+      "enonce": "<p>À la question 6, tu as utilisé l'écriture scientifique a × 10ⁿ. Dans laquelle de ces situations est-elle la plus utile ?</p>",
+      "choix": [
+       "Un ingénieur cherche le côté d'un composant carré dont l'aire est de 50 mm²",
+       "Un technicien convertit 3,5 cm en millimètres",
+       "Un ingénieur note de manière compacte la taille d'un transistor, de l'ordre de 0,000 000 005 m",
+       "Un technicien compare deux vitesses de 90 km/h et de 100 km/h"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-2",
+    "total": 10,
+    "titre": "Équations et inéquations : produit nul, comparaison de tarifs et mise en équation",
+    "chapitre": "Équations et inéquations",
+    "date": "2026-11-29",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Rédige soigneusement : donne l'équation ou l'inéquation, sa résolution, puis conclus.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Résous l'équation 3x + 5 = 20.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelles sont les solutions de l'équation (x − 2)(x + 7) = 0 ?</p>",
+      "choix": [
+       "2 et 7",
+       "−2 et −7",
+       "2 et −7",
+       "−2 et 7"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Résous l'équation 5(x − 3) = 2x + 6.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Résous l'inéquation −3x + 4 ≤ 13 et écris l'ensemble des solutions sous forme d'intervalle.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une agence propose deux formules de location de voiture. Formule A : 40 € de forfait puis 0,30 € par kilomètre. Formule B : 0,50 € par kilomètre, sans forfait.</p><p>a) Exprime, en fonction du nombre x de kilomètres, le prix de chaque formule.</p><p>b) À partir de quel nombre de kilomètres la formule A est-elle strictement moins chère que la B ?</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Un jardin rectangulaire a une longueur de 5 m de plus que sa largeur. Son périmètre est de 38 m.</p><p>a) En notant x la largeur, mets le problème en équation.</p><p>b) Calcule les dimensions du jardin.</p><p>c) On clôture le jardin avec un grillage à 12 € le mètre, et on ajoute un portail à 150 €. Quel est le coût total ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Sport et abonnements",
+      "enonce": "<p>À la question 5, tu as comparé deux tarifs avec une inéquation. Dans laquelle de ces situations le fait-on ?</p>",
+      "choix": [
+       "Une adhérente cherche à partir de combien de séances par mois l'abonnement avec forfait devient plus intéressant que le paiement à chaque séance",
+       "Un adhérent calcule le prix de 10 séances au tarif unitaire de 8 €",
+       "Une adhérente cherche le prix initial d'un abonnement avant une réduction de 20 %",
+       "Un adhérent calcule la moyenne de ses dépenses mensuelles sur l'année"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-3",
+    "total": 10,
+    "titre": "Fonctions : image, courbe, ensemble de définition et antécédents",
+    "chapitre": "Fonctions : généralités",
+    "date": "2026-11-29",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses avec soin, en précisant les calculs effectués.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit f la fonction définie sur ℝ par f(x) = 3x − 5. Calcule l'image de 4 par f.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est l'ensemble de définition de la fonction g définie par g(x) = 1/(x − 3) ?</p>",
+      "choix": [
+       "ℝ",
+       "ℝ \\ {−3}",
+       "ℝ \\ {3}",
+       "[3 ; +∞["
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soit h la fonction définie sur ℝ \\ {−3} par h(x) = (2x − 1)/(x + 3). Calcule h(−1).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soit f la fonction définie sur ℝ par f(x) = x² − 4x + 1, et 𝒞 sa courbe représentative.</p><p>a) Le point B(3 ; k) appartient à 𝒞. Détermine k.</p><p>b) Le point C(5 ; 6) appartient-il à 𝒞 ? Et le point D(−1 ; 5) ? Justifie.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Détermine l'ensemble de définition de chacune des fonctions suivantes :</p><p>a) f(x) = √(2x − 6)/(x − 5)</p><p>b) g(x) = 1/(x² − 9)</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Un enclos rectangulaire a un périmètre de 20 m. On note x la longueur de l'un des côtés, en mètres.</p><p>a) Exprime l'autre côté en fonction de x, puis l'aire A(x) de l'enclos. Pour quelles valeurs de x cette situation a-t-elle un sens ?</p><p>b) Calcule A(3).</p><p>c) Détermine les antécédents de 24 par A. Tu pourras vérifier que (x − 4)(x − 6) = x² − 10x + 24.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Océanographie et ports",
+      "enonce": "<p>À la question 6, tu as cherché les antécédents d'un nombre par une fonction, c'est-à-dire résolu f(x) = k. Dans laquelle de ces situations le fait-on ?</p>",
+      "choix": [
+       "Une équipe lit sur la courbe la hauteur d'eau d'un port à 14 h",
+       "Une équipe calcule la hauteur d'eau moyenne d'un port sur une journée",
+       "Une équipe convertit une hauteur d'eau de 5,2 m en centimètres",
+       "Une équipe cherche à quelles heures la hauteur d'eau d'un port, modélisée par une fonction du temps, atteint exactement 5 m"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-11-29-lot-4",
+    "total": 10,
+    "titre": "Statistiques : étendue, médiane, quartiles et effet d'une transformation",
+    "chapitre": "Statistiques",
+    "date": "2026-11-29",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Détaille les calculs et justifie les conclusions.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule l'étendue de la série : 12 ; 5 ; 9 ; 20 ; 14.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est la médiane de la série : 10 ; 3 ; 20 ; 7 ; 5 ; 9 ?</p>",
+      "choix": [
+       "7",
+       "8",
+       "9",
+       "8,5"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Dans une série, la valeur 10 apparaît 5 fois, la valeur 12 apparaît 8 fois et la valeur 14 apparaît 7 fois. Calcule la moyenne de cette série.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On considère la série ordonnée suivante, de 12 valeurs : 2 ; 3 ; 5 ; 6 ; 8 ; 9 ; 11 ; 12 ; 14 ; 15 ; 18 ; 20.</p><p>Détermine la médiane, le premier quartile Q₁, le troisième quartile Q₃ et l'écart interquartile.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une série de notes a pour moyenne 9,4, pour médiane 9 et pour étendue 12. On multiplie toutes les notes par 3, puis on ajoute 2.</p><p>Quelles sont la nouvelle moyenne, la nouvelle médiane et la nouvelle étendue ? Justifie.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Deux classes ont passé le même contrôle. Classe A : minimum 4, Q₁ = 9, médiane 11, Q₃ = 14, maximum 19. Classe B : minimum 6, Q₁ = 10, médiane 12, Q₃ = 13, maximum 17.</p><p>a) Calcule l'étendue et l'écart interquartile de chaque classe.</p><p>b) Quelle classe a les résultats les plus homogènes ? Justifie.</p><p>c) Un élève affirme : « Dans la classe A, au moins 75 % des élèves ont une note supérieure ou égale à 9. » A-t-il raison ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Ressources humaines",
+      "enonce": "<p>À la question 2, tu as utilisé la médiane, valeur qui partage la série en deux groupes de même effectif. Dans laquelle de ces situations est-elle la plus adaptée ?</p>",
+      "choix": [
+       "Un service de ressources humaines répartit une prime de 12 000 € de façon égale entre 40 salariés",
+       "Une entreprise de 40 salariés, dont 3 dirigeants très bien payés, veut communiquer un salaire typique, dépassé par la moitié de ses employés",
+       "Un directeur calcule l'écart entre le salaire le plus haut et le salaire le plus bas",
+       "Un service de ressources humaines calcule la somme des heures travaillées par l'équipe"
+      ]
+     }
+    ]
+   },
    {
     "id": "2026-11-22-lot-1",
     "total": 10,
@@ -7612,20 +8212,20 @@ window.EVAL_NOTES = {
 };
 window.EVAL_ELEVES = {"2026-2027":{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}};
 window.EVAL_KPI = {
-  "genereLe": "2026-11-22T12:14:08.487Z",
+  "genereLe": "2026-11-29T11:47:55.511Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 39,
-        "ouvertes": 25,
+        "total": 43,
+        "ouvertes": 29,
         "enAttente": 0,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 41,
-        "ouvertes": 30,
+        "total": 45,
+        "ouvertes": 34,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

@@ -1,0 +1,77 @@
+{
+  "titre": "Puissances et racines carrées : calculs, écriture scientifique et radicaux",
+  "chapitre": "Puissances et racines carrées",
+  "date": "2026-11-29",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie chaque calcul. Écris les résultats sous la forme la plus simple.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'écriture simplifiée de 2³ × 2⁴ ?</p>",
+      "choix": [
+        "2¹²",
+        "4⁷",
+        "2⁷",
+        "4¹²"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On écrit 0,00045 sous la forme 4,5 × 10ⁿ. Quelle est la valeur de l'entier relatif n ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On écrit √75 sous la forme a√3, avec a entier. Quelle est la valeur de a ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Donne l'écriture scientifique des nombres suivants, en détaillant le calcul :</p><p>A = (6 × 10⁴) × (5 × 10⁻⁷)</p><p>B = (9 × 10⁻³) ÷ (3 × 10²)</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Écris A = √18 + √50 − √8 sous la forme a√2, avec a entier.</p><p>b) Développe et simplifie B = (√2 + √3)².</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>La lumière se propage dans le vide à la vitesse c = 3 × 10⁸ m/s. La distance entre le Soleil et la Terre est d'environ 1,5 × 10¹¹ m.</p><p>a) Calcule, en secondes, le temps que met la lumière du Soleil pour atteindre la Terre, puis exprime-le en minutes et secondes.</p><p>b) La distance entre la Terre et Neptune est d'environ 4,5 × 10⁹ km à un moment donné. Calcule le temps que met la lumière pour la parcourir, en heures, arrondi au centième.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Nanotechnologies et électronique",
+      "enonce": "<p>À la question 6, tu as utilisé l'écriture scientifique a × 10ⁿ. Dans laquelle de ces situations est-elle la plus utile ?</p>",
+      "choix": [
+        "Un ingénieur cherche le côté d'un composant carré dont l'aire est de 50 mm²",
+        "Un technicien convertit 3,5 cm en millimètres",
+        "Un ingénieur note de manière compacte la taille d'un transistor, de l'ordre de 0,000 000 005 m",
+        "Un technicien compare deux vitesses de 90 km/h et de 100 km/h"
+      ]
+    }
+  ]
+}
