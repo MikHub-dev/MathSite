@@ -1,4 +1,4 @@
-// Version : 1.2
+// Version : 1.3
 // =====================================================================
 // ONGLET « PRÉPARATIONS AUX AUTRES MATIÈRES » de la page Pratiquer (pratiquer.js).
 //
@@ -173,6 +173,7 @@ function amPageEvaluations() {
             ${m.quiz.map((qz, k) => `<a href="#" class="am-bouton" onclick="loadPreparationsAutresMatieres('quiz','${m.cle}:${k + 1}'); return false;" title="${escapeHtml(qz.titre)}"><span class="am-nw">Quiz-${escapeHtml(m.nom)} ${k + 1}</span> <small>${escapeHtml(qz.titre)}<span class="am-nw"> · ${qz.questions.length} q.</span></small></a>`).join("")}
             <a href="#" class="am-bouton am-bouton-2" onclick="loadPreparationsAutresMatieres('exercices','${m.cle}'); return false;">Exercices-${escapeHtml(m.nom)} <small>${m.exercices.length} exercices</small></a>
             ${amLiensQR(m).map((l, i, t) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="am-bouton am-bouton-qr" title="Code QR de la fiche « ${escapeHtml(l.fiche)} » : ${escapeHtml(l.url)}">Code QR-${escapeHtml(m.nom)}${t.length > 1 ? " " + (i + 1) : ""} ↗ <small>ressources en ligne</small></a>`).join("")}
+            ${(m.animations || []).map(a => `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener" class="am-bouton am-bouton-qr" title="${escapeHtml(a.titre)} : ouvrir les animations">${escapeHtml(a.titre)} ↗ <small>${escapeHtml(a.sousTitre || "animations")}</small></a>`).join("")}
           </div>
           <p class="am-sources">Fiches : ${m.sources.map(id => { const f = amFiche(id); return f ? `<a href="#" onclick="loadPreparationsAutresMatieres('sources','${id}'); return false;" title="${escapeHtml(f.titre)}">${escapeHtml(amCourt(f.titre))}</a>` : ""; }).join(" · ")}</p>
         </div>`).join("")}

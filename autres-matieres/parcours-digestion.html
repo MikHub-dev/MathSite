@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcours de la digestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : professeur de SVT bienveillant, clair, imagé — pour des élèves de 5e.
+   IDEA   : une planche de manuel vivante : le tube digestif qu'on suit étape par étape.
+   PICTURE: grand schéma animé (corps, expériences, villosités, molécules) + un zoom.
+   COLOUR : prune profonde (bandeau), rose intestin dominant, vert pomme en accent ; code couleur des flèches de l'activité 1.
+   TYPE / LAYOUT : Baloo 2 + Nunito ; schéma à gauche, carnet d'explications à droite, empilés sous 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170c14);--ink:light-dark(#2a1424,#f7e8ef);--mute:light-dark(#6f5566,#c9adbd);
+--plum:light-dark(#4a1638,#2a0b1f);--rose:light-dark(#c8355f,#f06d93);--apple:light-dark(#3f8a22,#86d062);--gold:#f2b134;
+--panel:light-dark(#fff1f5,#22111c);--line:light-dark(#efd3de,#43253a);--skin:light-dark(#fde6dc,#3d2733);--skinl:light-dark(#ecbfae,#664452);
+--blue:light-dark(#2864d0,#79a7ff);--red:light-dark(#cf2b39,#ff6b74);--abs:light-dark(#1d1016,#f7e8ef);--card:light-dark(#ffffff,#2b1725)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--plum);color:#fbeef4}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+header p{margin:.5em 0 0;max-width:62ch;color:#f0d6e2}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs button{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #ffffff40;background:transparent;color:#fbeef4;cursor:pointer}
+.tabs button[aria-current=true]{background:#fbeef4;color:#4a1638;border-color:#fbeef4}
+.tabs button:focus-visible,.btn:focus-visible,.pill:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.intro{color:var(--mute);margin:0 0 14px;max-width:80ch}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.pill{flex:none;font:600 14px Nunito,sans-serif;min-height:40px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pill[aria-current=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.pill.done{border-color:var(--apple)}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.fig{background:var(--panel);border-radius:20px;padding:10px;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto;max-height:74vh}
+aside{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.count{font-weight:800;color:var(--rose);font-size:14px;margin:0 0 4px}
+aside h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:10px}
+.zoom{background:var(--panel);border-radius:14px;margin:0 0 12px;border:1px solid var(--line)}
+.zoom svg{display:block;width:100%;height:auto}
+.zoom figcaption{font-size:13px;color:var(--mute);padding:0 12px 8px}
+.txt{margin:0 0 12px}
+.ret{border-left:5px solid var(--apple);background:light-dark(#eef8e8,#1c2a17);padding:10px 14px;border-radius:0 12px 12px 0;margin:0 0 12px}
+.ret b{display:block;font-size:13px;color:var(--apple)}
+.aspect{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.aspect li{font-size:13px;line-height:1.25;border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center;color:var(--mute)}
+.aspect li b{display:block;color:var(--ink);font-size:13px}
+.aspect li.on{border-color:var(--gold);background:light-dark(#fff6df,#352a12);color:var(--ink)}
+.src{font-size:13px;color:var(--mute);margin:0 0 14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--rose)}
+.btn:disabled{opacity:.4;cursor:default}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.opt{font:700 15px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt.good{border-color:var(--apple);background:light-dark(#eef8e8,#1c2a17)}
+.opt.bad{border-color:var(--red);background:light-dark(#fdeaea,#3a1518)}
+.fb{min-height:1.6em;font-weight:700;margin:0 0 10px}
+.riddle{font-size:18px;font-weight:600;background:var(--panel);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+footer{color:var(--mute);font-size:13px}
+/* svg */
+.lab{font:700 14px Nunito,sans-serif;fill:var(--ink)}.sm{font:600 12px Nunito,sans-serif;fill:var(--mute)}
+.big{font:800 17px "Baloo 2",Nunito,sans-serif;fill:var(--ink)}
+.lead{stroke:var(--mute);stroke-width:1;fill:none}
+.skin{fill:var(--skin);stroke:var(--skinl);stroke-width:2}
+.org{transition:opacity .3s}.dim{opacity:.28}.on{filter:drop-shadow(0 0 5px #f2b134) drop-shadow(0 0 2px #f2b134)}
+.ok{filter:drop-shadow(0 0 5px #4caf50)}.ko{filter:drop-shadow(0 0 6px #e53935)}
+.flow{fill:none;stroke-dasharray:5 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-13}}
+.bond{stroke:var(--mute);stroke-width:4}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.fig svg{max-height:62vh}}
+@media(max-width:600px){.aspect{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<p style="margin:0 0 10px"><a href="../index.html" style="color:#f0d6e2">← MathSite</a></p>
+<h1>Le voyage de la pomme</h1>
+<p>Cinq parcours animés à travers la digestion, construits à partir des fiches de SVT du chapitre 2 : activités 1 et 2, TP sur la digestion chimique, modélisation de l'intestin grêle et villosités.</p>
+<nav class="tabs" id="tabs" aria-label="Parcours"></nav>
+</div></header>
+<main class="band"><div class="wrap">
+<p class="intro" id="intro"></p>
+<div class="pills" id="pills" role="tablist" aria-label="Étapes"></div>
+<div class="stage">
+<div class="fig" id="fig" aria-live="polite"></div>
+<aside id="side"></aside>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">Flèches : <b style="color:var(--blue)">bleues</b> = trajet des aliments · <b>noires</b> = absorption des nutriments · <b style="color:var(--red)">rouges</b> = aliments digérés non utilisés · <b style="color:#c98a00">jaune</b> = sucs digestifs (code de l'activité 1). Touches ← → pour changer d'étape.</div></footer>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A = (n,v,d,extra='')=>`<animate attributeName="${n}" values="${v}" dur="${d}s" repeatCount="indefinite" ${extra}/>`;
+const TR = (v,d,extra='')=>`<animateTransform attributeName="transform" type="translate" values="${v}" dur="${d}s" repeatCount="indefinite" ${extra}/>`;
+const T = (x,y,s,c='lab',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const MARK = `<defs>
+<marker id="mBl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+<marker id="mRd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker>
+<marker id="mAb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--abs)"/></marker>
+<marker id="mGd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d99a10"/></marker>
+</defs>`;
+
+/* ---------- Le corps et le tube digestif ---------- */
+const SEG={
+ bouche:'M200 60 L200 82',
+ oeso:'M200 80 L200 120 Q202 170 224 206',
+ esto:'M224 206 C252 200 280 216 276 245 C272 270 250 280 232 282',
+ grele:'M232 282 Q250 296 245 312 Q160 304 165 329 Q170 346 245 342 Q265 359 245 369 Q160 364 165 386 Q170 406 245 402 Q262 419 240 429 Q170 434 140 440',
+ gros:'M140 440 L132 310 Q132 292 150 292 L262 292 Q280 292 280 310 L280 430 Q280 450 255 455 L212 458 Q200 460 200 472',
+ anus:'M200 472 L200 494'
+};
+const ALL = SEG.oeso+' '+SEG.esto.replace(/^M[^C]+/,'')+' '+SEG.grele.replace(/^M[^Q]+/,'')+' '+SEG.gros.replace(/^M[^L]+/,'')+' L200 494';
+const BOL={
+ bouche:`<g><polygon points="-6,-3 0,-7 5,-2 1,4" fill="#7dbb3c"/><polygon points="2,2 8,0 7,7" fill="#f2d16b"/><polygon points="-7,3 -2,2 -4,8" fill="#f2d16b"/></g>`,
+ oeso:`<ellipse rx="7" ry="9" fill="#e9c46a" stroke="#a5781b"/>`,
+ esto:`<ellipse rx="9" ry="7" fill="#f0d9a8" stroke="#b08a3e"/>`,
+ grele:`<circle r="5.5" fill="#ffe7a1" stroke="#d1a32c"/>`,
+ gros:`<ellipse rx="8" ry="6" fill="#8a5a33" stroke="#5c3a1e"/>`,
+ anus:`<ellipse rx="8" ry="6" fill="#7a4a2a" stroke="#5c3a1e"/>`
+};
+function body(o={}){
+ const on=o.on||[], ok=o.ok||[], ko=o.ko;
+ const c=id=>'org'+(on.includes(id)?' on':(on.length&&!o.nodim?' dim':''))+(ok.includes(id)?' ok':'')+(ko===id?' ko':'');
+ const lead=(x1,y1,x2,y2)=>`<path class="lead" d="M${x1} ${y1}L${x2} ${y2}"/>`;
+ return `<svg viewBox="-44 0 528 520" role="img" aria-label="Schéma de l'appareil digestif">${MARK}
+ <path class="skin" d="M150 98 Q200 108 250 98 L300 120 Q318 130 318 160 L312 470 Q300 505 200 508 Q100 505 88 470 L82 160 Q82 130 100 120 Z"/>
+ <rect class="skin" x="184" y="80" width="32" height="26" stroke="none"/>
+ <circle class="skin" cx="200" cy="50" r="36"/>
+ <g class="${c('foie')}"><path d="M96 196 Q150 176 214 196 Q214 232 172 244 Q118 252 100 232 Z" fill="#a5452f" stroke="#6e2a1b" stroke-width="2"/></g>
+ <g class="${c('gros')}"><path d="${SEG.gros}" fill="none" stroke="#b9664f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><path d="${SEG.gros}" fill="none" stroke="#eda68c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="${c('anus')}"><path d="${SEG.anus}" stroke="#b9664f" stroke-width="12" stroke-linecap="round"/><circle cx="200" cy="496" r="5" fill="#6e2a1b"/></g>
+ <g class="${c('grele')}"><path d="${SEG.grele}" fill="none" stroke="#c94a6c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${SEG.grele}" fill="none" stroke="#f7b2c5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="${c('panc')}"><ellipse cx="196" cy="282" rx="18" ry="6" fill="#f0c27a" stroke="#b98a3a" stroke-width="2"/></g>
+ <g class="${c('esto')}"><path d="M220 200 C250 186 296 205 292 247 C288 284 252 294 228 288 C214 284 214 268 228 266 C246 264 258 254 256 240 C254 226 236 224 226 222 Z" fill="#f39ab0" stroke="#c23c64" stroke-width="2.5"/></g>
+ <g class="${c('oeso')}"><path d="${SEG.oeso}" fill="none" stroke="#c94a6c" stroke-width="11" stroke-linecap="round"/><path d="${SEG.oeso}" fill="none" stroke="#f7b6c6" stroke-width="6" stroke-linecap="round"/></g>
+ <g class="${c('glandes')}"><ellipse cx="178" cy="78" rx="8" ry="6" fill="#f7c6d3" stroke="#c94a6c" stroke-width="1.5"/><ellipse cx="222" cy="78" rx="8" ry="6" fill="#f7c6d3" stroke="#c94a6c" stroke-width="1.5"/></g>
+ <g class="${c('bouche')}"><ellipse cx="200" cy="66" rx="15" ry="7.5" fill="#c23c55"/></g>
+ <g class="${c('dents')}"><rect x="190" y="61" width="20" height="4" rx="1.5" fill="#fff"/><rect x="191" y="67.5" width="18" height="3.5" rx="1.5" fill="#fff"/></g>
+ ${lead(74,64,185,66)}${T(70,68,'Bouche','lab','end')}
+ ${lead(74,212,112,212)}${T(70,216,'Foie','lab','end')}
+ ${lead(74,280,178,282)}${T(70,284,'Pancréas','lab','end')}
+ ${lead(74,370,132,370)}${T(70,374,'Gros intestin','lab','end')}
+ ${lead(74,494,195,495)}${T(70,498,'Anus','lab','end')}
+ ${lead(212,62,326,40)}${T(330,44,'Dents')}
+ ${lead(230,80,326,86)}${T(330,90,'Glandes salivaires')}
+ ${lead(204,150,326,150)}${T(330,154,'Œsophage')}
+ ${lead(291,232,326,226)}${T(330,230,'Estomac')}
+ ${lead(256,356,326,362)}${T(330,366,'Intestin grêle')}
+ ${o.extra||''}
+ </svg>`;
+}
+const bolus=(seg,shape,d=3.2)=>`<g>${shape}<animateMotion dur="${d}s" repeatCount="indefinite" rotate="0"><mpath href="#mp"/></animateMotion></g><path id="mp" d="${seg}" fill="none"/>`;
+const drops=(pts,d=1.6)=>pts.map(([x,y,dx,dy],i)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#f2b134" stroke="#b8860b" stroke-width=".8">${A('cx',`${x};${x+dx}`,d,`begin="${(i*.37).toFixed(2)}s"`)}${A('cy',`${y};${y+dy}`,d,`begin="${(i*.37).toFixed(2)}s"`)}${A('opacity','1;1;0',d,`begin="${(i*.37).toFixed(2)}s"`)}</circle>`).join('');
+const absorb=()=>[[165,329,-22,-10],[165,386,-20,8],[245,342,22,-6],[245,402,20,10],[205,312,0,-18],[205,430,0,0]].filter(p=>p[2]||p[3]).map(([x,y,dx,dy])=>`<path class="flow" d="M${x} ${y}l${dx} ${dy}" stroke="var(--abs)" stroke-width="2.4" marker-end="url(#mAb)"/>`).join('')+T(330,412,'→ sang','sm');
+const sucsGrele=`<path class="flow" d="M188 238 Q215 262 236 292" stroke="#d99a10" stroke-width="2.5" marker-end="url(#mGd)"/><path class="flow" d="M212 284 Q226 292 236 296" stroke="#d99a10" stroke-width="2.5" marker-end="url(#mGd)"/>`;
+
+/* ---------- Zooms (encart) ---------- */
+const Z=(inner,cap)=>({svg:`<svg viewBox="0 0 220 130" role="img" aria-label="${cap}"><rect width="220" height="130" rx="12" fill="#fbd9e1"/>${inner}</svg>`,cap});
+const ZOOM={
+ bouche:Z(`<rect x="12" y="104" width="196" height="22" rx="9" fill="#c23c55"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*23}" y="90" width="19" height="16" rx="4" fill="#fff" stroke="#e5d8dc"/>`).join('')}
+  ${[[60,72,'#7dbb3c'],[95,78,'#f2d16b'],[130,70,'#f2d16b'],[160,78,'#7dbb3c'],[110,82,'#f2d16b']].map(([x,y,f],i)=>`<polygon points="${x-7},${y} ${x},${y-7} ${x+8},${y-1} ${x+1},${y+7}" fill="${f}" stroke="#8a7a2a" stroke-width=".8">${A('transform',`rotate(0 ${x} ${y});rotate(${i%2?25:-25} ${x} ${y});rotate(0 ${x} ${y})`,.8)}</polygon>`).join('')}
+  <g>${TR('0 0;0 26;0 0',.8)}<rect x="12" y="4" width="196" height="22" rx="9" fill="#c23c55"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${20+i*23}" y="24" width="19" height="16" rx="4" fill="#fff" stroke="#e5d8dc"/>`).join('')}</g>
+  ${[30,190].map((x,i)=>`<circle cx="${x}" cy="50" r="4" fill="#9fd3ff">${A('cy','46;84',1.4,`begin="${i*.6}s"`)}${A('opacity','1;0',1.4,`begin="${i*.6}s"`)}</circle>`).join('')}`,'Les dents broient la pomme ; la salive (bleu) s’y mélange.'),
+ oeso:Z(`<path d="M0 38 Q110 30 220 38" stroke="#c94a6c" stroke-width="10" fill="none"/><path d="M0 92 Q110 100 220 92" stroke="#c94a6c" stroke-width="10" fill="none"/>
+  <ellipse cy="65" rx="22" ry="19" fill="#e9c46a" stroke="#a5781b">${A('cx','-20;240',3)}</ellipse>
+  <ellipse cy="44" rx="16" ry="9" fill="#c94a6c">${A('cx','-60;200',3)}</ellipse><ellipse cy="86" rx="16" ry="9" fill="#c94a6c">${A('cx','-60;200',3)}</ellipse>`,'Les muscles de l’œsophage se contractent derrière le bol et le poussent.'),
+ esto:Z(`<path d="M40 30 C120 0 200 30 190 80 C182 118 90 125 50 104 C20 88 20 45 40 30Z" fill="#f39ab0" stroke="#c23c64" stroke-width="5">${A('stroke-width','4;10;4',1.6)}</path>
+  <g>${`<animateTransform attributeName="transform" type="rotate" values="0 108 68;360 108 68" dur="4s" repeatCount="indefinite"/>`}${[[80,60],[120,45],[140,80],[100,92],[70,80],[150,58]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="#f0d9a8" stroke="#b08a3e"/>`).join('')}</g>
+  ${[[60,40],[160,40],[170,95],[60,98]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#f2b134">${A('r','1;5;1',1.2,`begin="${i*.3}s"`)}</circle>`).join('')}`,'Brassage + suc gastrique (gouttes jaunes) : les aliments deviennent mous.'),
+ grele:Z(`<rect x="0" y="96" width="220" height="34" fill="#e7849f"/>${[0,1,2,3,4,5].map(i=>{const x=20+i*36;return `<path d="M${x-12} 100 L${x-12} 58 Q${x} 40 ${x+12} 58 L${x+12} 100Z" fill="#f7b2c5" stroke="#c94a6c" stroke-width="1.5"/><path d="M${x-5} 104 L${x-5} 62 Q${x} 54 ${x+5} 62 L${x+5} 104" fill="none" stroke="#d62f3a" stroke-width="2"/>`}).join('')}
+  ${[20,56,92,128,164,200].map((x,i)=>`<circle cx="${x}" r="3.5" fill="#f2b134" stroke="#b8860b">${A('cy','6;60;118',2.2,`begin="${(i*.35).toFixed(2)}s"`)}${A('opacity','1;1;0',2.2,`begin="${(i*.35).toFixed(2)}s"`)}</circle>`).join('')}`,'Les nutriments (jaune) entrent dans les villosités puis dans le sang.'),
+ gros:Z(`<path d="M0 30 H220 M0 100 H220" stroke="#b9664f" stroke-width="12"/>
+  <ellipse cy="65" rx="30" ry="22" fill="#8a5a33">${A('cx','-30;250',4)}${A('rx','34;22',4)}${A('ry','26;16',4)}</ellipse>
+  ${[50,110,170].map((x,i)=>`<circle cx="${x}" r="4" fill="#5aa9e6">${A('cy','62;10',2,`begin="${i*.5}s"`)}${A('opacity','1;0',2,`begin="${i*.5}s"`)}</circle>`).join('')}`,'Les restes se tassent ; l’eau (bleu) est récupérée ; les excréments se forment.'),
+ anus:Z(`<path d="M0 34 H150 Q190 34 196 60 M0 96 H150 Q190 96 196 70" stroke="#b9664f" stroke-width="12" fill="none"/>
+  <ellipse cy="65" rx="22" ry="15" fill="#7a4a2a">${A('cx','-20;250',3)}${A('opacity','1;1;0',3)}</ellipse>`,'Évacuation des excréments.'),
+ bilan:Z(`<path class="flow" d="M14 22H70" stroke="var(--blue)" stroke-width="3" marker-end="url(#mBl)"/>${T(80,27,'trajet des aliments','sm')}
+  <path class="flow" d="M14 52H70" stroke="#1d1016" stroke-width="3" marker-end="url(#mAb)"/>${T(80,57,'absorption','sm')}
+  <path class="flow" d="M14 82H70" stroke="var(--red)" stroke-width="3" marker-end="url(#mRd)"/>${T(80,87,'non utilisés','sm')}
+  <path class="flow" d="M14 112H70" stroke="#d99a10" stroke-width="3" marker-end="url(#mGd)"/>${T(80,117,'sucs digestifs','sm')}`,'Légende des flèches (activité 1).')
+};
+ZOOM.bilan.svg=ZOOM.bilan.svg.replace('<rect width="220" height="130" rx="12" fill="#fbd9e1"/>','<rect width="220" height="130" rx="12" fill="#fff"/>'+MARK);
+
+/* ---------- Expériences ---------- */
+const W=(inner,label)=>`<svg viewBox="0 0 520 360" role="img" aria-label="${label}">${MARK}${inner}</svg>`;
+const tube=(x,fill,anim='')=>`<path d="M${x-16} 110 V250 Q${x-16} 272 ${x} 272 Q${x+16} 272 ${x+16} 250 V110" fill="none" stroke="var(--mute)" stroke-width="3"/><path d="M${x-13} 170 V250 Q${x-13} 269 ${x} 269 Q${x+13} 269 ${x+13} 250 V170Z" fill="${fill}">${anim}</path>`;
+const strip=(x,col,anim='')=>`<rect x="${x}" y="150" width="14" height="90" rx="3" fill="#fff" stroke="var(--mute)"/><rect x="${x+2}" y="208" width="10" height="26" rx="2" fill="${col}">${anim}</rect>`;
+const hex=(x,y,c,r=15)=>`<polygon points="${[0,1,2,3,4,5].map(k=>`${(x+r*Math.cos(Math.PI/3*k+Math.PI/6)).toFixed(1)},${(y+r*Math.sin(Math.PI/3*k+Math.PI/6)).toFixed(1)}`).join(' ')}" fill="${c}" stroke="#00000033" stroke-width="1.5"/>`;
+const bead=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="#00000033" stroke-width="1.5"/>`;
+function chain(o){
+ const n=o.n||8,y=o.y||180,dur=o.dur||8,x0=o.x0||90,step=o.step||46,xEnd=x0+(n-1)*step+40;let bonds='',pcs='';
+ const tAt=x=>Math.max(.02,Math.min(.82,.7*(x-20)/(xEnd-20)));
+ for(let i=0;i<n;i++){
+  const x=x0+i*step,t=tAt(x+step/2),t1=Math.min(t+.08,.92);
+  const kt=`0;${t.toFixed(3)};${t1.toFixed(3)};1`,dx=Math.round((i-(n-1)/2)*12),dy=(i%2?1:-1)*(60+(i%3)*10);
+  if(i<n-1)bonds+=`<line x1="${x}" y1="${y}" x2="${x+step}" y2="${y}" class="bond"><animate attributeName="opacity" values="1;1;0;0" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/></line>`;
+  pcs+=`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;${dx} ${dy};${dx} ${dy}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>${(o.shape||hex)(x,y,o.cols[i%o.cols.length])}</g>`;
+ }
+ const enz=`<g><animateTransform attributeName="transform" type="translate" values="20 ${y};${xEnd} ${y};${xEnd} ${y}" keyTimes="0;.7;1" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.7;.74;1" dur="${dur}s" repeatCount="indefinite"/>
+  <path d="M0 0 L22 -11 A24 24 0 1 0 22 11 Z" fill="var(--apple)" stroke="#2c5f17" stroke-width="1.5" transform="translate(-6 0)"><animate attributeName="d" values="M0 0 L22 -11 A24 24 0 1 0 22 11 Z;M0 0 L24 -2 A24 24 0 1 0 24 2 Z;M0 0 L22 -11 A24 24 0 1 0 22 11 Z" dur=".5s" repeatCount="indefinite"/></path>${T(-6,-30,o.enz,'lab','middle')}</g>`;
+ return bonds+pcs+enz;
+}
+const SITE=(x,y,s)=>`<g><rect x="${x}" y="${y}" rx="10" width="${s.length*7.4+24}" height="30" fill="var(--card)" stroke="var(--line)"/>${T(x+12,y+20,s,'lab')}</g>`;
+
+const birdPath='M445 112 L410 126 Q335 150 300 178 Q240 214 160 192 L80 222';
+const EXP=[
+ W(`<path d="M140 160 L88 138 L98 196Z" fill="#6b4329"/><ellipse cx="260" cy="175" rx="128" ry="72" fill="#8a5a3c"/><path d="M190 150 Q260 110 330 150 Q270 190 190 150Z" fill="#6b4329"/>
+  <circle cx="380" cy="118" r="36" fill="#8a5a3c"/><circle cx="392" cy="108" r="5" fill="#fff"/><circle cx="393" cy="108" r="2.5" fill="#000"/><path d="M412 110 L446 124 L412 134Z" fill="#f2b134"/>
+  <path d="M230 240 L222 290 M290 240 L298 290" stroke="#f2b134" stroke-width="6" stroke-linecap="round"/>
+  <path d="${birdPath}" fill="none" stroke="#f7b2c5" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+  <g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="${birdPath}"/>
+   <rect x="-26" y="-10" width="52" height="20" fill="#cfd5dc" stroke="#6d7680" stroke-width="2"/><rect x="-20" y="-6" width="40" height="12" fill="#c0392b"><animateTransform attributeName="transform" type="scale" values="1 1;1 1;.4 .75;.4 .75" keyTimes="0;.2;.85;1" dur="7s" repeatCount="indefinite"/></rect></g>
+  ${T(30,40,'Buse (oiseau)','big')}${T(30,62,'Tube en fer blanc ouvert aux deux bouts + viande','sm')}
+  ${T(60,330,'Ingestion','lab','middle')}${T(260,330,'12 à 24 h dans le tube digestif','lab','middle')}${T(460,330,'Rejet : tube intact,','lab','middle')}${T(460,348,'viande diminuée','lab','middle')}
+  <path d="M100 326 H130 M392 326 H396" stroke="var(--mute)" stroke-width="2" marker-end="url(#mAb)"/>`,"Expérience de Réaumur"),
+ W(`<rect x="40" y="200" width="440" height="110" rx="14" fill="#ffd9a0" opacity=".55"/>${T(260,300,'Bain à 37 °C','lab','middle')}
+  ${[[150,'A : eau',0],[370,'B : eau + suc gastrique',1]].map(([x,l,s])=>`<path d="M${x-55} 110 V260 Q${x-55} 280 ${x-35} 280 H${x+35} Q${x+55} 280 ${x+55} 260 V110" fill="none" stroke="var(--mute)" stroke-width="3"/>
+   <rect x="${x-52}" y="150" width="104" height="127" rx="14" fill="${s?'#f6e2a8':'#cfe8ff'}" opacity=".85">${s?A('fill','#f6e2a8;#e9c9a0;#f6e2a8',8):''}</rect>
+   <rect x="${x-26}" y="230" width="52" height="30" rx="8" fill="#c0392b">${s?`<animateTransform attributeName="transform" type="scale" values="1 1;1 1;.55 .6;.55 .6" keyTimes="0;.15;.8;1" dur="8s" repeatCount="indefinite" additive="sum"/>`:''}</rect>
+   ${s?`<circle r="3" fill="#c0392b" opacity=".6" cx="${x-10}">${A('cy','245;175',2.5)}${A('opacity','.7;0',2.5)}</circle><circle r="2.5" fill="#c0392b" cx="${x+12}">${A('cy','250;170',3,'begin="1s"')}${A('opacity','.7;0',3,'begin="1s"')}</circle>`:''}
+   ${T(x,95,l,'lab','middle')}`).join('')}
+  <circle cx="260" cy="60" r="34" fill="var(--card)" stroke="var(--mute)" stroke-width="3"/><path d="M260 60 V36" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 260 60;360 260 60" dur="8s" repeatCount="indefinite"/></path>${T(260,112,'4 heures','sm','middle')}
+  ${T(150,345,'pas de changement','lab','middle')}${T(370,345,'la viande change d’aspect','lab','middle')}`,"Expérience de Spallanzani"),
+ W(`${tube(170,'#f3e6c4',A('fill','#f3e6c4;#f3e6c4;#1f2150;#1f2150',5,'keyTimes="0;.35;.5;1"'))}${tube(350,'#f3e6c4',A('fill','#f3e6c4;#f3e6c4;#1f2150;#1f2150',5,'keyTimes="0;.35;.5;1"'))}
+  ${[170,350].map(x=>`<path d="M${x-6} 40 H${x+6} V70 L${x} 82 L${x-6} 70Z" fill="#8a6a2a"/><circle cx="${x}" r="5" fill="#8a6a2a">${A('cy','84;84;175;175',5,'keyTimes="0;.15;.38;1"')}${A('opacity','1;1;0;0',5,'keyTimes="0;.36;.39;1"')}</circle>`).join('')}
+  ${strip(205,'#f2d34a')}${strip(385,'#f2d34a')}
+  ${T(170,300,'Tube 1 : pain + eau','lab','middle')}${T(350,300,'Tube 2 : pain + eau + amylase','lab','middle')}
+  ${T(30,40,'Eau iodée','sm')}${T(30,60,'bleu-noir = amidon présent','sm')}${T(400,140,'bandelette glucose','sm')}${T(260,340,'Début : amidon dans les deux tubes, pas de glucose','lab','middle')}`,"TP : début de l'expérience"),
+ W(`<rect x="90" y="150" width="340" height="130" rx="12" fill="#ffd9a0" opacity=".55"/>${T(260,140,'Bain-marie 37 °C','lab','middle')}
+  ${tube(170,'#1f2150')}${tube(350,'#1f2150',A('fill','#1f2150;#1f2150;#e9c25a;#e9c25a',7,'keyTimes="0;.2;.7;1"'))}
+  ${strip(205,'#f2d34a')}${strip(385,'#f2d34a',A('fill','#f2d34a;#f2d34a;#3fa34d;#3fa34d',7,'keyTimes="0;.3;.75;1"'))}
+  <circle cx="470" cy="60" r="28" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="470" cy="60" r="28" fill="none" stroke="var(--rose)" stroke-width="7" pathLength="100" stroke-dasharray="100" transform="rotate(-90 470 60)">${A('stroke-dashoffset','100;0;0',7,'keyTimes="0;.7;1"')}</circle>${T(470,65,'20 min','sm','middle')}
+  ${T(170,300,'Tube 1 : reste bleu-noir','lab','middle')}${T(170,318,'bandelette jaune (−)','sm','middle')}
+  ${T(350,300,'Tube 2 : devient jaune','lab','middle')}${T(350,318,'bandelette verte (+ glucose)','sm','middle')}
+  ${T(260,350,'L’amidon a disparu, du glucose est apparu… seulement avec l’amylase','lab','middle')}`,"TP : après 20 minutes"),
+ W(`${T(30,50,'Amidon : molécule trop grosse pour être assimilée','big')}${chain({cols:['#f2d16b','#f6c453'],enz:'amylase',dur:8})}${T(30,330,'Glucose : molécules assez petites pour passer dans le sang','big')}`,"L'enzyme coupe l'amidon"),
+ W(`<rect x="20" y="30" width="230" height="300" rx="18" fill="var(--card)" stroke="var(--line)"/><rect x="270" y="30" width="230" height="300" rx="18" fill="var(--card)" stroke="var(--line)"/>
+  ${T(135,68,'Action mécanique','big','middle')}${T(385,68,'Action chimique','big','middle')}
+  <g>${TR('0 0;0 14;0 0',.8)}<rect x="60" y="100" width="150" height="16" rx="6" fill="#c23c55"/>${[0,1,2,3,4,5].map(i=>`<rect x="${66+i*24}" y="114" width="20" height="14" rx="3" fill="#fff" stroke="#ddd"/>`).join('')}</g>
+  <rect x="60" y="168" width="150" height="16" rx="6" fill="#c23c55"/>${[0,1,2,3,4,5].map(i=>`<rect x="${66+i*24}" y="156" width="20" height="14" rx="3" fill="#fff" stroke="#ddd"/>`).join('')}
+  ${T(135,220,'Dents : couper, broyer','lab','middle')}${T(135,244,'Estomac : brasser','lab','middle')}${T(135,290,'les morceaux restent','sm','middle')}${T(135,308,'les mêmes molécules','sm','middle')}
+  ${[0,1,2,3].map(i=>`<circle cx="${330+i*36}" cy="110" r="6" fill="#f2b134">${A('cy','96;126',1.2,`begin="${i*.3}s"`)}${A('opacity','1;0',1.2,`begin="${i*.3}s"`)}</circle>`).join('')}
+  ${[0,1,2,3].map(i=>`<g>${TR(`0 0;0 0;${(i-1.5)*10} ${i%2?16:-16};${(i-1.5)*10} ${i%2?16:-16}`,4,'keyTimes="0;.3;.5;1"')}${hex(330+i*36,165,'#f2d16b',13)}</g>`).join('')}
+  ${T(385,220,'Enzymes des sucs digestifs','lab','middle')}${T(385,244,'bouche · estomac · intestin grêle','sm','middle')}${T(385,290,'les grosses molécules','sm','middle')}${T(385,308,'deviennent des nutriments','sm','middle')}`,"Mécanique et chimique")
+];
+
+/* ---------- Absorption ---------- */
+const villi=(x0,y0,n,w,h,sc=1)=>[...Array(n)].map((_,i)=>{const x=x0+i*w;return `<path d="M${x} ${y0} V${y0-h+w/2} Q${x+w/2} ${y0-h-w/3} ${x+w} ${y0-h+w/2} V${y0}" fill="#f7b2c5" stroke="#c94a6c" stroke-width="${1.2*sc}"/><path d="M${x+w*.3} ${y0} V${y0-h+w*.6} Q${x+w/2} ${y0-h+w*.2} ${x+w*.7} ${y0-h+w*.6} V${y0}" fill="none" stroke="#d62f3a" stroke-width="${1.3*sc}"/>`}).join('');
+const capL='M215 345 V150 Q215 112 250 108', capR='M250 108 Q285 112 285 150 V345';
+const ABS=[
+ W(`<rect x="30" y="60" width="170" height="250" rx="60" fill="var(--skin)" stroke="var(--skinl)" stroke-width="2"/>
+  <g transform="translate(-60 -170) scale(.85 1)"><path d="M232 282 Q250 296 245 312 Q160 304 165 329 Q170 346 245 342 Q265 359 245 369 Q160 364 165 386 Q170 406 245 402 Q262 419 240 429 Q170 434 140 440" fill="none" stroke="#c94a6c" stroke-width="12" stroke-linecap="round"/></g>
+  ${T(115,340,'replié dans le ventre','lab','middle')}
+  <path d="M230 230 H500" stroke="var(--mute)" stroke-width="2"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${230+i*36} 222 V238" stroke="var(--mute)" stroke-width="2"/>${T(230+i*36,258,i+' m','sm','middle')}`).join('')}
+  <path d="M230 205 H446" stroke="#c94a6c" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100">${A('stroke-dashoffset','100;0;0',5,'keyTimes="0;.6;1"')}</path>
+  ${T(365,170,'déplié : 5 à 7 m !','big','middle')}${T(260,40,'Comment un organe si long tient-il dans l’abdomen ?','big','middle')}`,"5 à 7 mètres"),
+ W(`<path d="M20 200 Q260 215 500 200" fill="none" stroke="#9b6bd6" stroke-width="3"/>
+  ${[0,1,2,3,4,5].map(i=>`<g>${TR(`${210+i*14} 0;${40+i*84} 0;${40+i*84} 0;${210+i*14} 0`,6,'keyTimes="0;.45;.8;1"')}<rect x="0" y="176" width="56" height="48" fill="#d7b48a" stroke="#8a6a3f" stroke-width="2"/><ellipse cx="56" cy="200" rx="9" ry="24" fill="#b48d5e" stroke="#8a6a3f" stroke-width="2"/></g>`).join('')}
+  ${T(260,60,'Rouleaux de carton enfilés sur un fil de laine','big','middle')}${T(260,290,'Tassés, ils prennent peu de place ; quand on tire sur le fil,','lab','middle')}${T(260,312,'la chaîne devient très longue','lab','middle')}`,"La maquette en carton"),
+ W(`${T(30,44,'Dans le carton : une feuille pliée en accordéon','big')}
+  <rect x="50" y="70" width="420" height="120" rx="10" fill="#d7b48a" opacity=".5"/>
+  <path d="M60 130 ${[...Array(21)].map((_,i)=>`L${60+i*20} 130`).join(' ')}" fill="none" stroke="#c94a6c" stroke-width="4" stroke-linejoin="round">${A('d',`M60 130 ${[...Array(21)].map((_,i)=>`L${60+i*20} 130`).join(' ')};M60 130 ${[...Array(21)].map((_,i)=>`L${60+i*20} ${i%2?82:178}`).join(' ')};M60 130 ${[...Array(21)].map((_,i)=>`L${60+i*20} ${i%2?82:178}`).join(' ')};M60 130 ${[...Array(21)].map((_,i)=>`L${60+i*20} 130`).join(' ')}`,7,'keyTimes="0;.3;.85;1"')}</path>
+  ${T(30,240,'Surface sans replis','lab')}<rect x="200" y="226" width="120" height="20" rx="6" fill="var(--mute)"/>
+  ${T(30,290,'Surface avec replis','lab')}<rect x="200" y="276" height="20" rx="6" fill="var(--rose)" width="120">${A('width','120;120;290;290;120',7,'keyTimes="0;.3;.55;.85;1"')}</rect>
+  ${T(260,338,'Les replis augmentent la surface d’échange','big','middle')}`,"Les replis"),
+ W(`<g>${A('opacity','1;1',6)}<circle cx="95" cy="180" r="78" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><circle cx="95" cy="180" r="52" fill="#f7b2c5" stroke="#c94a6c" stroke-width="10"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<path d="M${(95+38*Math.cos(a)).toFixed(1)} ${(180+38*Math.sin(a)).toFixed(1)} L${(95+24*Math.cos(a)).toFixed(1)} ${(180+24*Math.sin(a)).toFixed(1)}" stroke="#c94a6c" stroke-width="5" stroke-linecap="round"/>`}).join('')}${T(95,290,'Intestin','lab','middle')}</g>
+  <g opacity="0">${A('opacity','0;0;1;1',6,'keyTimes="0;.2;.3;1"')}<path d="M150 140 L195 120 M150 220 L195 240" class="lead"/><circle cx="270" cy="180" r="78" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><clipPath id="c2"><circle cx="270" cy="180" r="76"/></clipPath><g clip-path="url(#c2)"><rect x="190" y="210" width="160" height="60" fill="#e7849f"/>${villi(192,212,8,20,70)}</g>${T(270,290,'Paroi : villosités','lab','middle')}</g>
+  <g opacity="0">${A('opacity','0;0;1;1',6,'keyTimes="0;.45;.55;1"')}<path d="M325 130 L380 112 M325 230 L380 250" class="lead"/><circle cx="440" cy="180" r="72" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><clipPath id="c3"><circle cx="440" cy="180" r="70"/></clipPath><g clip-path="url(#c3)">${villi(405,260,1,70,140,2)}</g>${T(440,290,'Villosité + capillaires','lab','middle')}</g>
+  ${T(260,50,'Trois zooms successifs','big','middle')}`,"Trois zooms"),
+ W(`<rect x="0" y="0" width="520" height="360" fill="#fff6e6" opacity=".4"/>
+  <path d="M0 340 H520 V360 H0Z" fill="#e7849f"/><path d="M180 345 V140 Q180 70 250 66 Q320 70 320 140 V345" fill="#f7b2c5" stroke="#c94a6c" stroke-width="3"/>
+  <path d="${capL}" fill="none" stroke="#7b1f3a" stroke-width="8"/><path d="${capR}" fill="none" stroke="#e63946" stroke-width="8"/>
+  ${[0,1,2].map(i=>`<circle r="4" fill="#3d0d1c"><animateMotion dur="3s" begin="${i}s" repeatCount="indefinite" path="${capL}"/></circle><circle r="4" fill="#ff9aa2"><animateMotion dur="3s" begin="${i}s" repeatCount="indefinite" path="${capR}"/></circle>`).join('')}
+  ${[['M60 60 Q150 110 232 150 Q262 140 277 170 V345',0],['M110 30 Q200 70 250 110 Q285 116 285 160 V345',1.3],['M470 70 Q380 120 300 170 Q286 180 285 220 V345',2.6],['M430 30 Q350 90 286 130 V345',3.9]].map(([p,b])=>`<circle r="6" fill="#f2b134" stroke="#b8860b"><animateMotion dur="5.2s" begin="${b}s" repeatCount="indefinite" path="${p}"/></circle>`).join('')}
+  <path class="flow" d="M120 140 L176 170" stroke="var(--abs)" stroke-width="2.5" marker-end="url(#mAb)"/>${T(30,135,'absorption','lab')}
+  ${T(20,40,'cavité intestinale','lab')}${T(372,40,'nutriments','lab')}<path class="lead" d="M440 46 L452 62"/>
+  ${T(330,110,'villosité intestinale','lab')}<path class="lead" d="M328 106 L312 116"/>
+  ${T(338,200,'capillaires','lab')}<path class="lead" d="M336 196 L290 196"/>
+  ${T(20,330,'paroi interne','sm')}${T(40,300,'sang entrant','lab')}<path class="lead" d="M120 304 L208 320"/>${T(345,290,'sang sortant','lab')}${T(345,308,'avec nutriments','lab')}<path class="lead" d="M342 300 L292 320"/>`,"Passage des nutriments dans le sang"),
+ W(`<circle cx="200" cy="50" r="28" class="skin"/><path class="skin" d="M160 90 Q200 82 240 90 L250 230 Q200 244 150 230 Z"/>
+  <path d="M160 96 L110 190 M240 96 L290 190" stroke="var(--skinl)" stroke-width="20" stroke-linecap="round"/><path d="M175 232 L160 340 M225 232 L245 340" stroke="var(--skinl)" stroke-width="24" stroke-linecap="round"/>
+  <ellipse cx="166" cy="300" rx="14" ry="26" fill="#e06666" opacity=".75"/><ellipse cx="238" cy="300" rx="14" ry="26" fill="#e06666" opacity=".75"/><ellipse cx="125" cy="160" rx="10" ry="20" fill="#e06666" opacity=".75" transform="rotate(25 125 160)"/>
+  <path d="M188 120 c-14 -16 -30 4 -12 18 l12 10 l12 -10 c18 -14 2 -34 -12 -18z" fill="#d62f3a"><animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur=".9s" repeatCount="indefinite" additive="sum"/></path>
+  <path d="M180 210 q20 -10 40 0 q-20 10 -40 0 q20 -10 40 0" fill="none" stroke="#c94a6c" stroke-width="5"/>
+  ${[['M200 205 L190 140 L170 230 L166 300',0],['M200 205 L190 140 L230 230 L238 300',1],['M200 205 L190 140 L150 120 L125 160',2]].map(([p,b])=>`<path d="${p}" fill="none" stroke="#d62f3a" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/><circle r="5" fill="#f2b134" stroke="#b8860b"><animateMotion dur="3s" begin="${b}s" repeatCount="indefinite" path="${p}"/></circle>`).join('')}
+  ${T(320,120,'cœur : le sang circule','lab')}<path class="lead" d="M318 116 L200 128"/>${T(320,210,'intestin grêle : absorption','lab')}<path class="lead" d="M318 206 L222 208"/>
+  ${T(320,300,'muscles : le glucose','lab')}${T(320,320,'fournit l’énergie','lab')}<path class="lead" d="M318 300 L254 300"/>${T(30,40,'Valentin','big')}`,"Distribution aux organes")
+];
+
+/* ---------- Molécules ---------- */
+const lip=(x,y)=>`<rect x="${x-8}" y="${y-40}" width="16" height="80" rx="5" fill="#9b6bd6"/>${[-28,0,28].map((d,i)=>`<g>${TR(`0 0;0 0;${60+i*30} ${d*1.6};${60+i*30} ${d*1.6}`,7,`keyTimes="0;${(.3+i*.1).toFixed(2)};${(.45+i*.1).toFixed(2)};1"`)}<path d="M${x+8} ${y+d} q15 -9 30 0 t30 0 t30 0 t30 0" fill="none" stroke="#f2b134" stroke-width="7" stroke-linecap="round"/></g>`).join('')}`;
+const MOL=[
+ W(`<path d="M260 95 C230 60 150 70 140 150 C130 240 200 320 260 300 C320 320 390 240 380 150 C370 70 290 60 260 95Z" fill="#8fc547" stroke="#4d7a1f" stroke-width="3"/><path d="M260 95 Q262 60 280 40" stroke="#6b4329" stroke-width="6" fill="none"/><path d="M272 58 Q310 30 330 52 Q300 70 272 58Z" fill="#4f9d2f"/>
+  ${[['Glucides',60,90,180,150],['Lipides',60,250,190,250],['Protéines',400,90,330,150],['Vitamines',400,240,330,240],['Minéraux',260,350,260,300]].map(([l,x,y,tx,ty],i)=>`<g>${A('opacity','.35;1;.35',5,`begin="${i}s"`)}<path class="lead" d="M${x+(x<200?70:x>300?-6:0)} ${y-5} L${tx} ${ty}"/>${T(x,y,l,'big',x>300?'start':x<200?'start':'middle')}</g>`).join('')}
+  ${hex(200,150,'#f2d16b',11)}${hex(218,160,'#f6c453',11)}<circle cx="300" cy="150" r="9" fill="#e76f51"/><circle cx="316" cy="160" r="9" fill="#2a9d8f"/><ellipse cx="205" cy="248" rx="14" ry="10" fill="#f2b134"/>
+  <path d="M315 230 l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1z" fill="#ffb703"/><rect x="252" y="270" width="16" height="16" fill="#90e0ef" stroke="#0077b6" transform="rotate(45 260 278)"/>`,"Ce que contient une pomme"),
+ W(`${SITE(20,24,'Bouche : salive (amylase)')}${SITE(270,24,'Intestin grêle : sucs digestifs')}${chain({cols:['#f2d16b','#f6c453'],enz:'enzyme',dur:8})}${T(260,320,'Amidon (glucide)  →  Glucose','big','middle')}`,"Amidon en glucose"),
+ W(`${SITE(20,24,'Estomac : suc gastrique')}${SITE(270,24,'Intestin grêle : sucs digestifs')}${chain({cols:['#e76f51','#2a9d8f','#e9c46a','#8ab17d','#9b6bd6'],shape:bead,enz:'enzyme',dur:8})}${T(260,320,'Protéines  →  Acides aminés','big','middle')}`,"Protéines en acides aminés"),
+ W(`${SITE(20,24,'Intestin grêle : sucs du foie et du pancréas')}${lip(150,180)}${T(150,250,'glycérol','sm','middle')}${T(380,110,'acides gras','lab','middle')}${T(260,320,'Lipides (graisses)  →  Acides gras','big','middle')}`,"Lipides en acides gras"),
+ W(`<rect x="0" y="200" width="520" height="40" fill="#e7849f"/>${[...Array(9)].map((_,i)=>`<rect x="${20+i*56}" y="200" width="40" height="40" rx="6" fill="#f7b2c5" stroke="#c94a6c"/>`).join('')}
+  ${[[76,'s'],[188,'m'],[300,'e'],[412,'g']].map(([x,k],i)=>`<g>${TR(`0 0;0 190`,3.2,`begin="${i*.8}s"`)}${k==='s'?`<path d="M${x} 52 l5 10 l11 1 l-8 7 l3 11 l-11 -6 l-11 6 l3 -11 l-8 -7 l11 -1z" fill="#ffb703"/>`:k==='m'?`<rect x="${x-8}" y="54" width="16" height="16" fill="#90e0ef" stroke="#0077b6" transform="rotate(45 ${x} 62)"/>`:k==='e'?`<path d="M${x} 50 q12 16 0 24 q-12 -8 0 -24z" fill="#5aa9e6"/>`:hex(x,62,'#f2d16b',11)}</g>`).join('')}
+  <g>${TR('0 0;0 60;0 0',2.4)}${[0,1,2,3,4].map(i=>hex(150+i*30,120,'#f2d16b',13)).join('')}</g>
+  ${T(260,40,'Vitamines, minéraux, eau, glucose : assez petits, ils passent','big','middle')}${T(260,170,'trop gros : bloqué','lab','middle')}${T(260,330,'→ sang','big','middle')}`,"Petites molécules"),
+ W(`${[['Amidon','Glucose','#f2d16b',hex],['Protéines','Acides aminés','#e76f51',bead],['Lipides','Acides gras','#9b6bd6',null]].map(([a,b,c,sh],r)=>{const y=80+r*100;return `${T(30,y+6,a,'big')}${sh?[0,1,2,3].map(i=>sh(150+i*24,y,c)).join(''):`<rect x="150" y="${y-22}" width="12" height="44" rx="4" fill="${c}"/>${[-14,0,14].map(d=>`<path d="M162 ${y+d} q10 -6 20 0 t20 0 t20 0" stroke="#f2b134" stroke-width="5" fill="none"/>`).join('')}`}
+   <path class="flow" d="M250 ${y} H300" stroke="var(--rose)" stroke-width="4" marker-end="url(#mRd)"/>${sh?[0,1,2].map(i=>`<g>${TR(`0 0;${i*8} ${(i-1)*8};0 0`,2)}${sh(330+i*34,y,c)}</g>`).join(''):[0,1,2].map(i=>`<path d="M330 ${y-16+i*16} q10 -6 20 0 t20 0 t20 0" stroke="#f2b134" stroke-width="5" fill="none">${A('transform',`translate(0 0);translate(${i*6} ${(i-1)*6});translate(0 0)`,2)}</path>`).join('')}${T(500,y+6,b,'lab','end')}`}).join('')}
+  ${T(260,340,'À la fin de la digestion : des nutriments','big','middle')}`,"Récapitulatif")
+];
+
+/* ---------- Données des parcours ---------- */
+const P={
+ voyage:{nom:'Le voyage de la pomme',intro:'Suis la pomme organe par organe, de la bouche à l’anus. Chaque étape montre le trajet animé, un zoom et l’aspect des aliments.',steps:[
+  {t:'Bouche',svg:()=>body({on:['bouche','dents','glandes'],extra:bolus(SEG.bouche,BOL.bouche,1.6)+drops([[178,84,8,4],[222,84,-8,4]])}),z:'bouche',a:0,txt:'La pomme entre par la bouche. Les dents la coupent et la broient : c’est l’action mécanique. Les glandes salivaires versent la salive, qui contient une enzyme, l’amylase : la transformation chimique commence déjà.',ret:'Bouche = entrée du tube digestif. Action mécanique (dents) et début de l’action chimique (salive).',src:'Activité 1 · Bilan du chapitre 2'},
+  {t:'Œsophage',svg:()=>body({on:['oeso'],extra:bolus(SEG.oeso,BOL.oeso,2.6)}),z:'oeso',txt:'Le bol alimentaire descend dans l’œsophage, un tube qui se contracte pour le conduire jusqu’à l’estomac. L’œsophage ne digère pas : il transporte.',ret:'L’œsophage conduit le bol alimentaire jusqu’à l’estomac.',src:'Activité 1 (devinette a)'},
+  {t:'Estomac',svg:()=>body({on:['esto'],extra:bolus(SEG.esto,BOL.esto,4)+drops([[240,214,10,10],[284,236,-10,4],[262,270,-4,-8]])}),z:'esto',a:1,txt:'L’estomac est un organe creux qui reçoit le bol alimentaire et le brasse pendant quelques heures, en présence d’enzymes. Le suc gastrique transforme notamment la viande (les protéines). Les aliments deviennent mous.',ret:'Brassage (mécanique) + suc gastrique (chimique).',src:'Activité 1 (f) · Activité 2, doc. 2 et 3'},
+  {t:'Intestin grêle',svg:()=>body({on:['grele','foie','panc'],extra:bolus(SEG.grele,BOL.grele,6)+sucsGrele+absorb()}),z:'grele',a:2,txt:'Le foie et le pancréas déversent leurs sucs digestifs (jaune). Les enzymes terminent la transformation des aliments en nutriments, presque liquides. Long de 5 à 7 m et plein de replis, l’intestin grêle absorbe les nutriments, qui passent dans le sang (flèches noires).',ret:'Intestin grêle = fin de la digestion + absorption des nutriments.',src:'Activité 1 (c) · TP modélisation · Villosités en 3D'},
+  {t:'Gros intestin',svg:()=>body({on:['gros'],extra:bolus(SEG.gros,BOL.gros,6)+`<path class="flow" d="${SEG.gros}" stroke="var(--red)" stroke-width="3"/>`}),z:'gros',a:3,txt:'Ce qui n’a pas été digéré, ou a été digéré mais non utilisé, passe dans le gros intestin (flèches rouges). Il récupère encore de l’eau, forme les excréments et les stocke avant leur évacuation.',ret:'Gros intestin : formation et stockage des excréments.',src:'Activité 1 (g)'},
+  {t:'Anus',svg:()=>body({on:['anus'],extra:bolus(SEG.anus,BOL.anus,1.8)+`<path class="flow" d="${SEG.anus}" stroke="var(--red)" stroke-width="3" marker-end="url(#mRd)"/>`}),z:'anus',txt:'Les excréments sont évacués par l’anus, la sortie de l’appareil digestif.',ret:'Anus = sortie du tube digestif.',src:'Activité 1 (e)'},
+  {t:'Vue d’ensemble',svg:()=>body({extra:`<path class="flow" d="${SEG.oeso} ${SEG.esto.replace(/^M[^C]+/,'')} ${SEG.grele.replace(/^M[^Q]+/,'')}" stroke="var(--blue)" stroke-width="3"/><path class="flow" d="${SEG.gros} L200 494" stroke="var(--red)" stroke-width="3" marker-end="url(#mRd)"/>`+absorb()+sucsGrele+drops([[178,84,8,4],[222,84,-8,4]])+`<g><ellipse rx="7" ry="6" stroke="#5c3a1e"><animate attributeName="fill" values="#7dbb3c;#e9c46a;#f0d9a8;#ffe7a1;#8a5a33;#7a4a2a" keyTimes="0;.1;.2;.4;.75;1" dur="12s" repeatCount="indefinite"/></ellipse><animateMotion dur="12s" repeatCount="indefinite"><mpath href="#mpall"/></animateMotion></g><path id="mpall" d="${ALL}" fill="none"/>`}),z:'bilan',txt:'Le trajet complet de la pomme avec le code de l’activité 1 : bleu = trajet des aliments, noir = absorption des nutriments, rouge = aliments digérés non utilisés, jaune = sucs digestifs.',ret:'Appareil digestif = tube digestif (bouche → anus) + glandes digestives (glandes salivaires, foie, pancréas, glandes de l’estomac et de l’intestin).',src:'Activité 1 · Bilan du chapitre 2'}
+ ]},
+ experiences:{nom:'Mécanique ou chimique ?',intro:'Le parcours du scientifique : trois expériences qui prouvent que la digestion n’est pas seulement mécanique, jusqu’à l’enzyme qui découpe l’amidon.',steps:[
+  {t:'Réaumur',svg:()=>EXP[0],txt:'Réaumur fait avaler à une buse un morceau de viande enfermé dans un tube en fer blanc ouvert aux deux bouts. 12 à 24 h plus tard, l’oiseau rejette le tube : intact… mais il reste moins de viande.',ret:'La viande, protégée des chocs, a quand même été transformée : les aliments ne subissent pas qu’une action mécanique.',src:'Activité 2, doc. 1 et corrigé, question 1'},
+  {t:'Spallanzani',svg:()=>EXP[1],txt:'Deux morceaux de viande à 37 °C pendant 4 h : A dans l’eau, B dans l’eau avec du suc gastrique. Une seule chose change entre les deux : le suc gastrique (le facteur variable).',ret:'Avec le suc gastrique, la viande change d’aspect et se défait : c’est une action chimique.',src:'Activité 2, doc. 2 et corrigé, question 2'},
+  {t:'TP : départ',svg:()=>EXP[2],txt:'Valentin mange des pâtes, riches en amidon, mais ses muscles ont besoin de glucose. Hypothèse : l’amidon se transforme en glucose dans le corps. Au départ, l’eau iodée devient bleu-noir dans les deux tubes (amidon présent) et la bandelette reste jaune (pas de glucose).',ret:'Eau iodée bleu-noir = amidon. Bandelette verte = glucose.',src:'TP digestion chimique : sujet et compte-rendu'},
+  {t:'TP : 20 min à 37 °C',svg:()=>EXP[3],txt:'Après 20 minutes au bain-marie à 37 °C, le tube 2 (avec amylase) ne colore plus l’eau iodée — l’amidon a disparu — et sa bandelette devient verte : du glucose est apparu. Le tube 1 (eau seule) ne change pas.',ret:'Seule différence entre les tubes : l’amylase. C’est donc elle qui transforme l’amidon en glucose.',src:'TP digestion chimique : tableau et interprétation'},
+  {t:'L’enzyme découpe',svg:()=>EXP[4],txt:'L’amidon est une molécule trop grosse pour être assimilée par le corps. L’enzyme la découpe en petites molécules de glucose, assez petites pour passer dans le sang et apporter de l’énergie aux muscles.',ret:'Enzyme = substance qui transforme les aliments en nutriments.',src:'TP : représentation simplifiée · Bilan'},
+  {t:'Conclusion',svg:()=>EXP[5],txt:'La digestion combine deux actions. L’action mécanique (dents, brassage de l’estomac) découpe les aliments. L’action chimique (enzymes des sucs digestifs, dans la bouche, l’estomac et l’intestin grêle) les transforme en nutriments. Elle se fait étape par étape : broyés, mous, presque liquides, puis crottes.',ret:'Digestion = simplification des aliments en nutriments par une transformation mécanique et chimique.',src:'Activité 1 (vocabulaire) · Activité 2, question 3 · Bilan'}
+ ]},
+ absorption:{nom:'Du ventre au sang',intro:'Le parcours de l’intestin grêle : pourquoi il est si long, à quoi servent ses replis, et comment les nutriments passent dans le sang.',steps:[
+  {t:'Le problème',svg:()=>ABS[0],txt:'Notre ventre n’a pas l’air très grand, et pourtant l’intestin grêle mesure entre 5 et 7 mètres ! Comment un organe aussi long peut-il tenir dans l’abdomen, et absorber autant de nutriments ?',ret:'Il tient parce qu’il est replié sur lui-même.',src:'TP modélisation : situation-problème'},
+  {t:'La maquette',svg:()=>ABS[1],txt:'Des rouleaux de carton enfilés un par un sur un fil de laine représentent l’intestin. Tassés, ils tiennent dans peu de place ; quand on tire sur le fil pour déplier, la chaîne devient très longue.',ret:'L’intestin est très long lorsqu’il est déplié.',src:'TP modélisation, étapes 4 et 5'},
+  {t:'Les replis',svg:()=>ABS[2],txt:'Une feuille pliée en accordéon glissée dans le carton : l’intérieur de l’intestin n’est pas lisse, il est plein de replis. En comparant un carton sans feuille et un carton avec la feuille pliée, la surface avec replis est bien plus grande.',ret:'Les replis augmentent la surface d’échange.',src:'TP modélisation, étapes 1 à 3 et 6'},
+  {t:'Trois zooms',svg:()=>ABS[3],txt:'On zoome : l’intestin, puis sa paroi interne couverte de villosités, puis une seule villosité parcourue de petits vaisseaux sanguins, les capillaires.',ret:'Villosités = très nombreux replis de la paroi intestinale.',src:'Villosités en 3D, schéma en trois zooms'},
+  {t:'Passage dans le sang',svg:()=>ABS[4],txt:'Les nutriments de la cavité intestinale traversent la paroi très fine de la villosité et entrent dans les capillaires. Le sang entrant est pauvre en nutriments ; le sang sortant en est riche. C’est l’absorption intestinale.',ret:'Dans l’intestin grêle, les nutriments passent dans le sang pour être distribués aux organes.',src:'Villosités en 3D : schéma légendé et bilan'},
+  {t:'Vers les muscles',svg:()=>ABS[5],txt:'Le sang distribue les nutriments à tous les organes. Pour Valentin, le glucose issu de l’amidon des pâtes arrive jusqu’aux muscles et leur fournit l’énergie nécessaire pour courir.',ret:'Les nutriments servent aux besoins énergétiques des organes.',src:'Activité 1 (introduction) · TP digestion chimique, conclusion'}
+ ]},
+ molecules:{nom:'Que devient chaque aliment ?',intro:'Le parcours des molécules : ce que contient la pomme et ce que chaque famille d’aliments devient à la fin de la digestion.',steps:[
+  {t:'Dans la pomme',svg:()=>MOL[0],txt:'Une pomme contient des glucides, des lipides, des protéines, des vitamines et des minéraux. Le corps ne peut utiliser que des nutriments : des molécules assez petites pour passer dans le sang.',ret:'Aliments → (digestion) → nutriments.',src:'Activité 1, doc. 1'},
+  {t:'Amidon → glucose',svg:()=>MOL[1],txt:'L’amidon (un glucide) est découpé par l’amylase de la salive dès la bouche, puis par les sucs digestifs dans l’intestin grêle. Il devient du glucose.',ret:'Amidon → glucose.',src:'TP digestion chimique · N.B. de la fiche villosités'},
+  {t:'Protéines → acides aminés',svg:()=>MOL[2],txt:'Les protéines (comme celles de la viande) commencent à être transformées dans l’estomac par le suc gastrique, puis dans l’intestin grêle. Elles deviennent des acides aminés.',ret:'Protéines → acides aminés.',src:'Activité 2, doc. 2 · N.B. de la fiche villosités'},
+  {t:'Lipides → acides gras',svg:()=>MOL[3],txt:'Les lipides (les graisses) sont transformés dans l’intestin grêle grâce aux sucs venus du foie et du pancréas. Ils deviennent des acides gras.',ret:'Lipides → acides gras.',src:'Bilan · N.B. de la fiche villosités'},
+  {t:'Déjà assez petits',svg:()=>MOL[4],txt:'Les vitamines, les minéraux et l’eau sont déjà assez petits : ils n’ont pas besoin d’être digérés et passent directement dans le sang, comme le glucose. Une molécule trop grosse, elle, ne passe pas.',ret:'Seules les petites molécules traversent la paroi de l’intestin.',src:'Activité 1, doc. 1 · TP : représentation simplifiée'},
+  {t:'Récapitulatif',svg:()=>MOL[5],txt:'À la fin de la digestion, l’amidon devient du glucose, les protéines deviennent des acides aminés et les lipides deviennent des acides gras. Ces nutriments sont absorbés dans l’intestin grêle.',ret:'Ce tableau est celui du N.B. — à connaître pour l’évaluation.',src:'Villosités en 3D, N.B.'}
+ ]},
+ quiz:{nom:'Qui suis-je ?',intro:'Le parcours de révision : lis la devinette (a à g) de l’activité 1 et choisis l’organe. Le bon organe s’allume sur le schéma.',quiz:true,steps:[
+  ['a','Je ressemble à un tube qui peut se contracter et conduire le bol alimentaire jusqu’à l’estomac.','oeso'],
+  ['b','Je suis l’entrée de l’appareil digestif ; les aliments s’y mélangent à la salive.','bouche'],
+  ['c','Je termine la transformation des aliments ; je suis très long mais mes nombreux replis me permettent de tenir dans ton abdomen. J’absorbe les nutriments.','grele'],
+  ['d','Je n’ai aucune pitié pour les aliments : je les réduis en petits morceaux.','dents'],
+  ['e','Je suis la sortie de l’appareil digestif ; je permets l’évacuation des excréments.','anus'],
+  ['f','Organe creux, je reçois le bol alimentaire et je le brasse quelques heures en présence d’enzymes.','esto'],
+  ['g','Je récupère les restes non digérés ou non utilisés : ils forment les excréments que je stocke avant leur évacuation.','gros']
+ ].map(([l,q,r])=>({t:l,q,r}))}
+};
+const ORG=[['bouche','Bouche'],['dents','Dents'],['oeso','Œsophage'],['esto','Estomac'],['grele','Intestin grêle'],['gros','Gros intestin'],['anus','Anus']];
+const ASPECT=[['Bouche','broyés'],['Estomac','mous'],['Intestin grêle','presque liquides'],['Gros intestin','forme des crottes']];
+
+/* ---------- Rendu ---------- */
+const $=id=>document.getElementById(id);
+let cur='voyage',idx=0,auto=null,found=[],score=0,tried=false;
+const seen={};
+function tabs(){$('tabs').innerHTML=Object.entries(P).map(([k,p])=>`<button type="button" data-k="${k}" aria-current="${k===cur}">${p.nom}</button>`).join('')}
+function pills(){const p=P[cur];$('pills').innerHTML=p.steps.map((s,i)=>`<button type="button" class="pill${(seen[cur]||new Set()).has(i)||(p.quiz&&found.includes(s.r))?' done':''}" data-i="${i}" role="tab" aria-current="${i===idx}">${p.quiz?s.t+')':(i+1)+'. '+s.t}</button>`).join('');const a=$('pills').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+function freeze(){const s=$('fig').querySelector('svg');if(RM&&s&&s.pauseAnimations)s.pauseAnimations()}
+function render(){
+ const p=P[cur],s=p.steps[idx];(seen[cur]=seen[cur]||new Set()).add(idx);
+ $('intro').textContent=p.intro;tabs();pills();
+ if(p.quiz)return renderQuiz();
+ $('fig').innerHTML=s.svg();freeze();
+ const z=s.z?ZOOM[s.z]:null;
+ $('side').innerHTML=`<p class="count">${p.nom} · étape ${idx+1} / ${p.steps.length}</p><h2>${s.t}</h2>
+  ${z?`<figure class="zoom" style="margin:0 0 12px">${z.svg}<figcaption>Zoom : ${z.cap}</figcaption></figure>`:''}
+  <p class="txt">${s.txt}</p>
+  ${cur==='voyage'&&s.a!==undefined?`<ul class="aspect" aria-label="Aspect des aliments (activité 2, doc. 3)">${ASPECT.map(([o,a],i)=>`<li class="${i===s.a?'on':''}"><b>${o}</b>${a}</li>`).join('')}</ul>`:''}
+  <div class="ret"><b>À retenir</b>${s.ret}</div>
+  <p class="src">Source : ${s.src}</p>
+  <div class="nav"><button class="btn ghost" id="prev" ${idx?'':'disabled'}>← Précédent</button><button class="btn" id="next">${idx<p.steps.length-1?'Suivant →':'Parcours suivant →'}</button><button class="btn ghost" id="auto" aria-pressed="${!!auto}">${auto?'⏸ Pause':'▶ Lecture auto'}</button></div>`;
+ if(RM)$('side').querySelectorAll('.zoom svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
+}
+function renderQuiz(){
+ const p=P.quiz,s=p.steps[idx],done=found.includes(s.r);
+ $('fig').innerHTML=body({ok:found,ko:tried&&!done?tried:null});freeze();
+ $('side').innerHTML=`<p class="count">Qui suis-je ? · ${found.length} / ${p.steps.length} trouvés</p><h2>Devinette ${s.t})</h2>
+  <p class="riddle">${s.q}</p>
+  <div class="opts">${ORG.map(([k,l])=>`<button type="button" class="opt${done&&k===s.r?' good':''}${!done&&tried===k?' bad':''}" data-o="${k}">${l}</button>`).join('')}</div>
+  <p class="fb" aria-live="polite">${done?'Bravo ! C’est '+ORG.find(o=>o[0]===s.r)[1].toLowerCase()+'.':tried?'Pas tout à fait — relis la devinette.':''}</p>
+  ${found.length===p.steps.length?`<div class="ret"><b>Terminé</b>Les 7 organes sont trouvés. Score du premier coup : ${score} / 7.</div>`:''}
+  <div class="nav"><button class="btn ghost" id="prev" ${idx?'':'disabled'}>← Précédente</button><button class="btn" id="next">${idx<p.steps.length-1?'Suivante →':'Recommencer'}</button></div>`;
+}
+function go(k,i=0){cur=k;idx=i;tried=false;try{history.replaceState(null,'','#'+k)}catch(e){}render()}
+function next(){const p=P[cur];if(idx<p.steps.length-1){idx++;tried=false;render()}else{const ks=Object.keys(P);if(cur==='quiz'){found=[];score=0;idx=0;tried=false;render()}else go(ks[(ks.indexOf(cur)+1)%ks.length])}}
+function prev(){if(idx>0){idx--;tried=false;render()}}
+function stopAuto(){clearInterval(auto);auto=null}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){stopAuto();go(b.dataset.k)}
+ else if(b.dataset.i){idx=+b.dataset.i;tried=false;render()}
+ else if(b.id==='next'){next()}
+ else if(b.id==='prev'){prev()}
+ else if(b.id==='auto'){if(auto)stopAuto();else auto=setInterval(()=>{const p=P[cur];if(idx<p.steps.length-1){idx++;render()}else stopAuto()},10000);render()}
+ else if(b.dataset.o){const s=P.quiz.steps[idx];if(found.includes(s.r))return;if(b.dataset.o===s.r){if(!tried)score++;found.push(s.r);tried=false}else tried=b.dataset.o;render()}
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+function fromHash(){const h=location.hash.slice(1);if(P[h]&&h!==cur)go(h);else if(!P[h])render()}
+addEventListener('hashchange',fromHash);
+const h0=location.hash.slice(1);if(P[h0])cur=h0;render();
+}
+</script>
+</body></html>

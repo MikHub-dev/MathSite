@@ -1,4 +1,4 @@
-// Version : 1.1
+// Version : 1.2
 // =====================================================================
 // Évaluations de « Préparations aux autres matières » (page Évaluations de l'onglet).
 // Rédigées par Claude d'après les fiches de autres-matieres-data.js.
@@ -6,6 +6,7 @@
 // et des exercices robustes (énoncé + correction rédigée, à faire sur le cahier).
 // Les quiz et les exercices ajoutés le 28/11/2026 au soir sont dans autres-matieres-eval-<matière>.js
 // (window.AM_EVAL_PLUS), chargés AVANT ce fichier.
+// animations (facultatif) : pages d'animations à ouvrir, affichées en vignette verte (comme les codes QR).
 // =====================================================================
 window.AUTRES_MATIERES_EVALUATIONS = {
   creeLe: "2026-11-28",
@@ -47,6 +48,7 @@ window.AUTRES_MATIERES_EVALUATIONS = {
       cle: "svt", nom: "SVT",
       titre: "La digestion",
       sources: ["svt-3", "svt-4", "svt-5", "svt-6", "svt-7", "svt-8", "svt-9"],
+      animations: [{ titre: "Parcours de la digestion", sousTitre: "animations SVG", url: "autres-matieres/parcours-digestion.html" }],
       quiz: window.AM_EVAL_PLUS.svt.quiz,
       exercices: [
         {
