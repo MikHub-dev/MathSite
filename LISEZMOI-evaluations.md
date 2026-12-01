@@ -18,7 +18,7 @@
 | `kpi.json`, `outils/kpi.mjs` | Chiffres des évaluations (skill kpi), affichés dans les vignettes |
 | `.github/workflows/agent-evaluations.yml` | Lancement de l'agent (dimanche 5 h ou à la demande, voir `GUIDE-etape3.md`) |
 | `outils/agent-preparer.mjs`, `outils/agent-finaliser.mjs` | Préparation et contrôle du travail de l'agent |
-| Espace enseignant (lien sur la page Évaluations) | Lancer l'agent depuis le site et suivre ses passages (voir `GUIDE-etape4.md`) |
+| Espace enseignant (lien « Espace enseignant » du menu du portail FamZakSites, branche « Outils de l'enseignant ») | Lancer l'agent depuis le site et suivre ses passages (voir `GUIDE-etape4.md`) |
 | `outils/compiler-evaluations.mjs` | Vérifie les sources et régénère `evaluations-data.js` |
 | `codes-prives/` | Correspondance nom ↔ code, **jamais commitée** (voir `.gitignore`) |
 
