@@ -22,6 +22,10 @@
 // La page n'utilise pas le menu de gauche : il est rétracté, comme pour MSC ou Correspondances.
 // Espace enseignant (loadAdministrationPage) : lance l'agent via le Worker (mot de passe + Turnstile)
 // et affiche ses derniers passages ; le mot de passe n'est gardé que pour la session du navigateur.
+// Depuis le 01/12/2026, MathSite n'a plus de bouton « Espace enseignant » : cet outil s'ouvre dans l'espace
+// enseignant unique de FamZakSites (RoutineSite/espace-enseignant.html, lien du menu du portail), qui charge
+// ce fichier, evaluations-data.js et evaluations.css. Garder ces fonctions globales (loadAdministrationPage,
+// openEvaluation, evalImprimerCopie, evalMotDePasseAdmin, evalEcrireMotDePasseAdmin, loadEvaluationsPage).
 // Impression (evalImprimerCopie) : bouton « Imprimer » de l'espace enseignant, en face de chaque copie
 // corrigée ; ouvre la fenêtre d'impression du navigateur. Mise en page : evalImpressionHtml.
 
@@ -307,7 +311,6 @@ async function loadEvaluationsPage(classe) {
           <span class="eval-pied-sep">·</span>
           Une idée ou une erreur à signaler ?
           <button type="button" class="eval-lien" onclick="loadDemandeAmelioration()">Proposer une amélioration</button></p>
-        <button type="button" class="eval-lien eval-lien--discret" onclick="loadAdministrationPage()">Espace enseignant</button>
       </footer>
     </div>`;
   c.scrollTop = 0;

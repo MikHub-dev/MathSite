@@ -2,7 +2,7 @@
 
 Tout se fait depuis les sites web, sans Terminal. Comptez 15 minutes.
 
-Sur la page Évaluations, un lien discret « Espace enseignant » (sous les encadrés de droite) ouvre
+Depuis le 01/12/2026, l'espace enseignant s'ouvre par le lien « Espace enseignant » du menu du portail FamZakSites (branche « Outils de l'enseignant » > « Évaluations MathSite »). Avant, un lien discret « Espace enseignant » (sous les encadrés de droite de la page Évaluations) ouvre
 une page protégée par un mot de passe. Elle permet de lancer l'agent tout de suite, avec deux
 options facultatives (clôturer et corriger une évaluation ouverte, créer une nouvelle évaluation),
 et affiche les cinq derniers passages : en attente, en cours, réussi ou échec, avec un lien vers
@@ -56,7 +56,7 @@ la nouvelle version. L'espace enseignant affiche l'état de cette publication.
 
 ## 5. Essayer
 
-1. Rechargez le site avec **Ctrl + Maj + R**, ouvrez **Évaluations** puis **Espace enseignant**.
+1. Rechargez le site avec **Ctrl + Maj + R**, ouvrez l'**Espace enseignant** du portail, puis **Outils de l'enseignant** > **Évaluations MathSite**.
 2. Saisissez le mot de passe. La liste des derniers passages de l'agent doit s'afficher.
 3. Cliquez sur **Lancer l'agent** sans option. Un passage « Lancement manuel » apparaît en quelques
    secondes, « En cours » puis « Réussi ». La page se met à jour toute seule toutes les 15 secondes.
