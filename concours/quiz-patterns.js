@@ -1,18 +1,22 @@
-// Version : 1.1
+// Version : 2.0
 // =====================================================================
 // QUIZ DES PATTERNS FFJM — logique commune aux pages ffjm-AAAA-quiz.html.
 // Chaque page définit window.QUIZ = { annee, problemes:[{num, titre}] }
 // puis charge ce fichier. Il :
 //   1. affiche le rappel des 26 patterns (numérotés, avec explications) ;
 //   2. remplit la liste de choix de chaque problème ;
-//   3. au clic sur « Terminé », ouvre un e-mail (mailto:) contenant le
-//      prénom et le pattern choisi pour chaque problème.
-// Les réponses attendues ne sont PAS dans les pages (le quiz se corrige
-// côté enseignant).
+//   3. affiche le prénom de l'élève, tiré de son code ZF (verrou FamZakSites,
+//      jamais affiché) ;
+//   4. au clic sur « Terminé », envoie les choix au serveur (Worker
+//      « routinesite-suivi », route /pat/envoyer), qui corrige, garde l'essai
+//      et l'ajoute au mur des réussites dès 75 % de bons patterns ; le résultat
+//      s'affiche aussitôt sous le quiz. Plus d'e-mail (v2.0, 05/12/2026).
+// Les réponses attendues ne sont PAS dans les pages : seul le serveur les a.
+// Tous les essais : page quiz-patterns-resultats.html (« Mes résultats »).
 // =====================================================================
 
-// Adresse qui reçoit les réponses (même adresse que exo-email.js).
-const QUIZ_EMAIL = "az.autres@gmail.com";
+// Serveur de suivi (le même que les autres pages de MathSite).
+const QUIZ_SUIVI = "https://routinesite-suivi.mikhub-dev.workers.dev";
 
 // Numérotation = celle de « Méthodes de raisonnement — 26 patterns FFJM ».
 const QUIZ_PATTERNS = [
@@ -104,25 +108,38 @@ const QUIZ_PATTERNS = [
     });
   });
 
-  var nom = $("prenom"), erreur = $("erreur"), compteur = $("compteur");
+  var erreur = $("erreur"), compteur = $("compteur"), bouton = $("termine");
 
-  // ---------- Sauvegarde locale (facultative) ----------
+  // ---------- 3. Prénom, tiré du code ZF (jamais affiché) ----------
+  function acces() {
+    try { return window.FamZakVerrou && FamZakVerrou.lire ? FamZakVerrou.lire() : null; } catch (e) { return null; }
+  }
+  function afficherPrenom() {
+    var a = acces(), z = $("prenom");
+    if (!z) return;
+    if (a && a.prenom) { z.textContent = a.prenom; return; }
+    z.textContent = a ? "…" : "code ZF demandé";
+    if (a && window.FamZakVerrou && FamZakVerrou.prenom) FamZakVerrou.prenom(a.code).then(function (p) { z.textContent = p || "élève"; }, function () { z.textContent = "élève"; });
+  }
+  afficherPrenom();
+
+  // ---------- Brouillon gardé sur l'appareil ----------
   function sauver() {
     try {
       var rep = {};
       selects.forEach(function (s) { if (s.value) rep[s.dataset.pb] = s.value; });
-      localStorage.setItem(CLE, JSON.stringify({ nom: nom.value, rep: rep }));
+      localStorage.setItem(CLE, JSON.stringify({ rep: rep }));
     } catch (e) { /* stockage indisponible : sans importance */ }
   }
   function restaurer() {
     try {
       var d = JSON.parse(localStorage.getItem(CLE) || "null");
       if (!d) return;
-      if (d.nom) nom.value = d.nom;
       selects.forEach(function (s) { if (d.rep && d.rep[s.dataset.pb]) s.value = d.rep[s.dataset.pb]; });
     } catch (e) { /* ignoré */ }
   }
 
+  var confirmeVides = false;
   function maj() {
     var n = 0;
     selects.forEach(function (s) {
@@ -132,76 +149,88 @@ const QUIZ_PATTERNS = [
       if (carte) carte.classList.toggle("fait", fait);
     });
     compteur.textContent = n + " réponse" + (n > 1 ? "s" : "") + " sur " + selects.length;
+    confirmeVides = false; erreur.textContent = ""; bouton.textContent = "Terminé";
     sauver();
   }
   restaurer(); maj();
-  selects.forEach(function (s) { s.addEventListener("change", maj); });
-  nom.addEventListener("input", function () {
-    nom.removeAttribute("aria-invalid"); erreur.textContent = ""; sauver();
-  });
+  selects.forEach(function (s) { s.addEventListener("change", function () {
+    var carte = s.closest(".pb"); if (carte) carte.classList.remove("juste", "faux");
+    maj();
+  }); });
 
-  // ---------- 3. Bouton « Terminé » ----------
-  function construireMessage(prenom, court) {
-    var L = [];
-    L.push("Bonjour,");
-    L.push("");
-    L.push("Voici mes réponses au quiz des patterns (quarts de finale FFJM " + Q.annee + ").");
-    L.push("");
-    L.push("Prénom : " + prenom);
-    L.push("");
+  // ---------- 4. « Terminé » : correction par le serveur, résultat ici ----------
+  function titreDe(num) {
+    var p = (Q.problemes || []).filter(function (x) { return x.num === num; })[0];
+    return p ? p.titre : "";
+  }
+  function el(tag, cls, texte) { var e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
+
+  function afficherResultat(essai) {
+    var z = $("resultat");
+    z.innerHTML = "";
+    var reussi = essai.pourcent >= 75;
+    z.classList.toggle("reussi", reussi);
+    z.appendChild(el("h2", null, (reussi ? "Bravo ! " : "") + essai.justes + " / " + essai.total + " patterns justes (" + essai.pourcent + " %)"));
+    var barre = el("div", "jauge"); var rempli = el("span"); rempli.style.width = essai.pourcent + "%"; barre.appendChild(rempli); z.appendChild(barre);
+    if (essai.mur) z.appendChild(el("p", "mur-ok", "🏆 Votre réussite est sur le mur des réussites de la famille."));
+    else if (reussi) z.appendChild(el("p", "note", "Ce quiz était déjà sur le mur des réussites : une seule ligne par année de quiz."));
+    else z.appendChild(el("p", "note", "Le mur des réussites s'affiche à partir de 75 % de bons patterns. Changez les patterns des problèmes à revoir et cliquez de nouveau sur « Terminé »."));
+    if (essai.faux && essai.faux.length) {
+      z.appendChild(el("h3", null, "À revoir (" + essai.faux.length + ")"));
+      var ul = el("ul", "a-revoir");
+      essai.faux.forEach(function (num) {
+        var li = el("li"); var a = el("a", null, "Problème " + num + " · " + titreDe(num)); a.href = "#p" + num;
+        li.appendChild(a);
+        var choisi = (essai.rep || {})[num];
+        li.appendChild(el("span", "choisi", choisi ? " — votre choix : " + choisi + ". " + QUIZ_PATTERNS[choisi - 1].court : " — pas de réponse"));
+        ul.appendChild(li);
+      });
+      z.appendChild(ul);
+    } else {
+      z.appendChild(el("p", null, "Tous les patterns sont justes."));
+    }
+    var actions = el("div", "actions");
+    var lien = el("a", "btn second", "Mes résultats"); lien.href = "quiz-patterns-resultats.html"; actions.appendChild(lien);
+    var meth = el("a", "btn second", "Revoir les méthodes"); meth.href = "methodes-raisonnement.html"; actions.appendChild(meth);
+    z.appendChild(actions);
+    // Repères sur les cartes : vert juste, orange à revoir.
     selects.forEach(function (s) {
-      var num = s.dataset.pb;
-      if (s.value) {
-        var p = QUIZ_PATTERNS[Number(s.value) - 1];
-        L.push("Problème " + num + " : pattern " + p.n + (court ? " (" + p.court + ")" : ""));
-      } else {
-        L.push("Problème " + num + " : pas de réponse");
-      }
+      var carte = s.closest(".pb"); if (!carte) return;
+      var faux = (essai.faux || []).indexOf(s.dataset.pb) >= 0;
+      carte.classList.toggle("faux", faux); carte.classList.toggle("juste", !faux);
     });
-    L.push("");
-    L.push("Message généré par la page du quiz.");
-    return L.join("\r\n");
+    z.hidden = false;
+    z.scrollIntoView({ block: "start" });
   }
 
+  var envoi = null;
   function terminer() {
-    var prenom = nom.value.trim().slice(0, 60);
-    if (!prenom) {
-      nom.setAttribute("aria-invalid", "true");
-      erreur.textContent = "Indiquez votre prénom avant de terminer.";
-      nom.scrollIntoView({ block: "center" });
-      nom.focus();
+    var a = acces();
+    if (!a || !a.code) {
+      erreur.textContent = "Ouvrez la page avec votre code ZF pour que le quiz soit corrigé et gardé.";
+      if (window.FamZakVerrou && FamZakVerrou.demander) FamZakVerrou.demander();
       return;
     }
     var vides = selects.filter(function (s) { return !s.value; }).length;
-    if (vides > 0 && !window.confirm(vides + " problème" + (vides > 1 ? "s sont" : " est") + " sans réponse. Terminer quand même ?")) return;
-
-    var sujet = "Quiz patterns FFJM " + Q.annee + " – " + prenom;
-    var corps = construireMessage(prenom, true);
-    // Certains logiciels de messagerie coupent les liens mailto trop longs : on retire alors les noms des patterns.
-    if (encodeURIComponent(corps).length > 1800) corps = construireMessage(prenom, false);
-    var lien = "mailto:" + QUIZ_EMAIL + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
-
-    $("apercu").textContent = "À : " + QUIZ_EMAIL + "\r\nObjet : " + sujet + "\r\n\r\n" + corps;
-    $("rouvrir").setAttribute("href", lien);
-    $("adresse").textContent = QUIZ_EMAIL;
-    $("copie").onclick = function () {
-      var texte = "Objet : " + sujet + "\r\n\r\n" + corps;
-      var fin = function (ok) { $("copie").textContent = ok ? "Message copié ✓" : "Copie impossible : sélectionnez le texte"; };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texte).then(function () { fin(true); }, function () { fin(false); });
-      } else { fin(false); }
-    };
-    $("resultat").hidden = false;
-    $("resultat").scrollIntoView({ block: "start" });
-
-    // Ouvre la messagerie avec le message déjà rédigé.
-    var a = document.createElement("a");
-    a.href = lien;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    if (vides > 0 && !confirmeVides) {
+      confirmeVides = true;
+      erreur.textContent = vides + " problème" + (vides > 1 ? "s sont" : " est") + " sans réponse (compté" + (vides > 1 ? "s" : "") + " faux). Cliquez de nouveau sur « Terminé » pour envoyer quand même.";
+      bouton.textContent = "Terminer quand même";
+      return;
+    }
+    var rep = {};
+    selects.forEach(function (s) { if (s.value) rep[s.dataset.pb] = Number(s.value); });
+    var cle = JSON.stringify(rep);
+    if (!envoi || envoi.cle !== cle) envoi = { cle: cle, id: String(Date.now()) };   // même choix renvoyé = même essai
+    bouton.disabled = true; bouton.textContent = "Correction…"; erreur.textContent = "";
+    fetch(QUIZ_SUIVI + "/pat/envoyer", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ classe: a.classe, code: a.code, annee: Q.annee, envoi: envoi.id, rep: rep }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.erreur || "Erreur " + r.status); return d; }); })
+      .then(function (d) { afficherResultat(d.essai); })
+      .catch(function (e) { erreur.textContent = "Envoi impossible (" + e.message + "). Vérifiez la connexion et réessayez."; })
+      .then(function () { bouton.disabled = false; bouton.textContent = "Terminé"; confirmeVides = false; });
   }
 
-  $("termine").addEventListener("click", terminer);
+  bouton.addEventListener("click", terminer);
   $("quiz").addEventListener("submit", function (e) { e.preventDefault(); terminer(); });
 })();
