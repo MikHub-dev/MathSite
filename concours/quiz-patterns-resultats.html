@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Version : 1.0 — « Mes résultats » des quiz des patterns FFJM (05/12/2026). Données : Worker routinesite-suivi, route /pat/etat (code ZF du verrou, jamais affiché). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="https://mikhub-dev.github.io/RoutineSite/famzak-verrou.js?v=3" onerror="document.documentElement.hidden=true"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mes résultats — Quiz des patterns FFJM — Alpha Omega Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<link rel="stylesheet" href="quiz-patterns.css?v=2.0">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Alpha Omega Math</a>
+  <a class="retour" href="../concours.html#n-quarts">← Archives du concours</a>
+</div></header>
+
+<div class="masthead"><div class="wrap"><div class="mast-inner">
+  <span class="eyebrow">FFJM · quiz des patterns</span>
+  <h1>Mes <span class="ink">résultats</span></h1>
+  <p class="lede" id="qui">Chargement…</p>
+  <p class="src">Chaque quiz est corrigé dès « Terminé ». À partir de 75 % de bons patterns, la réussite va sur le mur des réussites (une fois par année de quiz).</p>
+</div></div></div>
+
+<main class="wrap">
+  <section class="bloc" aria-labelledby="annees-t">
+    <h2 id="annees-t">Par année de quiz</h2>
+    <p class="note">Meilleur score de chaque quiz tenté. Cliquez pour le refaire.</p>
+    <ul class="res-annees" id="annees"></ul>
+  </section>
+  <section class="bloc" aria-labelledby="essais-t">
+    <h2 id="essais-t">Tous les essais</h2>
+    <div id="essais"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var SUIVI = "https://routinesite-suivi.mikhub-dev.workers.dev";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, texte) { var e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; }
+  function date(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+  var a = null;
+  try { a = window.FamZakVerrou && FamZakVerrou.lire ? FamZakVerrou.lire() : null; } catch (e) {}
+  if (!a || !a.code) { $("qui").textContent = "Ouvrez la page avec votre code ZF pour voir vos résultats."; return; }
+  fetch(SUIVI + "/pat/etat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ classe: a.classe, code: a.code }) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.erreur || "Erreur " + r.status); return d; }); })
+    .then(function (d) {
+      var essais = (d.essais || []).slice().reverse(), meilleurs = {};
+      essais.forEach(function (x) { if (!meilleurs[x.annee] || x.pourcent > meilleurs[x.annee].pourcent) meilleurs[x.annee] = x; });
+      var annees = Object.keys(meilleurs).sort().reverse();
+      var reussis = annees.filter(function (y) { return meilleurs[y].pourcent >= 75; }).length;
+      $("qui").textContent = (d.prenom ? d.prenom + " · " : "") + (essais.length
+        ? essais.length + " essai" + (essais.length > 1 ? "s" : "") + " sur " + annees.length + " quiz, " + reussis + " à 75 % ou plus."
+        : "Pas encore de quiz : choisissez une année dans les archives du concours.");
+      var ul = $("annees");
+      annees.forEach(function (y) {
+        var x = meilleurs[y], li = el("li", "res-annee" + (x.pourcent >= 75 ? " reussi" : ""));
+        var h = el("h3"); var lien = el("a", null, "Quarts " + y); lien.href = "ffjm-" + y + "-quiz.html"; h.appendChild(lien);
+        h.appendChild(el("span", "score", x.justes + " / " + x.total));
+        li.appendChild(h);
+        var j = el("div", "jauge"); var s = el("span"); s.style.width = x.pourcent + "%"; j.appendChild(s); li.appendChild(j);
+        li.appendChild(el("span", "small", x.pourcent + " %" + (x.pourcent >= 75 ? " · sur le mur 🏆" : " · mur à partir de 75 %")));
+        ul.appendChild(li);
+      });
+      if (!annees.length) ul.appendChild(el("li", "note", "Aucun quiz pour l'instant."));
+      var z = $("essais");
+      if (!essais.length) { z.appendChild(el("p", "note", "Aucun essai.")); return; }
+      var t = el("table", "res-table"), th = el("thead"), tr = el("tr");
+      ["Date", "Quiz", "Score", "Problèmes à revoir"].forEach(function (c) { tr.appendChild(el("th", null, c)); });
+      th.appendChild(tr); t.appendChild(th);
+      var tb = el("tbody");
+      essais.forEach(function (x) {
+        var r = el("tr");
+        r.appendChild(el("td", null, date(x.date)));
+        r.appendChild(el("td", null, "Quarts de finale " + x.annee));
+        r.appendChild(el("td", null, x.justes + " / " + x.total + " (" + x.pourcent + " %)"));
+        r.appendChild(el("td", null, x.faux && x.faux.length ? x.faux.join(", ") : "aucun"));
+        tb.appendChild(r);
+      });
+      t.appendChild(tb); z.appendChild(t);
+    })
+    .catch(function (e) { $("qui").textContent = "Résultats indisponibles (" + e.message + "). Réessayez dans un moment."; });
+})();
+</script>
+</body>
+</html>
