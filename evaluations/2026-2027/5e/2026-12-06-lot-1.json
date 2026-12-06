@@ -1,0 +1,64 @@
+{
+  "titre": "Nombres relatifs : comparer, additionner, soustraire et se repérer",
+  "chapitre": "Nombres relatifs",
+  "date": "2026-12-06",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Détaille tes calculs lorsque la question te le demande.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces nombres ?</p>",
+      "choix": ["−3", "−8", "0", "−5,5"]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule (−15) + (+9).</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule (−6) − (−10) + (−7).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Sur une droite graduée, le point A a pour abscisse −4,5 et le point B a pour abscisse 3,5.</p><p>Calcule la distance AB en expliquant ta méthode.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Un plongeur se trouve à l'altitude −12 m (la surface de l'eau est à l'altitude 0). Il remonte de 5 m, puis redescend de 9 m, puis remonte de 7 m.</p><p>a) Écris en une seule ligne le calcul qui donne son altitude finale.</p><p>b) Calcule cette altitude.</p><p>c) À quelle distance de la surface se trouve-t-il alors ? Justifie.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Banque et comptabilité",
+      "enonce": "<p>À la question 3, tu as utilisé la règle : soustraire un nombre relatif revient à ajouter son opposé. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Un client dépose 25 € sur un compte dont le solde est −40 € : on calcule −40 + 25.",
+        "Une banque annule une dette de 25 € sur un compte dont le solde est −40 € : on calcule −40 − (−25).",
+        "Une banque calcule 5 % d'intérêts sur un capital de 800 €.",
+        "Trois amis se partagent à parts égales une facture de 90 €."
+      ]
+    }
+  ]
+}

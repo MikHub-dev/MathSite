@@ -1,0 +1,72 @@
+{
+  "titre": "Fonctions affines : expression, signe et comparaison de tarifs",
+  "chapitre": "Fonctions affines",
+  "date": "2026-12-06",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement les réponses des questions de rédaction.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit f la fonction définie sur ℝ par f(x) = −2x + 7. Calcule f(5).</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le coefficient directeur de la droite d'équation y = 4 − 3x ?</p>",
+      "choix": ["4", "3", "−3", "−4"]
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soit f une fonction affine telle que f(2) = 1 et f(6) = 13. Détermine l'expression de f(x).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Étudie le signe de −3x + 12 selon les valeurs de x.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Un club de sport propose deux formules. Formule A : 20 € d'inscription, puis 4 € par séance. Formule B : pas d'inscription, mais 7 € par séance.</p><p>a) Exprime en fonction du nombre n de séances le coût de chaque formule.</p><p>b) Résous l'inéquation correspondante pour déterminer à partir de combien de séances la formule A est la moins chère.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Soit P(x) = (2x − 6)(x + 1).</p><p>a) Dresse le tableau de signes de P(x) sur ℝ.</p><p>b) En déduis l'ensemble des solutions de l'inéquation P(x) ≤ 0, écrit sous forme d'intervalle.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Cinéma et audiovisuel",
+      "enonce": "<p>À la question 5, tu as modélisé des coûts par une fonction affine f(x) = ax + b. Dans laquelle de ces situations une fonction affine convient-elle ?</p>",
+      "choix": [
+        "L'aire d'un écran carré en fonction de la longueur de son côté.",
+        "Le temps de téléchargement d'un film en fonction du débit de connexion, pour un film de taille fixée.",
+        "Le prix d'un montage vidéo facturé 80 € de mise en place plus 30 € par heure de travail, en fonction du nombre d'heures.",
+        "La valeur d'un matériel qui perd 10 % de sa valeur chaque année, en fonction du nombre d'années."
+      ]
+    }
+  ]
+}

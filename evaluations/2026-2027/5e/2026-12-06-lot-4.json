@@ -1,0 +1,64 @@
+{
+  "titre": "Statistiques : moyenne, étendue, fréquence et moyenne pondérée",
+  "chapitre": "Statistiques",
+  "date": "2026-12-06",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Les notes sont données sur 20.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la moyenne des nombres 14 ; 9 ; 12 ; 17.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'étendue de la série 21 ; 8 ; 15 ; 30 ; 12 ?</p>",
+      "choix": ["22", "9", "17,2", "38"]
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un contrôle, 2 élèves ont obtenu 8, 4 élèves ont obtenu 11, 3 élèves ont obtenu 14 et 1 élève a obtenu 17.</p><p>Calcule la moyenne de la classe en détaillant ton calcul.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un collège, on interroge 40 élèves : 14 viennent à vélo. Quelle est la fréquence des élèves venant à vélo ? Donne-la en pourcentage (écris seulement le nombre).</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Léa a obtenu une moyenne de 12,5 à ses quatre premiers contrôles. Elle passe un cinquième contrôle.</p><p>a) Quelle est la somme de ses quatre premières notes ?</p><p>b) Quelle note doit-elle obtenir au cinquième contrôle pour avoir 13 de moyenne sur les cinq ?</p><p>c) Peut-elle espérer une moyenne de 14,5 ? Justifie.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Environnement et recyclage",
+      "enonce": "<p>À la question 1, tu as calculé une moyenne : somme des valeurs ÷ nombre de valeurs. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Une association pèse les déchets triés chaque jour pendant cinq jours et veut connaître la masse triée en moyenne par jour.",
+        "Une association veut connaître l'écart entre le jour où l'on a trié le plus de déchets et celui où l'on en a trié le moins.",
+        "Une association veut convertir en kilogrammes une masse de déchets donnée en tonnes.",
+        "Une association calcule la surface au sol d'un local de tri rectangulaire."
+      ]
+    }
+  ]
+}

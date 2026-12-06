@@ -4,6 +4,290 @@ window.EVALUATIONS = {
  "2026-2027": {
   "5e": [
    {
+    "id": "2026-12-06-lot-1",
+    "total": 10,
+    "titre": "Nombres relatifs : comparer, additionner, soustraire et se repérer",
+    "chapitre": "Nombres relatifs",
+    "date": "2026-12-06",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Détaille tes calculs lorsque la question te le demande.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces nombres ?</p>",
+      "choix": [
+       "−3",
+       "−8",
+       "0",
+       "−5,5"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule (−15) + (+9).</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule (−6) − (−10) + (−7).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Sur une droite graduée, le point A a pour abscisse −4,5 et le point B a pour abscisse 3,5.</p><p>Calcule la distance AB en expliquant ta méthode.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Un plongeur se trouve à l'altitude −12 m (la surface de l'eau est à l'altitude 0). Il remonte de 5 m, puis redescend de 9 m, puis remonte de 7 m.</p><p>a) Écris en une seule ligne le calcul qui donne son altitude finale.</p><p>b) Calcule cette altitude.</p><p>c) À quelle distance de la surface se trouve-t-il alors ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Banque et comptabilité",
+      "enonce": "<p>À la question 3, tu as utilisé la règle : soustraire un nombre relatif revient à ajouter son opposé. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un client dépose 25 € sur un compte dont le solde est −40 € : on calcule −40 + 25.",
+       "Une banque annule une dette de 25 € sur un compte dont le solde est −40 € : on calcule −40 − (−25).",
+       "Une banque calcule 5 % d'intérêts sur un capital de 800 €.",
+       "Trois amis se partagent à parts égales une facture de 90 €."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-2",
+    "total": 10,
+    "titre": "Calcul littéral : simplifier, développer et prouver",
+    "chapitre": "Expressions littérales",
+    "date": "2026-12-06",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Écris les expressions sous la forme la plus simple possible.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule 4x − 7 pour x = 5.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'écriture simplifiée de 6 × a × 2 × b ?</p>",
+      "choix": [
+       "8ab",
+       "12ab",
+       "62ab",
+       "12a + b"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Développe et réduis :</p><p>a) 3(x + 5)</p><p>b) 7(2y − 4)</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>L'égalité 5x − 3 = 2x + 9 est-elle vraie pour x = 4 ? Et pour x = 3 ? Justifie chaque réponse par un calcul.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 4,
+      "enonce": "<p>Voici un programme de calcul :</p><ul><li>choisir un nombre ;</li><li>lui ajouter 5 ;</li><li>multiplier le résultat par 3 ;</li><li>soustraire le triple du nombre choisi au départ.</li></ul><p>a) Applique ce programme au nombre 4.</p><p>b) En appelant x le nombre choisi, écris l'expression obtenue, puis montre que le résultat est toujours le même, quel que soit x. Quel est ce résultat ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Événementiel et billetterie",
+      "enonce": "<p>À la question 3, tu as utilisé la distributivité : k × (a + b) = k × a + k × b. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Une salle vend x places à 3 € chacune et on remplace x par 120 pour trouver la recette : 3x.",
+       "Un organisateur calcule la durée totale d'un spectacle en additionnant les durées des trois parties.",
+       "Pour calculer de tête le prix de 7 places à 12 €, on fait 7 × 10 + 7 × 2.",
+       "Un organisateur range les prix de ses billets du plus petit au plus grand."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-3",
+    "total": 10,
+    "titre": "Volumes : pavé droit, prisme droit, cylindre et conversions",
+    "chapitre": "Volumes",
+    "date": "2026-12-06",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Indique toujours l'unité de ton résultat. On rappelle que 1 L = 1 dm³.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule, en cm³, le volume d'un pavé droit de 6 cm de long, 5 cm de large et 4 cm de haut.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel volume est égal à 3 L ?</p>",
+      "choix": [
+       "30 cm³",
+       "300 cm³",
+       "3 000 cm³",
+       "30 000 cm³"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent 6 cm et 4 cm. Sa hauteur est 9 cm.</p><p>Calcule l'aire de sa base, puis son volume.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule le volume d'un cylindre de rayon 3 cm et de hauteur 10 cm. Donne la valeur arrondie au dixième de cm³.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Une piscine a la forme d'un pavé droit de 8 m de long et 4 m de large. Elle est remplie sur une hauteur d'eau de 1,5 m.</p><p>a) Calcule le volume d'eau, en m³.</p><p>b) Exprime ce volume en litres.</p><p>c) On remplit la piscine vide avec un robinet dont le débit est de 2 400 L par heure. Combien de temps faut-il pour atteindre cette hauteur d'eau ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Logistique et stockage",
+      "enonce": "<p>À la question 3, tu as calculé un volume avec la formule : volume = aire de la base × hauteur. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Calculer la longueur de grillage nécessaire pour clôturer un entrepôt rectangulaire.",
+       "Calculer la surface de bâche nécessaire pour couvrir le sol d'un entrepôt.",
+       "Répartir 120 colis sur des palettes de 8 colis chacune.",
+       "Déterminer combien de m³ de céréales peut contenir un silo en forme de cylindre."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-4",
+    "total": 10,
+    "titre": "Statistiques : moyenne, étendue, fréquence et moyenne pondérée",
+    "chapitre": "Statistiques",
+    "date": "2026-12-06",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Les notes sont données sur 20.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la moyenne des nombres 14 ; 9 ; 12 ; 17.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'étendue de la série 21 ; 8 ; 15 ; 30 ; 12 ?</p>",
+      "choix": [
+       "22",
+       "9",
+       "17,2",
+       "38"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un contrôle, 2 élèves ont obtenu 8, 4 élèves ont obtenu 11, 3 élèves ont obtenu 14 et 1 élève a obtenu 17.</p><p>Calcule la moyenne de la classe en détaillant ton calcul.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un collège, on interroge 40 élèves : 14 viennent à vélo. Quelle est la fréquence des élèves venant à vélo ? Donne-la en pourcentage (écris seulement le nombre).</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Léa a obtenu une moyenne de 12,5 à ses quatre premiers contrôles. Elle passe un cinquième contrôle.</p><p>a) Quelle est la somme de ses quatre premières notes ?</p><p>b) Quelle note doit-elle obtenir au cinquième contrôle pour avoir 13 de moyenne sur les cinq ?</p><p>c) Peut-elle espérer une moyenne de 14,5 ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Environnement et recyclage",
+      "enonce": "<p>À la question 1, tu as calculé une moyenne : somme des valeurs ÷ nombre de valeurs. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Une association pèse les déchets triés chaque jour pendant cinq jours et veut connaître la masse triée en moyenne par jour.",
+       "Une association veut connaître l'écart entre le jour où l'on a trié le plus de déchets et celui où l'on en a trié le moins.",
+       "Une association veut convertir en kilogrammes une masse de déchets donnée en tonnes.",
+       "Une association calcule la surface au sol d'un local de tri rectangulaire."
+      ]
+     }
+    ]
+   },
+   {
     "id": "2026-11-29-lot-1",
     "total": 10,
     "titre": "Angles : triangles, angles supplémentaires et droites parallèles",
@@ -3320,6 +3604,322 @@ window.EVALUATIONS = {
    }
   ],
   "seconde": [
+   {
+    "id": "2026-12-06-lot-1",
+    "total": 10,
+    "titre": "Fonctions affines : expression, signe et comparaison de tarifs",
+    "chapitre": "Fonctions affines",
+    "date": "2026-12-06",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement les réponses des questions de rédaction.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit f la fonction définie sur ℝ par f(x) = −2x + 7. Calcule f(5).</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le coefficient directeur de la droite d'équation y = 4 − 3x ?</p>",
+      "choix": [
+       "4",
+       "3",
+       "−3",
+       "−4"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soit f une fonction affine telle que f(2) = 1 et f(6) = 13. Détermine l'expression de f(x).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Étudie le signe de −3x + 12 selon les valeurs de x.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Un club de sport propose deux formules. Formule A : 20 € d'inscription, puis 4 € par séance. Formule B : pas d'inscription, mais 7 € par séance.</p><p>a) Exprime en fonction du nombre n de séances le coût de chaque formule.</p><p>b) Résous l'inéquation correspondante pour déterminer à partir de combien de séances la formule A est la moins chère.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Soit P(x) = (2x − 6)(x + 1).</p><p>a) Dresse le tableau de signes de P(x) sur ℝ.</p><p>b) En déduis l'ensemble des solutions de l'inéquation P(x) ≤ 0, écrit sous forme d'intervalle.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Cinéma et audiovisuel",
+      "enonce": "<p>À la question 5, tu as modélisé des coûts par une fonction affine f(x) = ax + b. Dans laquelle de ces situations une fonction affine convient-elle ?</p>",
+      "choix": [
+       "L'aire d'un écran carré en fonction de la longueur de son côté.",
+       "Le temps de téléchargement d'un film en fonction du débit de connexion, pour un film de taille fixée.",
+       "Le prix d'un montage vidéo facturé 80 € de mise en place plus 30 € par heure de travail, en fonction du nombre d'heures.",
+       "La valeur d'un matériel qui perd 10 % de sa valeur chaque année, en fonction du nombre d'années."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-2",
+    "total": 10,
+    "titre": "Proportions et évolutions : pourcentages, coefficients et taux réciproque",
+    "chapitre": "Proportions et évolutions",
+    "date": "2026-12-06",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Sauf indication contraire, donne les taux en pourcentage, arrondis au dixième si nécessaire.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule 35 % de 240.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le coefficient multiplicateur associé à une baisse de 15 % ?</p>",
+      "choix": [
+       "0,15",
+       "0,85",
+       "1,15",
+       "−0,15"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Un article coûte 60 €. Son prix augmente de 25 %. Quel est son nouveau prix, en euros ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Le prix d'un abonnement passe de 250 € à 200 €. Calcule le taux d'évolution en pourcentage et précise s'il s'agit d'une hausse ou d'une baisse.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Un prix subit une hausse de 20 %, puis une baisse de 20 %.</p><p>a) Calcule le coefficient multiplicateur global.</p><p>b) En déduis le taux d'évolution global. Le prix est-il revenu à sa valeur initiale ?</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Après une baisse de 12 %, un smartphone coûte 330 €.</p><p>a) Calcule son prix avant la baisse.</p><p>b) Quelle hausse, en pourcentage arrondi au dixième, permettrait de revenir au prix initial ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Banque et épargne",
+      "enonce": "<p>À la question 3, tu as calculé un prix final en multipliant par le coefficient multiplicateur 1 + t/100. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un livret rapporte 3 % d'intérêts par an : on calcule le capital au bout d'un an en multipliant par 1,03.",
+       "Un capital passe de 800 € à 824 € : on cherche le taux d'évolution.",
+       "Un épargnant retire 50 € puis 30 € de son livret : on calcule la somme retirée.",
+       "On compare les soldes de deux livrets en calculant leur écart."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-3",
+    "total": 10,
+    "titre": "Fonctions de référence : carré, inverse et comparaisons",
+    "chapitre": "Fonctions de référence",
+    "date": "2026-12-06",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Cite les propriétés des fonctions de référence que tu utilises (sens de variation, parité).</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Laquelle de ces fonctions est décroissante sur ]0 ; +∞[ ?</p>",
+      "choix": [
+       "x ↦ x²",
+       "x ↦ 1/x",
+       "x ↦ √x",
+       "x ↦ x³"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule l'inverse de 0,4 (écris le résultat sous forme décimale).</p>"
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Résous dans ℝ :</p><p>a) x² = 49</p><p>b) x² ≤ 25</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Sans calculatrice, compare 1/2,6 et 1/2,9 en citant la propriété de la fonction inverse que tu utilises.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>On sait que −3 ≤ x ≤ 2. Donne le meilleur encadrement de x² et justifie-le soigneusement (attention au signe de x).</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Un carré a pour côté c cm, avec c &gt; 0.</p><p>a) Exprime son aire A(c) en fonction de c.</p><p>b) Pour quelles valeurs de c l'aire dépasse-t-elle 81 cm² ?</p><p>c) Pour quelles valeurs de c l'aire est-elle comprise entre 25 cm² et 64 cm² ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Urbanisme et paysage",
+      "enonce": "<p>À la question 6, tu as utilisé A = c², l'aire d'un carré de côté c. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Calculer la durée d'un trajet de 120 km parcouru à 80 km/h.",
+       "Calculer le prix de 12 places de concert à 8 € l'une.",
+       "Calculer la longueur de bordure nécessaire pour entourer une place carrée de 12 m de côté.",
+       "Calculer le nombre de dalles carrées de 1 m de côté nécessaires pour paver une place carrée de 12 m de côté."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-06-lot-4",
+    "total": 10,
+    "titre": "Ensembles de nombres, intervalles et valeur absolue",
+    "chapitre": "Ensembles de nombres et intervalles",
+    "date": "2026-12-06",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Écris les ensembles de solutions sous forme d'intervalles ou de réunions d'intervalles.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces ensembles contenant le nombre −7/2 ?</p>",
+      "choix": [
+       "ℕ",
+       "ℤ",
+       "𝔻",
+       "ℚ"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Combien d'entiers relatifs appartiennent à l'intervalle [−4 ; 1[ ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Détermine [−3 ; 5[ ∩ ]1 ; 8] et [−3 ; 5[ ∪ ]1 ; 8].</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Écris sous forme d'intervalle ou de réunion d'intervalles :</p><p>a) x ≥ −2</p><p>b) −1 &lt; x &lt; 6</p><p>c) x &lt; 3 ou x ≥ 7</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Résous dans ℝ, en interprétant la valeur absolue comme une distance :</p><p>a) |x − 3| ≤ 4</p><p>b) |x + 1| &gt; 2</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Démontre que le nombre 2/3 n'est pas un nombre décimal.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Domotique et climatisation",
+      "enonce": "<p>À la question 5, tu as traduit |x − 3| ≤ 4 par « x est à une distance d'au plus 4 de 3 ». Dans laquelle de ces situations cette idée de distance à une valeur de référence intervient-elle ?</p>",
+      "choix": [
+       "Calculer la température moyenne relevée sur une semaine.",
+       "Un thermostat maintient la température d'une pièce à au plus 2 °C de la valeur de consigne de 19 °C.",
+       "Convertir une température de 19 °C en kelvins.",
+       "Écrire la fraction 1/3 sous forme décimale."
+      ]
+     }
+    ]
+   },
    {
     "id": "2026-11-29-lot-1",
     "total": 10,
@@ -8212,20 +8812,20 @@ window.EVAL_NOTES = {
 };
 window.EVAL_ELEVES = {"2026-2027":{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}};
 window.EVAL_KPI = {
-  "genereLe": "2026-11-29T12:54:26.639Z",
+  "genereLe": "2026-12-06T11:42:40.032Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 43,
-        "ouvertes": 29,
-        "enAttente": 0,
+        "total": 47,
+        "ouvertes": 32,
+        "enAttente": 1,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 45,
-        "ouvertes": 34,
+        "total": 49,
+        "ouvertes": 38,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

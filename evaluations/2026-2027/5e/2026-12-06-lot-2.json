@@ -1,0 +1,64 @@
+{
+  "titre": "Calcul littéral : simplifier, développer et prouver",
+  "chapitre": "Expressions littérales",
+  "date": "2026-12-06",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Écris les expressions sous la forme la plus simple possible.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule 4x − 7 pour x = 5.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'écriture simplifiée de 6 × a × 2 × b ?</p>",
+      "choix": ["8ab", "12ab", "62ab", "12a + b"]
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Développe et réduis :</p><p>a) 3(x + 5)</p><p>b) 7(2y − 4)</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>L'égalité 5x − 3 = 2x + 9 est-elle vraie pour x = 4 ? Et pour x = 3 ? Justifie chaque réponse par un calcul.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 4,
+      "enonce": "<p>Voici un programme de calcul :</p><ul><li>choisir un nombre ;</li><li>lui ajouter 5 ;</li><li>multiplier le résultat par 3 ;</li><li>soustraire le triple du nombre choisi au départ.</li></ul><p>a) Applique ce programme au nombre 4.</p><p>b) En appelant x le nombre choisi, écris l'expression obtenue, puis montre que le résultat est toujours le même, quel que soit x. Quel est ce résultat ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Événementiel et billetterie",
+      "enonce": "<p>À la question 3, tu as utilisé la distributivité : k × (a + b) = k × a + k × b. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Une salle vend x places à 3 € chacune et on remplace x par 120 pour trouver la recette : 3x.",
+        "Un organisateur calcule la durée totale d'un spectacle en additionnant les durées des trois parties.",
+        "Pour calculer de tête le prix de 7 places à 12 €, on fait 7 × 10 + 7 × 2.",
+        "Un organisateur range les prix de ses billets du plus petit au plus grand."
+      ]
+    }
+  ]
+}

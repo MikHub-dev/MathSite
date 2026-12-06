@@ -1,0 +1,64 @@
+{
+  "titre": "Volumes : pavé droit, prisme droit, cylindre et conversions",
+  "chapitre": "Volumes",
+  "date": "2026-12-06",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Indique toujours l'unité de ton résultat. On rappelle que 1 L = 1 dm³.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule, en cm³, le volume d'un pavé droit de 6 cm de long, 5 cm de large et 4 cm de haut.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel volume est égal à 3 L ?</p>",
+      "choix": ["30 cm³", "300 cm³", "3 000 cm³", "30 000 cm³"]
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent 6 cm et 4 cm. Sa hauteur est 9 cm.</p><p>Calcule l'aire de sa base, puis son volume.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule le volume d'un cylindre de rayon 3 cm et de hauteur 10 cm. Donne la valeur arrondie au dixième de cm³.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Une piscine a la forme d'un pavé droit de 8 m de long et 4 m de large. Elle est remplie sur une hauteur d'eau de 1,5 m.</p><p>a) Calcule le volume d'eau, en m³.</p><p>b) Exprime ce volume en litres.</p><p>c) On remplit la piscine vide avec un robinet dont le débit est de 2 400 L par heure. Combien de temps faut-il pour atteindre cette hauteur d'eau ? Justifie.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Logistique et stockage",
+      "enonce": "<p>À la question 3, tu as calculé un volume avec la formule : volume = aire de la base × hauteur. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Calculer la longueur de grillage nécessaire pour clôturer un entrepôt rectangulaire.",
+        "Calculer la surface de bâche nécessaire pour couvrir le sol d'un entrepôt.",
+        "Répartir 120 colis sur des palettes de 8 colis chacune.",
+        "Déterminer combien de m³ de céréales peut contenir un silo en forme de cylindre."
+      ]
+    }
+  ]
+}

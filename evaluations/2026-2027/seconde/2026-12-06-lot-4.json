@@ -1,0 +1,72 @@
+{
+  "titre": "Ensembles de nombres, intervalles et valeur absolue",
+  "chapitre": "Ensembles de nombres et intervalles",
+  "date": "2026-12-06",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Écris les ensembles de solutions sous forme d'intervalles ou de réunions d'intervalles.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces ensembles contenant le nombre −7/2 ?</p>",
+      "choix": ["ℕ", "ℤ", "𝔻", "ℚ"]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Combien d'entiers relatifs appartiennent à l'intervalle [−4 ; 1[ ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Détermine [−3 ; 5[ ∩ ]1 ; 8] et [−3 ; 5[ ∪ ]1 ; 8].</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Écris sous forme d'intervalle ou de réunion d'intervalles :</p><p>a) x ≥ −2</p><p>b) −1 &lt; x &lt; 6</p><p>c) x &lt; 3 ou x ≥ 7</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Résous dans ℝ, en interprétant la valeur absolue comme une distance :</p><p>a) |x − 3| ≤ 4</p><p>b) |x + 1| &gt; 2</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 15,
+      "points": 2,
+      "enonce": "<p>Démontre que le nombre 2/3 n'est pas un nombre décimal.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Domotique et climatisation",
+      "enonce": "<p>À la question 5, tu as traduit |x − 3| ≤ 4 par « x est à une distance d'au plus 4 de 3 ». Dans laquelle de ces situations cette idée de distance à une valeur de référence intervient-elle ?</p>",
+      "choix": [
+        "Calculer la température moyenne relevée sur une semaine.",
+        "Un thermostat maintient la température d'une pièce à au plus 2 °C de la valeur de consigne de 19 °C.",
+        "Convertir une température de 19 °C en kelvins.",
+        "Écrire la fraction 1/3 sous forme décimale."
+      ]
+    }
+  ]
+}
