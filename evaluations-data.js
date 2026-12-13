@@ -4,6 +4,296 @@ window.EVALUATIONS = {
  "2026-2027": {
   "5e": [
    {
+    "id": "2026-12-13-lot-1",
+    "total": 10,
+    "titre": "Divisibilité : critères, diviseurs, multiples communs et partage",
+    "chapitre": "Multiples, diviseurs et nombres premiers",
+    "date": "2026-12-13",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Lequel de ces nombres est divisible par 5 ?</p>",
+      "choix": [
+       "1 342",
+       "3 774",
+       "2 805",
+       "4 096"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Combien le nombre 20 a-t-il de diviseurs ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Lequel de ces nombres est divisible par 3 mais pas par 9 ?</p>",
+      "choix": [
+       "4 122",
+       "5 310",
+       "7 308",
+       "1 245"
+      ]
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Quel est le plus petit multiple commun non nul à 9 et à 15 ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 4,
+      "enonce": "<p>Une fleuriste dispose de 42 roses et de 28 tulipes. Elle veut composer le plus grand nombre possible de bouquets identiques, en utilisant toutes les fleurs.</p><p>a) Combien de bouquets peut-elle composer ? Justifie.</p><p>b) Quelle est la composition de chaque bouquet ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Architecture et carrelage",
+      "enonce": "<p>À la question 5, tu as cherché le plus grand diviseur commun de deux nombres. Dans laquelle de ces situations le cherche-t-on ?</p>",
+      "choix": [
+       "Deux ascenseurs partent ensemble du rez-de-chaussée, l'un revient toutes les 12 secondes et l'autre toutes les 18 secondes : on cherche quand ils sont de nouveau ensemble au rez-de-chaussée",
+       "Un carreleur veut ranger 5 cartons de 12 carreaux chacun : on cherche le nombre total de carreaux",
+       "Un carreleur veut recouvrir un sol de 360 cm sur 240 cm avec des carreaux carrés les plus grands possible, sans en couper",
+       "Un architecte veut savoir si 2 475 est divisible par 5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-2",
+    "total": 10,
+    "titre": "Triangles : inégalité triangulaire, alignement et triangles particuliers",
+    "chapitre": "Triangles",
+    "date": "2026-12-13",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Avec lequel de ces triplets de longueurs (en cm) peut-on construire un triangle ?</p>",
+      "choix": [
+       "4 ; 5 ; 10",
+       "3 ; 3 ; 7",
+       "6 ; 7 ; 12",
+       "2 ; 9 ; 12"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Un triangle équilatéral a un périmètre de 27 cm. Quelle est la longueur de chacun de ses côtés, en cm ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le triangle ABC est isocèle en A. Son périmètre est de 31 cm et BC = 9 cm. Quelle est la longueur AB, en cm ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Trois points A, B et C vérifient AB = 8,4 cm, BC = 5,6 cm et AC = 14 cm. Que peut-on dire de ces points ? Justifie.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 4,
+      "enonce": "<p>Un triangle a deux côtés qui mesurent 7 cm et 12 cm. La longueur du troisième côté est un nombre entier de centimètres.</p><p>a) Entre quelles valeurs est comprise la longueur du troisième côté ? Justifie.</p><p>b) Combien y a-t-il de valeurs entières possibles ?</p><p>c) Pour quelles valeurs ce triangle est-il isocèle ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Transports et déplacements",
+      "enonce": "<p>À la question 5, tu as utilisé l'inégalité triangulaire : dans un triangle, chaque côté est inférieur à la somme des deux autres. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un cycliste veut clôturer un champ triangulaire : il additionne les trois côtés pour savoir combien de grillage acheter",
+       "Un drone doit aller d'un point A à un point B, non alignés avec un point C : on explique que passer par C ne peut pas raccourcir le trajet par rapport au vol direct de A vers B",
+       "Un conducteur calcule la durée d'un trajet de 180 km roulé à 90 km/h",
+       "Un cartographe calcule la distance réelle correspondant à 4 cm sur une carte à l'échelle 1/50 000"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-3",
+    "total": 10,
+    "titre": "Probabilités : issues, événements et fréquence",
+    "chapitre": "Probabilités",
+    "date": "2026-12-13",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On lance un dé équilibré à six faces. L'événement « obtenir un nombre inférieur à 7 » est :</p>",
+      "choix": [
+       "impossible",
+       "certain",
+       "peu probable",
+       "de probabilité 1/2"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une roue de loterie est partagée en 5 secteurs identiques, numérotés de 1 à 5. On la fait tourner. Quelle est la probabilité d'obtenir le 4 ? Donne la réponse sous forme de fraction.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Une urne contient 5 boules jaunes, 3 boules bleues et 7 boules vertes. On tire une boule au hasard. Quelle est la probabilité de ne pas tirer une boule verte ? Donne la réponse sous forme de fraction.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un sac contient 12 jetons numérotés de 1 à 12. On tire un jeton au hasard. Quelle est la probabilité d'obtenir un multiple de 4 ?</p>",
+      "choix": [
+       "1/12",
+       "1/4",
+       "1/3",
+       "1/2"
+      ]
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Léa lance 250 fois une pièce de monnaie équilibrée et obtient 138 fois « pile ».</p><p>a) Calcule la fréquence d'apparition de « pile ». Donne le résultat sous forme décimale.</p><p>b) Compare-la à la probabilité d'obtenir « pile » et explique l'écart.</p><p>c) On lance maintenant deux pièces équilibrées. Liste toutes les issues, puis donne la probabilité d'obtenir exactement un « pile ».</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Biologie et santé",
+      "enonce": "<p>À la question 5, tu as comparé une fréquence observée sur de nombreux essais à une probabilité. Dans laquelle de ces situations utilise-t-on une fréquence observée pour estimer une probabilité ?</p>",
+      "choix": [
+       "Une étudiante tire au hasard un jeton dans une boîte contenant 2 jetons verts et 8 jaunes et calcule la probabilité d'en tirer un vert, sans rien expérimenter",
+       "Un infirmier relève les températures d'un patient pendant une semaine et calcule leur étendue",
+       "Un pharmacien calcule le prix de 12 boîtes de pansements sachant que 4 boîtes coûtent 18 €",
+       "Un laboratoire teste un traitement sur 20 000 personnes, observe la fréquence d'effets secondaires et s'en sert pour estimer la probabilité d'en avoir un"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-4",
+    "total": 10,
+    "titre": "Proportionnalité : tableau, coefficient, échelle et vitesse",
+    "chapitre": "Proportionnalité",
+    "date": "2026-12-13",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule 20 % de 80.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un tableau de proportionnalité, 4 correspond à 14. À quel nombre correspond 6 ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>5 kg de pommes coûtent 8,75 €. Combien coûtent 12 kg de pommes, au même prix au kilo ? Donne la réponse en euros.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Le tableau ci-dessous est-il un tableau de proportionnalité ? Justifie.</p><p><table><tr><td>Quantité</td><td>2</td><td>6</td><td>10</td></tr><tr><td>Prix (en €)</td><td>9</td><td>27</td><td>44</td></tr></table></p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 4,
+      "enonce": "<p>Sur une carte à l'échelle 1/50 000, deux villages sont séparés de 7,2 cm.</p><p>a) Quelle est la distance réelle entre les deux villages, en km ? Justifie les conversions.</p><p>b) Un randonneur marche à 4,5 km/h, vitesse constante. Combien de temps met-il pour aller d'un village à l'autre, en minutes ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Astronomie",
+      "enonce": "<p>À la question 5, tu as utilisé une échelle : distance réelle = distance sur la carte × dénominateur de l'échelle. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un guide d'observatoire constate que 12 des 40 nuits du mois étaient nuageuses et calcule le pourcentage de nuits nuageuses",
+       "Un astronome additionne trois observations de 45 minutes chacune pour obtenir le temps total d'observation",
+       "Un animateur de planétarium construit une maquette où 1 cm représente 5 000 km et calcule la distance sur la maquette entre deux astéroïdes distants de 250 000 km",
+       "Un observatoire propose un tarif de 8 € ou de 6 € et on calcule la différence de prix"
+      ]
+     }
+    ]
+   },
+   {
     "id": "2026-12-06-lot-1",
     "total": 10,
     "titre": "Nombres relatifs : comparer, additionner, soustraire et se repérer",
@@ -3604,6 +3894,310 @@ window.EVALUATIONS = {
    }
   ],
   "seconde": [
+   {
+    "id": "2026-12-13-lot-1",
+    "total": 10,
+    "titre": "Calcul littéral : développer, factoriser et démontrer",
+    "chapitre": "Calcul littéral",
+    "date": "2026-12-13",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "redaction",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Développe et réduis : A = 4(x − 3) + 2x.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est la forme développée de (x + 5)² ?</p>",
+      "choix": [
+       "x² + 25",
+       "x² + 10x + 25",
+       "x² + 5x + 25",
+       "x² + 10x + 10"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Factorise : B = 9x² − 16.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>Développe et réduis : C = (3x − 2)(x + 5).</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>On considère A(x) = (x − 2)(3x + 1) − (x − 2)(x + 5).</p><p>a) Factorise A(x) en faisant apparaître le facteur commun.</p><p>b) Résous l'équation A(x) = 0.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Démontre que, pour tout entier n, le nombre (n + 3)² − (n − 1)² est un multiple de 8.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Jeux vidéo",
+      "enonce": "<p>À la question 3 ou à la question 6, tu as utilisé l'identité a² − b² = (a − b)(a + b). Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un développeur agrandit chaque côté d'une zone carrée de 12 unités en ajoutant 3 unités, et calcule l'aire du nouveau carré (12 + 3)²",
+       "Un développeur calcule le périmètre d'une arène rectangulaire de 12 unités sur 5 unités",
+       "Un développeur calcule l'aire d'une zone carrée de côté 25 unités privée d'un carré central de côté 5 unités, en écrivant 25² − 5² = (25 − 5)(25 + 5)",
+       "Un développeur calcule l'aire d'un couloir rectangulaire de 25 unités sur 5 unités"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-2",
+    "total": 10,
+    "titre": "Vecteurs : coordonnées, norme, colinéarité et parallélogramme",
+    "chapitre": "Vecteurs",
+    "date": "2026-12-13",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "redaction",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère, A(2 ; −1) et B(5 ; 3). Calcule les coordonnées du vecteur AB.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Les vecteurs u(−2 ; 5) et v(4 ; −1) sont donnés. Quelle est l'ordonnée du vecteur u + v ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Calcule la norme du vecteur w(5 ; −12).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Les vecteurs u(3 ; −2) et v(−9 ; 6) sont-ils colinéaires ? Justifie avec le déterminant.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Dans un repère, A(−1 ; 2), B(3 ; 1) et C(4 ; 5). Détermine les coordonnées du point D pour que ABCD soit un parallélogramme. Justifie par une égalité de vecteurs.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Dans un repère, A(1 ; 2), B(3 ; 5) et C(7 ; 11).</p><p>a) Les points A, B et C sont-ils alignés ? Justifie.</p><p>b) Le point M a pour coordonnées (5 ; t). Détermine t pour que A, B et M soient alignés.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Astronomie",
+      "enonce": "<p>À la question 6, tu as vérifié l'alignement de points grâce à la colinéarité de deux vecteurs. Dans laquelle de ces situations est-ce l'alignement qui compte ?</p>",
+      "choix": [
+       "Pour prévoir une éclipse totale de Soleil, une astronome vérifie que le Soleil, la Lune et la Terre sont alignés",
+       "Un ingénieur calcule la distance parcourue par une sonde entre deux positions repérées par leurs coordonnées",
+       "Un pilote combine deux poussées de directions différentes pour obtenir la poussée totale de l'engin",
+       "Un technicien calcule la moyenne des températures relevées sur un satellite pendant une semaine"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-3",
+    "total": 10,
+    "titre": "Géométrie repérée : milieu, distance, droites et nature d'un quadrilatère",
+    "chapitre": "Géométrie repérée",
+    "date": "2026-12-13",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "redaction",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère, A(−3 ; 4) et B(5 ; −2). Calcule les coordonnées du milieu de [AB].</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère orthonormé, A(1 ; 2) et B(6 ; 14). Calcule la distance AB.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>a) Donne l'équation réduite de la droite de coefficient directeur 2 qui passe par le point de coordonnées (0 ; −4).</p><p>b) Le point E(3 ; 2) appartient-il à cette droite ? Justifie.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>Dans un repère, A(1 ; 3) et B(4 ; 9). Détermine l'équation réduite de la droite (AB).</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Dans un repère orthonormé, A(−2 ; 1), B(2 ; 3) et C(0 ; 7). Calcule AB, BC et AC, puis détermine la nature du triangle ABC.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Avec les points A, B et C de la question 5 :</p><p>a) Calcule les coordonnées du milieu de [AC].</p><p>b) Déduis-en les coordonnées du point D tel que ABCD soit un parallélogramme.</p><p>c) Le quadrilatère ABCD est-il un carré ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Aviation et drones",
+      "enonce": "<p>À la question 2 ou à la question 5, tu as calculé une distance avec la formule √((x_B − x_A)² + (y_B − y_A)²). Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un contrôleur cherche le point de rendez-vous situé à mi-chemin entre deux avions repérés par leurs coordonnées",
+       "Un technicien calcule la pente d'une piste à partir des altitudes de ses deux extrémités",
+       "Un pilote convertit une vitesse de 540 km/h en mètres par seconde",
+       "Un opérateur de drone, dont la base et la cible sont repérées dans un repère orthonormé, calcule la longueur du trajet en ligne droite"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-13-lot-4",
+    "total": 10,
+    "titre": "Variations et extremums : tableau, équation et forme canonique",
+    "chapitre": "Variations et extremums",
+    "date": "2026-12-13",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>La fonction f définie sur ℝ par f(x) = 5 − 3x est :</p>",
+      "choix": [
+       "croissante sur ℝ",
+       "décroissante sur ℝ",
+       "constante sur ℝ",
+       "ni croissante ni décroissante sur ℝ"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une fonction f est croissante sur [−2 ; 3] et décroissante sur [3 ; 7], avec f(−2) = 1, f(3) = 6 et f(7) = −4. Quel est le maximum de f sur [−2 ; 7] ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Avec la même fonction f (croissante sur [−2 ; 3], décroissante sur [3 ; 7], f(−2) = 1, f(3) = 6, f(7) = −4), combien l'équation f(x) = 0 a-t-elle de solutions sur [−2 ; 7] ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>Soit f la fonction définie sur ℝ par f(x) = (x − 3)² + 2. Montre que f admet un minimum sur ℝ, donne sa valeur et la valeur de x en laquelle il est atteint.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Soit g la fonction définie sur ℝ par g(x) = x² − 4x + 7.</p><p>a) Montre que g(x) = (x − 2)² + 3.</p><p>b) Déduis-en le minimum de g sur ℝ et la valeur de x en laquelle il est atteint.</p><p>c) L'équation g(x) = 2 a-t-elle des solutions ? Justifie.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Un éleveur dispose de 40 m de clôture pour entourer un enclos rectangulaire. Il note x la longueur d'un côté, en m (0 ≤ x ≤ 20). L'aire de l'enclos est A(x) = x(20 − x).</p><p>a) Montre que A(x) = 100 − (x − 10)².</p><p>b) Déduis-en la valeur de x pour laquelle l'aire est maximale et donne cette aire maximale.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Économie et gestion",
+      "enonce": "<p>À la question 6, tu as cherché le maximum d'une fonction qui croît puis décroît. Dans laquelle de ces situations cherche-t-on un tel maximum ?</p>",
+      "choix": [
+       "Une commerçante applique une réduction de 20 % sur un article à 45 € et calcule le nouveau prix",
+       "Une entreprise cherche la quantité à produire qui rend son bénéfice maximal, ce bénéfice augmentant puis diminuant avec la quantité produite",
+       "Un boulanger calcule le prix de 12 pains sachant que 4 pains coûtent 5 €",
+       "Un comptable calcule la distance entre deux agences repérées par leurs coordonnées"
+      ]
+     }
+    ]
+   },
    {
     "id": "2026-12-06-lot-1",
     "total": 10,
@@ -8812,20 +9406,20 @@ window.EVAL_NOTES = {
 };
 window.EVAL_ELEVES = {"2026-2027":{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}};
 window.EVAL_KPI = {
-  "genereLe": "2026-12-06T12:50:34.574Z",
+  "genereLe": "2026-12-13T17:22:39.840Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 47,
-        "ouvertes": 32,
+        "total": 51,
+        "ouvertes": 36,
         "enAttente": 1,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 49,
-        "ouvertes": 38,
+        "total": 53,
+        "ouvertes": 42,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

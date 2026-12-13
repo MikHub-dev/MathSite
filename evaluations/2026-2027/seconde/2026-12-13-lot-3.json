@@ -1,0 +1,71 @@
+{
+  "titre": "Géométrie repérée : milieu, distance, droites et nature d'un quadrilatère",
+  "chapitre": "Géométrie repérée",
+  "date": "2026-12-13",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "redaction",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère, A(−3 ; 4) et B(5 ; −2). Calcule les coordonnées du milieu de [AB].</p>"
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère orthonormé, A(1 ; 2) et B(6 ; 14). Calcule la distance AB.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>a) Donne l'équation réduite de la droite de coefficient directeur 2 qui passe par le point de coordonnées (0 ; −4).</p><p>b) Le point E(3 ; 2) appartient-il à cette droite ? Justifie.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>Dans un repère, A(1 ; 3) et B(4 ; 9). Détermine l'équation réduite de la droite (AB).</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Dans un repère orthonormé, A(−2 ; 1), B(2 ; 3) et C(0 ; 7). Calcule AB, BC et AC, puis détermine la nature du triangle ABC.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Avec les points A, B et C de la question 5 :</p><p>a) Calcule les coordonnées du milieu de [AC].</p><p>b) Déduis-en les coordonnées du point D tel que ABCD soit un parallélogramme.</p><p>c) Le quadrilatère ABCD est-il un carré ? Justifie.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Aviation et drones",
+      "enonce": "<p>À la question 2 ou à la question 5, tu as calculé une distance avec la formule √((x_B − x_A)² + (y_B − y_A)²). Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Un contrôleur cherche le point de rendez-vous situé à mi-chemin entre deux avions repérés par leurs coordonnées",
+        "Un technicien calcule la pente d'une piste à partir des altitudes de ses deux extrémités",
+        "Un pilote convertit une vitesse de 540 km/h en mètres par seconde",
+        "Un opérateur de drone, dont la base et la cible sont repérées dans un repère orthonormé, calcule la longueur du trajet en ligne droite"
+      ]
+    }
+  ]
+}

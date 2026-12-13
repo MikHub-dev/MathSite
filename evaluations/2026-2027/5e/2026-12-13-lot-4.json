@@ -1,0 +1,63 @@
+{
+  "titre": "Proportionnalité : tableau, coefficient, échelle et vitesse",
+  "chapitre": "Proportionnalité",
+  "date": "2026-12-13",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule 20 % de 80.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un tableau de proportionnalité, 4 correspond à 14. À quel nombre correspond 6 ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>5 kg de pommes coûtent 8,75 €. Combien coûtent 12 kg de pommes, au même prix au kilo ? Donne la réponse en euros.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Le tableau ci-dessous est-il un tableau de proportionnalité ? Justifie.</p><p><table><tr><td>Quantité</td><td>2</td><td>6</td><td>10</td></tr><tr><td>Prix (en €)</td><td>9</td><td>27</td><td>44</td></tr></table></p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 4,
+      "enonce": "<p>Sur une carte à l'échelle 1/50 000, deux villages sont séparés de 7,2 cm.</p><p>a) Quelle est la distance réelle entre les deux villages, en km ? Justifie les conversions.</p><p>b) Un randonneur marche à 4,5 km/h, vitesse constante. Combien de temps met-il pour aller d'un village à l'autre, en minutes ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Astronomie",
+      "enonce": "<p>À la question 5, tu as utilisé une échelle : distance réelle = distance sur la carte × dénominateur de l'échelle. Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Un guide d'observatoire constate que 12 des 40 nuits du mois étaient nuageuses et calcule le pourcentage de nuits nuageuses",
+        "Un astronome additionne trois observations de 45 minutes chacune pour obtenir le temps total d'observation",
+        "Un animateur de planétarium construit une maquette où 1 cm représente 5 000 km et calcule la distance sur la maquette entre deux astéroïdes distants de 250 000 km",
+        "Un observatoire propose un tarif de 8 € ou de 6 € et on calcule la différence de prix"
+      ]
+    }
+  ]
+}

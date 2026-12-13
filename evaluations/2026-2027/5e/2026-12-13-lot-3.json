@@ -1,0 +1,75 @@
+{
+  "titre": "Probabilités : issues, événements et fréquence",
+  "chapitre": "Probabilités",
+  "date": "2026-12-13",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On lance un dé équilibré à six faces. L'événement « obtenir un nombre inférieur à 7 » est :</p>",
+      "choix": [
+        "impossible",
+        "certain",
+        "peu probable",
+        "de probabilité 1/2"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une roue de loterie est partagée en 5 secteurs identiques, numérotés de 1 à 5. On la fait tourner. Quelle est la probabilité d'obtenir le 4 ? Donne la réponse sous forme de fraction.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Une urne contient 5 boules jaunes, 3 boules bleues et 7 boules vertes. On tire une boule au hasard. Quelle est la probabilité de ne pas tirer une boule verte ? Donne la réponse sous forme de fraction.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un sac contient 12 jetons numérotés de 1 à 12. On tire un jeton au hasard. Quelle est la probabilité d'obtenir un multiple de 4 ?</p>",
+      "choix": [
+        "1/12",
+        "1/4",
+        "1/3",
+        "1/2"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Léa lance 250 fois une pièce de monnaie équilibrée et obtient 138 fois « pile ».</p><p>a) Calcule la fréquence d'apparition de « pile ». Donne le résultat sous forme décimale.</p><p>b) Compare-la à la probabilité d'obtenir « pile » et explique l'écart.</p><p>c) On lance maintenant deux pièces équilibrées. Liste toutes les issues, puis donne la probabilité d'obtenir exactement un « pile ».</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Biologie et santé",
+      "enonce": "<p>À la question 5, tu as comparé une fréquence observée sur de nombreux essais à une probabilité. Dans laquelle de ces situations utilise-t-on une fréquence observée pour estimer une probabilité ?</p>",
+      "choix": [
+        "Une étudiante tire au hasard un jeton dans une boîte contenant 2 jetons verts et 8 jaunes et calcule la probabilité d'en tirer un vert, sans rien expérimenter",
+        "Un infirmier relève les températures d'un patient pendant une semaine et calcule leur étendue",
+        "Un pharmacien calcule le prix de 12 boîtes de pansements sachant que 4 boîtes coûtent 18 €",
+        "Un laboratoire teste un traitement sur 20 000 personnes, observe la fréquence d'effets secondaires et s'en sert pour estimer la probabilité d'en avoir un"
+      ]
+    }
+  ]
+}

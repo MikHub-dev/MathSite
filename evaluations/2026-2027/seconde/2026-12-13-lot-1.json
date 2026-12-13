@@ -1,0 +1,77 @@
+{
+  "titre": "Calcul littéral : développer, factoriser et démontrer",
+  "chapitre": "Calcul littéral",
+  "date": "2026-12-13",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "redaction",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Développe et réduis : A = 4(x − 3) + 2x.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est la forme développée de (x + 5)² ?</p>",
+      "choix": [
+        "x² + 25",
+        "x² + 10x + 25",
+        "x² + 5x + 25",
+        "x² + 10x + 10"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Factorise : B = 9x² − 16.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>Développe et réduis : C = (3x − 2)(x + 5).</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>On considère A(x) = (x − 2)(3x + 1) − (x − 2)(x + 5).</p><p>a) Factorise A(x) en faisant apparaître le facteur commun.</p><p>b) Résous l'équation A(x) = 0.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Démontre que, pour tout entier n, le nombre (n + 3)² − (n − 1)² est un multiple de 8.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Jeux vidéo",
+      "enonce": "<p>À la question 3 ou à la question 6, tu as utilisé l'identité a² − b² = (a − b)(a + b). Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+        "Un développeur agrandit chaque côté d'une zone carrée de 12 unités en ajoutant 3 unités, et calcule l'aire du nouveau carré (12 + 3)²",
+        "Un développeur calcule le périmètre d'une arène rectangulaire de 12 unités sur 5 unités",
+        "Un développeur calcule l'aire d'une zone carrée de côté 25 unités privée d'un carré central de côté 5 unités, en écrivant 25² − 5² = (25 − 5)(25 + 5)",
+        "Un développeur calcule l'aire d'un couloir rectangulaire de 25 unités sur 5 unités"
+      ]
+    }
+  ]
+}
