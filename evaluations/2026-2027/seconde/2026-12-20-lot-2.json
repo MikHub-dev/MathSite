@@ -1,0 +1,77 @@
+{
+  "titre": "Équations et inéquations : produit nul, tarifs et mise en équation",
+  "chapitre": "Équations et inéquations",
+  "date": "2026-12-20",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Résous l'équation 3x + 7 = 22. Quelle est la solution ?</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est l'ensemble des solutions de l'inéquation 2x − 5 < 3 ?</p>",
+      "choix": [
+        "x < 4",
+        "x > 4",
+        "x < 1",
+        "x < 8"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On résout l'équation (x − 3)(2x + 8) = 0. Quelle est la somme de ses solutions ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Résous l'inéquation −3x + 5 ≥ 14 et écris l'ensemble des solutions sous forme d'intervalle.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une salle de sport propose deux formules : la formule A coûte 4,50 € la séance, sans abonnement ; la formule B demande un abonnement de 36 € puis coûte 2,50 € la séance.</p><p>a) Exprime en fonction du nombre x de séances le prix de chaque formule.</p><p>b) Résous l'inéquation correspondante et conclus : à partir de combien de séances la formule B est-elle strictement moins chère ?</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>On augmente de 3 cm le côté d'un carré. L'aire du nouveau carré dépasse de 45 cm² celle du carré de départ.</p><p>a) Traduis le problème par une équation en notant x la longueur initiale du côté.</p><p>b) Résous-la et donne le côté du carré de départ.</p><p>c) Vérifie ton résultat.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mobilité électrique",
+      "enonce": "<p>À la question 5, tu as comparé deux tarifs en résolvant une inéquation. Dans laquelle de ces situations résout-on une inéquation du même type ?</p>",
+      "choix": [
+        "Une borne A fait payer 0,40 € le kWh ; une borne B demande un abonnement de 10 € puis 0,25 € le kWh : à partir de combien de kWh la borne B est-elle plus avantageuse ?",
+        "Une recharge de 30 kWh coûte 0,40 € le kWh : on calcule le prix total de la recharge",
+        "Le prix d'une recharge augmente de 5 % puis diminue de 5 % : on calcule l'évolution globale",
+        "Une conductrice calcule la consommation moyenne de sa voiture sur trois trajets"
+      ]
+    }
+  ]
+}

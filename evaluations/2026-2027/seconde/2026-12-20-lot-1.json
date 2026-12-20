@@ -1,0 +1,71 @@
+{
+  "titre": "Probabilités : événement contraire, réunion, cartes, arbre et tableau",
+  "chapitre": "Probabilités",
+  "date": "2026-12-20",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit A un événement tel que P(A) = 0,28. Calcule la probabilité de l'événement contraire de A.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir un multiple de 3 ? Donne le résultat sous forme de fraction irréductible.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soient A et B deux événements tels que P(A) = 0,6, P(B) = 0,3 et P(A ∩ B) = 0,15. Calcule P(A ∪ B).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>On tire une carte au hasard dans un jeu de 52 cartes. Calcule P(roi), P(trèfle), puis P(roi ou trèfle). Donne les résultats sous forme de fractions irréductibles.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une urne contient 3 boules rouges et 2 boules vertes. On tire une boule, on note sa couleur, on la remet, puis on tire une seconde boule.</p><p>Construis un arbre pondéré et calcule la probabilité d'obtenir deux boules de la même couleur.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Dans un groupe de 120 élèves de seconde, 70 pratiquent un sport, 45 jouent d'un instrument de musique et 20 font les deux. On choisit un élève au hasard.</p><p>a) Calcule la probabilité qu'il pratique un sport, puis celle qu'il fasse les deux activités.</p><p>b) Calcule la probabilité qu'il pratique au moins une des deux activités.</p><p>c) En déduire la probabilité qu'il ne pratique aucune des deux. Donne les résultats sous forme de fractions irréductibles.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Assurance et risques",
+      "enonce": "<p>À la question 6, tu as utilisé P(A ∪ B) = P(A) + P(B) − P(A ∩ B), où les éléments communs ne sont comptés qu'une seule fois. Dans laquelle de ces situations faut-il compter une seule fois les éléments communs ?</p>",
+      "choix": [
+        "Un assureur sait qu'un client a 3 % de risque de sinistre dans l'année et veut calculer la probabilité qu'il n'en ait aucun",
+        "Un assureur étudie deux sinistres indépendants successifs et veut calculer la probabilité qu'ils se produisent tous les deux, à l'aide d'un arbre",
+        "Un assureur a 300 clients couverts contre le vol, 200 contre l'incendie, dont 80 pour les deux, et cherche combien ont au moins une de ces garanties",
+        "Un assureur calcule le coût moyen des sinistres de l'année"
+      ]
+    }
+  ]
+}

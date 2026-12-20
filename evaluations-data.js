@@ -4,6 +4,308 @@ window.EVALUATIONS = {
  "2026-2027": {
   "5e": [
    {
+    "id": "2026-12-20-lot-1",
+    "total": 10,
+    "titre": "Priorités opératoires : parenthèses et calcul en une ligne",
+    "chapitre": "Calcul et priorités opératoires",
+    "date": "2026-12-20",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le résultat de 18 − 4 × 3 ?</p>",
+      "choix": [
+       "42",
+       "6",
+       "54",
+       "30"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Calcule : (15 − 6) × 4.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule : 7 + 2 × (9 − 4) ÷ 5.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Place des parenthèses pour que l'égalité soit vraie : 8 + 5 × 2 − 3 = 23.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 4,
+      "enonce": "<p>Léa achète 4 stylos à 1,50 € l'un et 3 cahiers à 2,20 € l'un. Elle paie avec un billet de 20 €.</p><p>a) Écris en une seule ligne un calcul donnant la monnaie qui lui est rendue.</p><p>b) Effectue ce calcul en détaillant les étapes.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Boulangerie et commerce",
+      "enonce": "<p>À la question 5, tu as écrit un calcul en une ligne où des parenthèses sont indispensables pour obtenir la monnaie rendue. Dans laquelle de ces situations des parenthèses sont-elles nécessaires pour que le calcul soit juste ?</p>",
+      "choix": [
+       "Un boulanger vend 6 croissants à 1,10 € l'un : on calcule 6 × 1,10",
+       "Un client paie avec un billet de 15 € deux baguettes à 1,10 € l'une et trois pains à 1,40 € l'un : on calcule la monnaie rendue",
+       "Un client achète 3 pains à 1,40 € l'un et une baguette à 1,10 € : on calcule le prix total",
+       "Un boulanger vend 5 viennoiseries à 1,20 € l'une : on calcule 5 × 1,20"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-2",
+    "total": 10,
+    "titre": "Fractions : égalité, simplification, comparaison et addition",
+    "chapitre": "Fractions",
+    "date": "2026-12-20",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est la valeur manquante dans l'égalité 2/5 = …/20 ?</p>",
+      "choix": [
+       "6",
+       "8",
+       "10",
+       "12"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Pour simplifier la fraction 24/36 au maximum, par quel nombre faut-il diviser le numérateur et le dénominateur ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Quelle est la plus grande de ces quatre fractions ?</p>",
+      "choix": [
+       "3/4",
+       "5/8",
+       "7/12",
+       "2/3"
+      ]
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On calcule 5/6 + 7/12 en écrivant le résultat avec le dénominateur 12. Quel est le numérateur du résultat ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 4,
+      "enonce": "<p>Dans un club de sport, 2/5 des membres pratiquent le football, 1/4 pratiquent le basket et tous les autres pratiquent le handball. Chaque membre pratique un seul sport.</p><p>a) Quelle fraction des membres pratique le handball ? Justifie.</p><p>b) Le club compte 80 membres. Combien pratiquent le handball ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mode et couture",
+      "enonce": "<p>À la question 5, tu as obtenu la part restante en retranchant à 1 la somme des fractions déjà utilisées. Dans laquelle de ces situations fait-on le même type de calcul ?</p>",
+      "choix": [
+       "Une couturière veut savoir laquelle de deux longueurs de ruban, 2/3 de mètre ou 3/5 de mètre, est la plus grande",
+       "Une couturière paie 3 mètres de tissu à 12 € le mètre : on calcule le prix total",
+       "Dans une pièce de tissu, une couturière utilise 1/3 de la pièce pour une jupe et 1/4 pour une veste : on cherche la fraction de la pièce qui reste",
+       "Une couturière veut écrire la fraction 18/24 sous une forme plus simple"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-3",
+    "total": 10,
+    "titre": "Angles : triangles, angles supplémentaires et droites parallèles",
+    "chapitre": "Angles et parallélisme",
+    "date": "2026-12-20",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un triangle, deux angles mesurent 50° et 70°. Combien mesure le troisième angle ?</p>",
+      "choix": [
+       "50°",
+       "60°",
+       "70°",
+       "120°"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Deux angles sont supplémentaires. L'un mesure 115°. Combien mesure l'autre (en degrés) ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le triangle ABC est isocèle en A et l'angle en A mesure 40°. Combien mesure l'angle en B (en degrés) ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Deux droites parallèles sont coupées par une sécante. Un angle mesure 72°. Combien mesure l'angle alterne-interne qui lui est associé ?</p>",
+      "choix": [
+       "18°",
+       "72°",
+       "108°",
+       "288°"
+      ]
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 4,
+      "enonce": "<p>Dans le triangle ABC, l'angle en A mesure 54° et l'angle en B est le double de l'angle en C.</p><p>a) Calcule les mesures des angles en B et en C. Justifie.</p><p>b) Ce triangle est-il rectangle ? isocèle ? Justifie.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Randonnée et orientation",
+      "enonce": "<p>À la question 5, tu as utilisé le fait que la somme des angles d'un triangle est égale à 180°. Dans laquelle de ces situations l'utilise-t-on ?</p>",
+      "choix": [
+       "Un randonneur sait qu'un chemin rectiligne fait avec un sentier un angle de 125° et il cherche l'angle que fait le sentier de l'autre côté du chemin",
+       "Un randonneur mesure sur sa carte 6 cm entre deux sommets et veut connaître la distance réelle, sachant que 1 cm représente 500 m",
+       "Un randonneur calcule la moyenne de ses temps de marche sur quatre jours",
+       "Un randonneur trace sur sa carte un parcours triangulaire : il connaît deux angles de virage et cherche le troisième"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-4",
+    "total": 10,
+    "titre": "Périmètres et aires : triangle, parallélogramme, disque et figure composée",
+    "chapitre": "Périmètres et aires",
+    "date": "2026-12-20",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses. Pour les calculs avec le disque, prends π ≈ 3,14.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quelle est l'aire d'un triangle de base 8 cm et de hauteur correspondante 5 cm ?</p>",
+      "choix": [
+       "40 cm²",
+       "20 cm²",
+       "13 cm²",
+       "26 cm²"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 4,
+      "points": 1,
+      "enonce": "<p>Calcule le périmètre, en cm, d'un cercle de rayon 5 cm (π ≈ 3,14).</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un parallélogramme a une base de 12 cm et une hauteur correspondante de 7,5 cm. Quelle est son aire, en cm² ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Quelle est l'aire d'un disque de rayon 10 m (π ≈ 3,14) ?</p>",
+      "choix": [
+       "62,8 m²",
+       "314 m²",
+       "31,4 m²",
+       "3 140 m²"
+      ]
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 4,
+      "enonce": "<p>Un terrain est formé d'un rectangle de 20 m sur 12 m, prolongé, sur un des petits côtés, par un demi-disque dont le diamètre est ce petit côté (π ≈ 3,14).</p><p>a) Calcule l'aire exacte de ce terrain, puis arrondie au centième de m².</p><p>b) On y pose du gazon à 3 € le m². Quel est le coût du gazon, arrondi au centime ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Énergie solaire",
+      "enonce": "<p>À la question 4, tu as utilisé la formule de l'aire d'un disque A = π × r². Dans laquelle de ces situations s'en sert-on ?</p>",
+      "choix": [
+       "Un technicien calcule la surface d'un toit rectangulaire de 8 m sur 5 m pour y poser des panneaux",
+       "Un ingénieur calcule la surface captant la lumière d'un miroir circulaire de rayon 2 m",
+       "Un technicien calcule la longueur de câble nécessaire pour faire le tour d'un toit rectangulaire",
+       "Un ingénieur calcule la surface d'un panneau triangulaire de base 3 m et de hauteur 2 m"
+      ]
+     }
+    ]
+   },
+   {
     "id": "2026-12-13-lot-1",
     "total": 10,
     "titre": "Divisibilité : critères, diviseurs, multiples communs et partage",
@@ -3894,6 +4196,310 @@ window.EVALUATIONS = {
    }
   ],
   "seconde": [
+   {
+    "id": "2026-12-20-lot-1",
+    "total": 10,
+    "titre": "Probabilités : événement contraire, réunion, cartes, arbre et tableau",
+    "chapitre": "Probabilités",
+    "date": "2026-12-20",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit A un événement tel que P(A) = 0,28. Calcule la probabilité de l'événement contraire de A.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>On lance un dé équilibré à 6 faces. Quelle est la probabilité d'obtenir un multiple de 3 ? Donne le résultat sous forme de fraction irréductible.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soient A et B deux événements tels que P(A) = 0,6, P(B) = 0,3 et P(A ∩ B) = 0,15. Calcule P(A ∪ B).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>On tire une carte au hasard dans un jeu de 52 cartes. Calcule P(roi), P(trèfle), puis P(roi ou trèfle). Donne les résultats sous forme de fractions irréductibles.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une urne contient 3 boules rouges et 2 boules vertes. On tire une boule, on note sa couleur, on la remet, puis on tire une seconde boule.</p><p>Construis un arbre pondéré et calcule la probabilité d'obtenir deux boules de la même couleur.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Dans un groupe de 120 élèves de seconde, 70 pratiquent un sport, 45 jouent d'un instrument de musique et 20 font les deux. On choisit un élève au hasard.</p><p>a) Calcule la probabilité qu'il pratique un sport, puis celle qu'il fasse les deux activités.</p><p>b) Calcule la probabilité qu'il pratique au moins une des deux activités.</p><p>c) En déduire la probabilité qu'il ne pratique aucune des deux. Donne les résultats sous forme de fractions irréductibles.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Assurance et risques",
+      "enonce": "<p>À la question 6, tu as utilisé P(A ∪ B) = P(A) + P(B) − P(A ∩ B), où les éléments communs ne sont comptés qu'une seule fois. Dans laquelle de ces situations faut-il compter une seule fois les éléments communs ?</p>",
+      "choix": [
+       "Un assureur sait qu'un client a 3 % de risque de sinistre dans l'année et veut calculer la probabilité qu'il n'en ait aucun",
+       "Un assureur étudie deux sinistres indépendants successifs et veut calculer la probabilité qu'ils se produisent tous les deux, à l'aide d'un arbre",
+       "Un assureur a 300 clients couverts contre le vol, 200 contre l'incendie, dont 80 pour les deux, et cherche combien ont au moins une de ces garanties",
+       "Un assureur calcule le coût moyen des sinistres de l'année"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-2",
+    "total": 10,
+    "titre": "Équations et inéquations : produit nul, tarifs et mise en équation",
+    "chapitre": "Équations et inéquations",
+    "date": "2026-12-20",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Résous l'équation 3x + 7 = 22. Quelle est la solution ?</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est l'ensemble des solutions de l'inéquation 2x − 5 < 3 ?</p>",
+      "choix": [
+       "x < 4",
+       "x > 4",
+       "x < 1",
+       "x < 8"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>On résout l'équation (x − 3)(2x + 8) = 0. Quelle est la somme de ses solutions ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Résous l'inéquation −3x + 5 ≥ 14 et écris l'ensemble des solutions sous forme d'intervalle.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Une salle de sport propose deux formules : la formule A coûte 4,50 € la séance, sans abonnement ; la formule B demande un abonnement de 36 € puis coûte 2,50 € la séance.</p><p>a) Exprime en fonction du nombre x de séances le prix de chaque formule.</p><p>b) Résous l'inéquation correspondante et conclus : à partir de combien de séances la formule B est-elle strictement moins chère ?</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>On augmente de 3 cm le côté d'un carré. L'aire du nouveau carré dépasse de 45 cm² celle du carré de départ.</p><p>a) Traduis le problème par une équation en notant x la longueur initiale du côté.</p><p>b) Résous-la et donne le côté du carré de départ.</p><p>c) Vérifie ton résultat.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mobilité électrique",
+      "enonce": "<p>À la question 5, tu as comparé deux tarifs en résolvant une inéquation. Dans laquelle de ces situations résout-on une inéquation du même type ?</p>",
+      "choix": [
+       "Une borne A fait payer 0,40 € le kWh ; une borne B demande un abonnement de 10 € puis 0,25 € le kWh : à partir de combien de kWh la borne B est-elle plus avantageuse ?",
+       "Une recharge de 30 kWh coûte 0,40 € le kWh : on calcule le prix total de la recharge",
+       "Le prix d'une recharge augmente de 5 % puis diminue de 5 % : on calcule l'évolution globale",
+       "Une conductrice calcule la consommation moyenne de sa voiture sur trois trajets"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-3",
+    "total": 10,
+    "titre": "Puissances et racines carrées : calculs, écriture scientifique et radicaux",
+    "chapitre": "Puissances et racines carrées",
+    "date": "2026-12-20",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la valeur de 2³ × 2⁴.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Sous la forme a√2, √50 est égal à :</p>",
+      "choix": [
+       "25√2",
+       "5√2",
+       "10√2",
+       "2√5"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Calcule (3 × 10⁴) × (4 × 10⁻²) et donne le résultat en écriture décimale.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Écris A = √48 + √27 − √12 sous la forme a√3, où a est un entier. Détaille les étapes.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>La distance entre le Soleil et la Terre est d'environ 1,5 × 10⁸ km et la lumière se propage à environ 3 × 10⁵ km/s.</p><p>a) Calcule, en écriture scientifique, la durée en secondes que met la lumière du Soleil pour atteindre la Terre.</p><p>b) Convertis cette durée en minutes et secondes.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Un carré a pour aire 72 cm².</p><p>a) Montre que son côté mesure 6√2 cm.</p><p>b) Calcule la longueur exacte de sa diagonale.</p><p>c) Donne son périmètre exact, puis une valeur approchée au dixième de cm.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Communications spatiales",
+      "enonce": "<p>À la question 5, tu as utilisé t = d ÷ v avec des puissances de 10 pour calculer une durée de trajet. Dans laquelle de ces situations est-ce utile ?</p>",
+      "choix": [
+       "Une ingénieure connaît l'aire d'une paroi carrée d'une station et veut calculer la longueur de son côté",
+       "Une chercheuse étudie une population de bactéries dont le nombre est multiplié par 2 toutes les heures",
+       "Un technicien calcule la longueur de la diagonale d'un panneau solaire carré",
+       "Une équipe veut savoir combien de temps un signal radio, voyageant à 3 × 10⁵ km/s, met pour venir d'une sonde située à 2,25 × 10⁹ km de la Terre"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-20-lot-4",
+    "total": 10,
+    "titre": "Fonctions : image, antécédent, ensemble de définition et bénéfice",
+    "chapitre": "Fonctions : généralités",
+    "date": "2026-12-20",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit f la fonction définie par f(x) = 3x − 5. Calcule l'image de 4.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Soit g la fonction définie par g(x) = 2x + 1. Quel est l'antécédent de 9 par g ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Soit h la fonction définie par h(x) = x² − 3x + 2. Calcule l'image de −2.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Détermine l'ensemble de définition de chacune des fonctions suivantes :</p><p>a) u(x) = 5/(x − 4) ;</p><p>b) v(x) = √(x + 3).</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Un rectangle a un périmètre de 20 cm. On note x la longueur de sa largeur, en cm, et A(x) son aire, en cm².</p><p>a) Exprime la longueur en fonction de x, précise les valeurs possibles de x, puis écris A(x).</p><p>b) Calcule A(2) et A(8). Que remarques-tu ?</p><p>c) Le rectangle peut-il avoir une aire de 21 cm² ? Donne deux valeurs possibles de x.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Une entreprise fabrique x centaines d'objets (0 ≤ x ≤ 12). Son bénéfice, en milliers d'euros, est B(x) = −x² + 12x − 20.</p><p>a) Vérifie que B(x) = −(x − 2)(x − 10), puis détermine les antécédents de 0.</p><p>b) Montre que B(x) = 16 − (x − 6)².</p><p>c) En déduire que le nombre 20 n'a aucun antécédent par B.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Écologie et biodiversité",
+      "enonce": "<p>À la question 5, tu as cherché des antécédents : des valeurs de x pour lesquelles la fonction prend une valeur donnée. Dans laquelle de ces situations cherche-t-on un antécédent ?</p>",
+      "choix": [
+       "Un biologiste connaît le nombre d'années écoulées et veut calculer la taille de la population correspondante, donnée par une fonction du temps",
+       "Un biologiste modélise la taille d'une population par une fonction du temps et cherche à quel moment elle atteindra 500 individus",
+       "Un biologiste calcule la taille moyenne de 30 poissons pêchés",
+       "Un biologiste calcule le pourcentage d'augmentation d'une population entre deux années"
+      ]
+     }
+    ]
+   },
    {
     "id": "2026-12-13-lot-1",
     "total": 10,
@@ -9406,20 +10012,20 @@ window.EVAL_NOTES = {
 };
 window.EVAL_ELEVES = {"2026-2027":{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}};
 window.EVAL_KPI = {
-  "genereLe": "2026-12-13T18:47:12.483Z",
+  "genereLe": "2026-12-20T09:14:47.625Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 51,
-        "ouvertes": 36,
+        "total": 55,
+        "ouvertes": 40,
         "enAttente": 1,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 53,
-        "ouvertes": 42,
+        "total": 57,
+        "ouvertes": 46,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

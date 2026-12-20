@@ -1,0 +1,77 @@
+{
+  "titre": "Puissances et racines carrées : calculs, écriture scientifique et radicaux",
+  "chapitre": "Puissances et racines carrées",
+  "date": "2026-12-20",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la valeur de 2³ × 2⁴.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Sous la forme a√2, √50 est égal à :</p>",
+      "choix": [
+        "25√2",
+        "5√2",
+        "10√2",
+        "2√5"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Calcule (3 × 10⁴) × (4 × 10⁻²) et donne le résultat en écriture décimale.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Écris A = √48 + √27 − √12 sous la forme a√3, où a est un entier. Détaille les étapes.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>La distance entre le Soleil et la Terre est d'environ 1,5 × 10⁸ km et la lumière se propage à environ 3 × 10⁵ km/s.</p><p>a) Calcule, en écriture scientifique, la durée en secondes que met la lumière du Soleil pour atteindre la Terre.</p><p>b) Convertis cette durée en minutes et secondes.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Un carré a pour aire 72 cm².</p><p>a) Montre que son côté mesure 6√2 cm.</p><p>b) Calcule la longueur exacte de sa diagonale.</p><p>c) Donne son périmètre exact, puis une valeur approchée au dixième de cm.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Communications spatiales",
+      "enonce": "<p>À la question 5, tu as utilisé t = d ÷ v avec des puissances de 10 pour calculer une durée de trajet. Dans laquelle de ces situations est-ce utile ?</p>",
+      "choix": [
+        "Une ingénieure connaît l'aire d'une paroi carrée d'une station et veut calculer la longueur de son côté",
+        "Une chercheuse étudie une population de bactéries dont le nombre est multiplié par 2 toutes les heures",
+        "Un technicien calcule la longueur de la diagonale d'un panneau solaire carré",
+        "Une équipe veut savoir combien de temps un signal radio, voyageant à 3 × 10⁵ km/s, met pour venir d'une sonde située à 2,25 × 10⁹ km de la Terre"
+      ]
+    }
+  ]
+}
