@@ -1,0 +1,69 @@
+{
+  "titre": "Nombres relatifs : comparer, calculer et se repérer sur une droite graduée",
+  "chapitre": "Nombres relatifs",
+  "date": "2026-12-27",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces nombres ?</p>",
+      "choix": [
+        "−1",
+        "2",
+        "−9",
+        "−4"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule (−7) + (+12).</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule −8 − (−15) + (−6).</p>"
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Sur une droite graduée, le point A a pour abscisse −3,5 et le point B a pour abscisse 4,5. Quelle est la distance AB ?</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Dans un immeuble, les étages sont numérotés avec des nombres relatifs : −2 désigne le deuxième sous-sol. Léa part du −2, monte de 6 étages, descend de 11 étages, puis remonte de 3 étages.</p><p>a) Écris le calcul et donne l'étage où elle arrive.</p><p>b) Quel est l'étage le plus bas qu'elle a atteint ?</p><p>c) Marc part du 5e étage. De combien d'étages doit-il monter ou descendre pour arriver au même étage que Léa ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Météorologie",
+      "enonce": "<p>À la question 4, tu as calculé la distance entre deux points d'une droite graduée en comparant leurs abscisses relatives. Dans laquelle de ces situations calcule-t-on un écart de ce type ?</p>",
+      "choix": [
+        "Une météorologue calcule la température en fin de nuit après une baisse de 4 °C puis une hausse de 2 °C",
+        "Une météorologue calcule l'écart entre la température la plus basse (−18 °C) et la plus haute (7 °C) relevées dans l'année",
+        "Une météorologue calcule le volume d'eau tombée dans un pluviomètre cylindrique",
+        "Une météorologue convertit une durée de 150 minutes en heures"
+      ]
+    }
+  ]
+}

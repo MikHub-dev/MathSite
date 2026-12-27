@@ -4,6 +4,302 @@ window.EVALUATIONS = {
  "2026-2027": {
   "5e": [
    {
+    "id": "2026-12-27-lot-1",
+    "total": 10,
+    "titre": "Parallélogrammes : propriétés, angles et diagonales",
+    "chapitre": "Parallélogrammes",
+    "date": "2026-12-27",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>ABCD est un parallélogramme quelconque. Quelle propriété est toujours vraie ?</p>",
+      "choix": [
+       "Ses diagonales ont la même longueur",
+       "Ses diagonales se coupent en leur milieu",
+       "Ses diagonales sont perpendiculaires",
+       "Ses quatre côtés ont la même longueur"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>ABCD est un parallélogramme et son angle ∠DAB mesure 72°. Quelle est la mesure, en degrés, de l'angle ∠ABC ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le périmètre d'un parallélogramme EFGH est égal à 38 cm et EF = 11 cm. Quelle est la longueur FG, en cm ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un quadrilatère a ses diagonales qui se coupent en leur milieu et qui ont la même longueur. Ce quadrilatère est forcément :</p>",
+      "choix": [
+       "un losange",
+       "un rectangle",
+       "un carré",
+       "un trapèze"
+      ]
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Les diagonales [AC] et [BD] du quadrilatère ABCD se coupent en O. On a OA = OC = 4,5 cm et OB = OD = 3 cm.</p><p>a) Justifie que ABCD est un parallélogramme.</p><p>b) Donne les longueurs AC et BD.</p><p>c) On sait de plus que AB = 5 cm et BC = 6 cm. Calcule le périmètre de ABCD.</p><p>d) L'angle ∠ABC mesure 105°. Détermine les mesures des angles ∠BCD et ∠DAB en citant les propriétés utilisées.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mécanique et ingénierie",
+      "enonce": "<p>À la question 5, tu as utilisé le fait que les côtés opposés d'un parallélogramme sont parallèles et de même longueur. Dans laquelle de ces situations cette propriété est-elle essentielle ?</p>",
+      "choix": [
+       "Un mécanicien additionne les longueurs des côtés d'un cadre rectangulaire pour obtenir son périmètre",
+       "Un technicien calcule le volume d'un réservoir cylindrique",
+       "Le bras articulé d'une lampe d'architecte forme un parallélogramme : en le déplaçant, la tête de la lampe reste parallèle à sa position de départ",
+       "Un ingénieur calcule la moyenne des températures relevées sur un moteur"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-2",
+    "total": 10,
+    "titre": "Symétrie centrale : symétrique d'un point, longueurs et parallélogramme",
+    "chapitre": "Symétrie centrale",
+    "date": "2026-12-27",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une symétrie centrale conserve :</p>",
+      "choix": [
+       "les longueurs et les angles",
+       "les longueurs mais pas les angles",
+       "les angles mais pas les longueurs",
+       "ni les longueurs ni les angles"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère d'origine O, quelle est l'abscisse du symétrique de A(5 ; −2) par rapport à O ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un repère, on considère le point I(2 ; 1) et le point A(5 ; 4). Quelles sont les coordonnées du symétrique A' de A par rapport à I ?</p>",
+      "choix": [
+       "(−1 ; −2)",
+       "(−3 ; −3)",
+       "(7 ; 5)",
+       "(−5 ; −4)"
+      ]
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>ABCD est un parallélogramme de centre O. On a AC = 11 cm et BD = 7,6 cm. Calcule OA + OB, en cm.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>EFG est un triangle tel que EF = 4 cm, FG = 5 cm, EG = 6 cm et ∠EFG = 80°. Le point O est extérieur au triangle. E', F' et G' sont les symétriques respectifs de E, F et G par rapport à O.</p><p>a) Donne les longueurs E'F', F'G' et E'G', puis le périmètre du triangle E'F'G'. Justifie.</p><p>b) Quelle est la mesure de l'angle ∠E'F'G' ? Justifie.</p><p>c) Explique pourquoi le quadrilatère EFE'F' est un parallélogramme.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Jeux vidéo",
+      "enonce": "<p>À la question 3, tu as utilisé le fait que le centre O est le milieu de [AA'] pour trouver le symétrique A' d'un point A. Dans laquelle de ces situations cette idée sert-elle ?</p>",
+      "choix": [
+       "Un concepteur calcule la longueur d'un chemin en additionnant les côtés d'un polygone",
+       "Un développeur calcule le pourcentage de parties gagnées par un joueur",
+       "Un graphiste calcule le volume d'une boîte de jeu en forme de pavé",
+       "Dans un jeu, un objet qui sort par un côté de l'écran réapparaît à la position symétrique par rapport au centre de l'écran : s'il sort en (x ; y), il revient en (−x ; −y)"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-3",
+    "total": 10,
+    "titre": "Nombres relatifs : comparer, calculer et se repérer sur une droite graduée",
+    "chapitre": "Nombres relatifs",
+    "date": "2026-12-27",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le plus petit de ces nombres ?</p>",
+      "choix": [
+       "−1",
+       "2",
+       "−9",
+       "−4"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule (−7) + (+12).</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Calcule −8 − (−15) + (−6).</p>"
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Sur une droite graduée, le point A a pour abscisse −3,5 et le point B a pour abscisse 4,5. Quelle est la distance AB ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Dans un immeuble, les étages sont numérotés avec des nombres relatifs : −2 désigne le deuxième sous-sol. Léa part du −2, monte de 6 étages, descend de 11 étages, puis remonte de 3 étages.</p><p>a) Écris le calcul et donne l'étage où elle arrive.</p><p>b) Quel est l'étage le plus bas qu'elle a atteint ?</p><p>c) Marc part du 5e étage. De combien d'étages doit-il monter ou descendre pour arriver au même étage que Léa ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Météorologie",
+      "enonce": "<p>À la question 4, tu as calculé la distance entre deux points d'une droite graduée en comparant leurs abscisses relatives. Dans laquelle de ces situations calcule-t-on un écart de ce type ?</p>",
+      "choix": [
+       "Une météorologue calcule la température en fin de nuit après une baisse de 4 °C puis une hausse de 2 °C",
+       "Une météorologue calcule l'écart entre la température la plus basse (−18 °C) et la plus haute (7 °C) relevées dans l'année",
+       "Une météorologue calcule le volume d'eau tombée dans un pluviomètre cylindrique",
+       "Une météorologue convertit une durée de 150 minutes en heures"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-4",
+    "total": 10,
+    "titre": "Volumes : pavé droit, prisme droit, cylindre et conversions",
+    "chapitre": "Volumes",
+    "date": "2026-12-27",
+    "dureeMinutes": 30,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>1 litre est égal à :</p>",
+      "choix": [
+       "1 cm³",
+       "1 dm³",
+       "10 dm³",
+       "1 m³"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule, en cm³, le volume d'un pavé droit de longueur 5 cm, de largeur 4 cm et de hauteur 3 cm.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un prisme droit a pour base un triangle de base 6 cm et de hauteur correspondante 4 cm. La hauteur du prisme est 9 cm. Quel est son volume, en cm³ ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un aquarium a la forme d'un pavé droit de 80 cm de longueur, 35 cm de largeur et 40 cm de hauteur. Combien de litres d'eau peut-il contenir au maximum ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Un seau cylindrique a un rayon de 15 cm et une hauteur de 40 cm.</p><p>a) Calcule son volume exact en cm³, puis sa contenance en litres, arrondie au dixième.</p><p>b) Combien de seaux pleins faut-il verser pour remplir un bac de 100 litres ?</p><p>c) Le bac est un pavé droit dont la base mesure 80 cm sur 50 cm. Quelle est la hauteur d'eau lorsqu'il contient 100 litres ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Agriculture",
+      "enonce": "<p>À la question 5, tu as utilisé la formule du volume d'un cylindre V = π × r² × h. Dans laquelle de ces situations cette formule sert-elle ?</p>",
+      "choix": [
+       "Un agriculteur calcule la quantité d'eau que peut contenir sa cuve cylindrique",
+       "Un agriculteur calcule la contenance d'une caisse en forme de pavé droit en multipliant sa longueur, sa largeur et sa hauteur",
+       "Un agriculteur calcule la longueur de clôture autour d'un enclos circulaire",
+       "Un agriculteur calcule le prix de 12 kg de pommes de terre sachant que 5 kg coûtent 7,50 €"
+      ]
+     }
+    ]
+   },
+   {
     "id": "2026-12-20-lot-1",
     "total": 10,
     "titre": "Priorités opératoires : parenthèses et calcul en une ligne",
@@ -4196,6 +4492,316 @@ window.EVALUATIONS = {
    }
   ],
   "seconde": [
+   {
+    "id": "2026-12-27-lot-1",
+    "total": 10,
+    "titre": "Statistiques : moyenne, étendue, médiane, quartiles et effet d'une transformation",
+    "chapitre": "Statistiques",
+    "date": "2026-12-27",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la moyenne de la série : 6 ; 9 ; 12 ; 5 ; 8.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule l'étendue de la série : 12 ; 5 ; 18 ; 9 ; 7.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Détermine la médiane de la série : 12 ; 3 ; 20 ; 6 ; 9 ; 14 ; 5 ; 11.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>On considère la série ordonnée de 12 valeurs : 2 ; 3 ; 5 ; 6 ; 8 ; 9 ; 11 ; 12 ; 14 ; 15 ; 17 ; 20. Détermine le premier quartile Q₁, le troisième quartile Q₃ et l'écart interquartile, en expliquant ta méthode.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Dans une entreprise, les salaires mensuels ont pour moyenne 1 800 €, pour médiane 1 650 € et pour étendue 1 200 €.</p><p>a) Chaque salaire augmente de 120 €. Donne la nouvelle moyenne, la nouvelle médiane et la nouvelle étendue.</p><p>b) Au lieu de cela, chaque salaire augmente de 10 %. Donne la nouvelle moyenne, la nouvelle médiane et la nouvelle étendue.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Deux classes passent le même devoir. Notes de la classe A : 8 ; 9 ; 10 ; 10 ; 11 ; 11 ; 12 ; 12 ; 13 ; 14. Notes de la classe B : 4 ; 6 ; 8 ; 9 ; 11 ; 12 ; 13 ; 14 ; 16 ; 17.</p><p>a) Calcule la moyenne de chaque classe.</p><p>b) Détermine pour chaque classe la médiane, Q₁, Q₃ et l'écart interquartile.</p><p>c) Que peut-on dire de la dispersion des notes dans les deux classes ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Qualité de l'air",
+      "enonce": "<p>À la question 6, tu as comparé deux séries grâce à l'écart interquartile, qui mesure la dispersion sans se laisser influencer par les valeurs extrêmes. Dans laquelle de ces situations est-ce l'outil adapté ?</p>",
+      "choix": [
+       "Une association calcule le niveau moyen de pollution relevé par une station sur toute l'année",
+       "Une association calcule le pourcentage d'augmentation du nombre de jours pollués entre deux années",
+       "Une association compare la régularité du taux de pollution de deux villes, sans se laisser influencer par quelques pics exceptionnels",
+       "Une association calcule la probabilité qu'un jour tiré au hasard soit pollué"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-2",
+    "total": 10,
+    "titre": "Ensembles de nombres, intervalles et valeur absolue",
+    "chapitre": "Ensembles de nombres et intervalles",
+    "date": "2026-12-27",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Lequel de ces nombres n'est pas un nombre décimal ?</p>",
+      "choix": [
+       "0,25",
+       "3/4",
+       "−7",
+       "1/3"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule |3 − 8|.</p>"
+     },
+     {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>On pose I = [−3 ; 4[ et J = ]1 ; 7]. Détermine I ∩ J et I ∪ J sous forme d'intervalles.</p>"
+     },
+     {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Combien y a-t-il de nombres entiers relatifs dans l'intervalle [−4 ; 3[ ?</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Résous |x − 2| ≤ 3 et écris l'ensemble des solutions sous forme d'intervalle.</p><p>b) Résous |x + 1| > 4 et écris l'ensemble des solutions à l'aide d'intervalles.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Un four doit être réglé à 180 °C, avec une tolérance de 5 °C : une température t est acceptée si la distance entre t et 180 est au plus égale à 5.</p><p>a) Traduis cette condition par une inégalité avec une valeur absolue.</p><p>b) Écris l'ensemble des températures acceptées sous forme d'intervalle.</p><p>c) Parmi les mesures 178,2 ; 186 ; 174,9 et 183, lesquelles sont acceptées ?</p><p>d) Un second capteur n'accepte que les températures de l'intervalle [182 ; 190]. Quelles températures sont acceptées par les deux contrôles ?</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Santé et nutrition",
+      "enonce": "<p>À la question 6, tu as utilisé une condition du type |x − a| ≤ r : « x est à une distance de a d'au plus r ». Dans laquelle de ces situations cette condition intervient-elle ?</p>",
+      "choix": [
+       "Une diététicienne calcule la moyenne des masses de ses patients",
+       "Une diététicienne calcule le pourcentage d'augmentation de la masse d'un patient",
+       "Une diététicienne repère les patients de plus de 65 ans",
+       "Une diététicienne vérifie que la glycémie d'un patient reste à moins de 0,1 g/L de la valeur de référence 1 g/L"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-3",
+    "total": 10,
+    "titre": "Variations et extremums : tableau, nombre de solutions et forme canonique",
+    "chapitre": "Variations et extremums",
+    "date": "2026-12-27",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une fonction f est définie sur [−3 ; 5]. Elle est croissante sur [−3 ; 1] et décroissante sur [1 ; 5], avec f(−3) = −2, f(1) = 4 et f(5) = 0. Quel est le maximum de f sur [−3 ; 5] ?</p>",
+      "choix": [
+       "−2",
+       "0",
+       "4",
+       "1"
+      ]
+     },
+     {
+      "id": "q2",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Pour la même fonction f, que peut-on dire, sans calcul, de f(−2) et f(0) ?</p>",
+      "choix": [
+       "f(−2) < f(0)",
+       "f(−2) > f(0)",
+       "f(−2) = f(0)",
+       "on ne peut pas comparer"
+      ]
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Pour la même fonction f, quel est le minimum de f sur [−3 ; 5] ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Pour la même fonction f, détermine en justifiant le nombre de solutions de chacune des équations : f(x) = 2 ; f(x) = −1 ; f(x) = 5.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Soit g la fonction définie sur ℝ par g(x) = x² − 6x + 5.</p><p>a) Montre que g(x) = (x − 3)² − 4.</p><p>b) En déduis le minimum de g sur ℝ et la valeur de x pour laquelle il est atteint.</p><p>c) Dresse le tableau de variations de g.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Une entreprise fabrique x centaines d'objets, avec x ∈ [0 ; 10]. Son bénéfice, en milliers d'euros, est B(x) = −x² + 12x − 20.</p><p>a) Vérifie que B(x) = −(x − 6)² + 16.</p><p>b) En déduis le bénéfice maximal et le nombre d'objets à fabriquer pour l'obtenir.</p><p>c) Montre que B(x) = −(x − 2)(x − 10), puis détermine les valeurs de x pour lesquelles le bénéfice est positif ou nul.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mécanique et trajectoires",
+      "enonce": "<p>À la question 6, tu as trouvé le maximum d'une fonction grâce à son écriture −(x − a)² + b. Dans laquelle de ces situations cette méthode est-elle utile ?</p>",
+      "choix": [
+       "Un technicien calcule la moyenne des hauteurs d'un ballon relevées toutes les secondes",
+       "Un ingénieur cherche la hauteur maximale atteinte par un ballon dont la hauteur est modélisée par h(t) = −5(t − 1)² + 6",
+       "Un vendeur compare deux tarifs de location donnés par des fonctions affines",
+       "Un contrôleur calcule le pourcentage de ballons défectueux dans un lot"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "2026-12-27-lot-4",
+    "total": 10,
+    "titre": "Proportions et évolutions : pourcentages, coefficients, évolutions successives et réciproques",
+    "chapitre": "Proportions et évolutions",
+    "date": "2026-12-27",
+    "dureeMinutes": 45,
+    "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+    "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+    "questions": [
+     {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans une classe de 32 élèves, 12 sont des filles. Quel pourcentage de la classe représentent les filles ? Donne la réponse en pourcentage.</p>"
+     },
+     {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le coefficient multiplicateur associé à une hausse de 15 % ?</p>"
+     },
+     {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Après une baisse de 30 %, le prix d'un article est 56 €. Quel était son prix initial, en euros ?</p>"
+     },
+     {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Le prix d'un produit augmente de 25 %, puis diminue de 20 %. Calcule le taux d'évolution global et interprète le résultat.</p>"
+     },
+     {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Un prix subit une hausse de 25 %. Quelle baisse, en pourcentage, faut-il appliquer ensuite pour retrouver le prix initial ?</p><p>b) Même question pour une hausse de 40 %. Arrondis le résultat à 0,1 % près.</p>"
+     },
+     {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Le nombre d'abonnés d'une chaîne passe de 12 000 à 15 000 la première année, puis baisse de 10 % la seconde année.</p><p>a) Calcule le taux d'évolution de la première année.</p><p>b) Calcule le nombre d'abonnés à la fin de la seconde année.</p><p>c) Calcule le taux d'évolution global sur les deux années.</p><p>d) Quel taux annuel constant t aurait donné la même évolution globale ? Arrondis à 0,1 % près.</p>"
+     },
+     {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Réseaux sociaux",
+      "enonce": "<p>À la question 6, tu as obtenu une évolution globale en multipliant les coefficients multiplicateurs de deux évolutions successives. Dans laquelle de ces situations procède-t-on ainsi ?</p>",
+      "choix": [
+       "Un gérant de boutique en ligne multiplie les coefficients 1,2 et 0,9 pour connaître l'évolution globale de ses ventes après deux mois consécutifs",
+       "Un gérant de boutique en ligne calcule la médiane des ventes mensuelles de l'année",
+       "Un gérant de boutique en ligne trace la droite y = ax + b du tarif de livraison",
+       "Un gérant de boutique en ligne calcule le total des ventes de la semaine en additionnant les ventes de chaque jour"
+      ]
+     }
+    ]
+   },
    {
     "id": "2026-12-20-lot-1",
     "total": 10,
@@ -10012,20 +10618,20 @@ window.EVAL_NOTES = {
 };
 window.EVAL_ELEVES = {"2026-2027":{"5e":["489c1aecd78964bf6e285c1425430f40b6a14f6cc4ba1f9ffd2bc2f48b203a24"],"seconde":["8f29042f5b26a90537a0cec56715742c14a0e793fd534ed7b5478796565bc56f"]}};
 window.EVAL_KPI = {
-  "genereLe": "2026-12-20T09:53:06.534Z",
+  "genereLe": "2026-12-27T10:03:01.503Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 55,
-        "ouvertes": 40,
+        "total": 59,
+        "ouvertes": 44,
         "enAttente": 1,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 57,
-        "ouvertes": 46,
+        "total": 61,
+        "ouvertes": 50,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

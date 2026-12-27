@@ -1,0 +1,77 @@
+{
+  "titre": "Ensembles de nombres, intervalles et valeur absolue",
+  "chapitre": "Ensembles de nombres et intervalles",
+  "date": "2026-12-27",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Lequel de ces nombres n'est pas un nombre décimal ?</p>",
+      "choix": [
+        "0,25",
+        "3/4",
+        "−7",
+        "1/3"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule |3 − 8|.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 7,
+      "points": 2,
+      "enonce": "<p>On pose I = [−3 ; 4[ et J = ]1 ; 7]. Détermine I ∩ J et I ∪ J sous forme d'intervalles.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Combien y a-t-il de nombres entiers relatifs dans l'intervalle [−4 ; 3[ ?</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Résous |x − 2| ≤ 3 et écris l'ensemble des solutions sous forme d'intervalle.</p><p>b) Résous |x + 1| > 4 et écris l'ensemble des solutions à l'aide d'intervalles.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 2,
+      "enonce": "<p>Un four doit être réglé à 180 °C, avec une tolérance de 5 °C : une température t est acceptée si la distance entre t et 180 est au plus égale à 5.</p><p>a) Traduis cette condition par une inégalité avec une valeur absolue.</p><p>b) Écris l'ensemble des températures acceptées sous forme d'intervalle.</p><p>c) Parmi les mesures 178,2 ; 186 ; 174,9 et 183, lesquelles sont acceptées ?</p><p>d) Un second capteur n'accepte que les températures de l'intervalle [182 ; 190]. Quelles températures sont acceptées par les deux contrôles ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Santé et nutrition",
+      "enonce": "<p>À la question 6, tu as utilisé une condition du type |x − a| ≤ r : « x est à une distance de a d'au plus r ». Dans laquelle de ces situations cette condition intervient-elle ?</p>",
+      "choix": [
+        "Une diététicienne calcule la moyenne des masses de ses patients",
+        "Une diététicienne calcule le pourcentage d'augmentation de la masse d'un patient",
+        "Une diététicienne repère les patients de plus de 65 ans",
+        "Une diététicienne vérifie que la glycémie d'un patient reste à moins de 0,1 g/L de la valeur de référence 1 g/L"
+      ]
+    }
+  ]
+}

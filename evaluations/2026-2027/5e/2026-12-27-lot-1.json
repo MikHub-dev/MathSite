@@ -1,0 +1,75 @@
+{
+  "titre": "Parallélogrammes : propriétés, angles et diagonales",
+  "chapitre": "Parallélogrammes",
+  "date": "2026-12-27",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>ABCD est un parallélogramme quelconque. Quelle propriété est toujours vraie ?</p>",
+      "choix": [
+        "Ses diagonales ont la même longueur",
+        "Ses diagonales se coupent en leur milieu",
+        "Ses diagonales sont perpendiculaires",
+        "Ses quatre côtés ont la même longueur"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>ABCD est un parallélogramme et son angle ∠DAB mesure 72°. Quelle est la mesure, en degrés, de l'angle ∠ABC ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Le périmètre d'un parallélogramme EFGH est égal à 38 cm et EF = 11 cm. Quelle est la longueur FG, en cm ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un quadrilatère a ses diagonales qui se coupent en leur milieu et qui ont la même longueur. Ce quadrilatère est forcément :</p>",
+      "choix": [
+        "un losange",
+        "un rectangle",
+        "un carré",
+        "un trapèze"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Les diagonales [AC] et [BD] du quadrilatère ABCD se coupent en O. On a OA = OC = 4,5 cm et OB = OD = 3 cm.</p><p>a) Justifie que ABCD est un parallélogramme.</p><p>b) Donne les longueurs AC et BD.</p><p>c) On sait de plus que AB = 5 cm et BC = 6 cm. Calcule le périmètre de ABCD.</p><p>d) L'angle ∠ABC mesure 105°. Détermine les mesures des angles ∠BCD et ∠DAB en citant les propriétés utilisées.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Mécanique et ingénierie",
+      "enonce": "<p>À la question 5, tu as utilisé le fait que les côtés opposés d'un parallélogramme sont parallèles et de même longueur. Dans laquelle de ces situations cette propriété est-elle essentielle ?</p>",
+      "choix": [
+        "Un mécanicien additionne les longueurs des côtés d'un cadre rectangulaire pour obtenir son périmètre",
+        "Un technicien calcule le volume d'un réservoir cylindrique",
+        "Le bras articulé d'une lampe d'architecte forme un parallélogramme : en le déplaçant, la tête de la lampe reste parallèle à sa position de départ",
+        "Un ingénieur calcule la moyenne des températures relevées sur un moteur"
+      ]
+    }
+  ]
+}

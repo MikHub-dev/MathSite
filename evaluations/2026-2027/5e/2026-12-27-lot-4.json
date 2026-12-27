@@ -1,0 +1,69 @@
+{
+  "titre": "Volumes : pavé droit, prisme droit, cylindre et conversions",
+  "chapitre": "Volumes",
+  "date": "2026-12-27",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>1 litre est égal à :</p>",
+      "choix": [
+        "1 cm³",
+        "1 dm³",
+        "10 dm³",
+        "1 m³"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule, en cm³, le volume d'un pavé droit de longueur 5 cm, de largeur 4 cm et de hauteur 3 cm.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un prisme droit a pour base un triangle de base 6 cm et de hauteur correspondante 4 cm. La hauteur du prisme est 9 cm. Quel est son volume, en cm³ ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Un aquarium a la forme d'un pavé droit de 80 cm de longueur, 35 cm de largeur et 40 cm de hauteur. Combien de litres d'eau peut-il contenir au maximum ?</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>Un seau cylindrique a un rayon de 15 cm et une hauteur de 40 cm.</p><p>a) Calcule son volume exact en cm³, puis sa contenance en litres, arrondie au dixième.</p><p>b) Combien de seaux pleins faut-il verser pour remplir un bac de 100 litres ?</p><p>c) Le bac est un pavé droit dont la base mesure 80 cm sur 50 cm. Quelle est la hauteur d'eau lorsqu'il contient 100 litres ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Agriculture",
+      "enonce": "<p>À la question 5, tu as utilisé la formule du volume d'un cylindre V = π × r² × h. Dans laquelle de ces situations cette formule sert-elle ?</p>",
+      "choix": [
+        "Un agriculteur calcule la quantité d'eau que peut contenir sa cuve cylindrique",
+        "Un agriculteur calcule la contenance d'une caisse en forme de pavé droit en multipliant sa longueur, sa largeur et sa hauteur",
+        "Un agriculteur calcule la longueur de clôture autour d'un enclos circulaire",
+        "Un agriculteur calcule le prix de 12 kg de pommes de terre sachant que 5 kg coûtent 7,50 €"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "titre": "Symétrie centrale : symétrique d'un point, longueurs et parallélogramme",
+  "chapitre": "Symétrie centrale",
+  "date": "2026-12-27",
+  "dureeMinutes": 30,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "qcm",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Une symétrie centrale conserve :</p>",
+      "choix": [
+        "les longueurs et les angles",
+        "les longueurs mais pas les angles",
+        "les angles mais pas les longueurs",
+        "ni les longueurs ni les angles"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans un repère d'origine O, quelle est l'abscisse du symétrique de A(5 ; −2) par rapport à O ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "qcm",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>Dans un repère, on considère le point I(2 ; 1) et le point A(5 ; 4). Quelles sont les coordonnées du symétrique A' de A par rapport à I ?</p>",
+      "choix": [
+        "(−1 ; −2)",
+        "(−3 ; −3)",
+        "(7 ; 5)",
+        "(−5 ; −4)"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 5,
+      "points": 2,
+      "enonce": "<p>ABCD est un parallélogramme de centre O. On a AC = 11 cm et BD = 7,6 cm. Calcule OA + OB, en cm.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 14,
+      "points": 4,
+      "enonce": "<p>EFG est un triangle tel que EF = 4 cm, FG = 5 cm, EG = 6 cm et ∠EFG = 80°. Le point O est extérieur au triangle. E', F' et G' sont les symétriques respectifs de E, F et G par rapport à O.</p><p>a) Donne les longueurs E'F', F'G' et E'G', puis le périmètre du triangle E'F'G'. Justifie.</p><p>b) Quelle est la mesure de l'angle ∠E'F'G' ? Justifie.</p><p>c) Explique pourquoi le quadrilatère EFE'F' est un parallélogramme.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Jeux vidéo",
+      "enonce": "<p>À la question 3, tu as utilisé le fait que le centre O est le milieu de [AA'] pour trouver le symétrique A' d'un point A. Dans laquelle de ces situations cette idée sert-elle ?</p>",
+      "choix": [
+        "Un concepteur calcule la longueur d'un chemin en additionnant les côtés d'un polygone",
+        "Un développeur calcule le pourcentage de parties gagnées par un joueur",
+        "Un graphiste calcule le volume d'une boîte de jeu en forme de pavé",
+        "Dans un jeu, un objet qui sort par un côté de l'écran réapparaît à la position symétrique par rapport au centre de l'écran : s'il sort en (x ; y), il revient en (−x ; −y)"
+      ]
+    }
+  ]
+}

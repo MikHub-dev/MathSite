@@ -1,0 +1,71 @@
+{
+  "titre": "Proportions et évolutions : pourcentages, coefficients, évolutions successives et réciproques",
+  "chapitre": "Proportions et évolutions",
+  "date": "2026-12-27",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Dans une classe de 32 élèves, 12 sont des filles. Quel pourcentage de la classe représentent les filles ? Donne la réponse en pourcentage.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Quel est le coefficient multiplicateur associé à une hausse de 15 % ?</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Après une baisse de 30 %, le prix d'un article est 56 €. Quel était son prix initial, en euros ?</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>Le prix d'un produit augmente de 25 %, puis diminue de 20 %. Calcule le taux d'évolution global et interprète le résultat.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>a) Un prix subit une hausse de 25 %. Quelle baisse, en pourcentage, faut-il appliquer ensuite pour retrouver le prix initial ?</p><p>b) Même question pour une hausse de 40 %. Arrondis le résultat à 0,1 % près.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Le nombre d'abonnés d'une chaîne passe de 12 000 à 15 000 la première année, puis baisse de 10 % la seconde année.</p><p>a) Calcule le taux d'évolution de la première année.</p><p>b) Calcule le nombre d'abonnés à la fin de la seconde année.</p><p>c) Calcule le taux d'évolution global sur les deux années.</p><p>d) Quel taux annuel constant t aurait donné la même évolution globale ? Arrondis à 0,1 % près.</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Réseaux sociaux",
+      "enonce": "<p>À la question 6, tu as obtenu une évolution globale en multipliant les coefficients multiplicateurs de deux évolutions successives. Dans laquelle de ces situations procède-t-on ainsi ?</p>",
+      "choix": [
+        "Un gérant de boutique en ligne multiplie les coefficients 1,2 et 0,9 pour connaître l'évolution globale de ses ventes après deux mois consécutifs",
+        "Un gérant de boutique en ligne calcule la médiane des ventes mensuelles de l'année",
+        "Un gérant de boutique en ligne trace la droite y = ax + b du tarif de livraison",
+        "Un gérant de boutique en ligne calcule le total des ventes de la semaine en additionnant les ventes de chaque jour"
+      ]
+    }
+  ]
+}

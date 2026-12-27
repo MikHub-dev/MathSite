@@ -1,18 +1,18 @@
 {
-  "genereLe": "2026-12-20T09:53:06.534Z",
+  "genereLe": "2026-12-27T10:03:01.503Z",
   "annees": {
     "2026-2027": {
       "5e": {
-        "total": 55,
-        "ouvertes": 40,
+        "total": 59,
+        "ouvertes": 44,
         "enAttente": 1,
         "fermees": 14,
         "copiesCorrigees": 13,
         "moyenneSur20": 16.4
       },
       "seconde": {
-        "total": 57,
-        "ouvertes": 46,
+        "total": 61,
+        "ouvertes": 50,
         "enAttente": 0,
         "fermees": 11,
         "copiesCorrigees": 11,

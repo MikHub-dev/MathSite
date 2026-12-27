@@ -1,0 +1,71 @@
+{
+  "titre": "Statistiques : moyenne, étendue, médiane, quartiles et effet d'une transformation",
+  "chapitre": "Statistiques",
+  "date": "2026-12-27",
+  "dureeMinutes": 45,
+  "rappelMethode": "Pour des exercices de niveau 3, pensez à mettre le problème en contexte, justifiez les calculs surtout lorsque plusieurs notions sont combinées, rédigez correctement, citez des propriétés, montrez la cohérence de votre raisonnement.",
+  "consignes": "<p>Justifie soigneusement tes réponses : un résultat sans explication ne rapporte pas tous les points.</p>",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule la moyenne de la série : 6 ; 9 ; 12 ; 5 ; 8.</p>"
+    },
+    {
+      "id": "q2",
+      "type": "numerique",
+      "niveau": 1,
+      "tempsMinutes": 3,
+      "points": 1,
+      "enonce": "<p>Calcule l'étendue de la série : 12 ; 5 ; 18 ; 9 ; 7.</p>"
+    },
+    {
+      "id": "q3",
+      "type": "numerique",
+      "niveau": 2,
+      "tempsMinutes": 6,
+      "points": 2,
+      "enonce": "<p>Détermine la médiane de la série : 12 ; 3 ; 20 ; 6 ; 9 ; 14 ; 5 ; 11.</p>"
+    },
+    {
+      "id": "q4",
+      "type": "redaction",
+      "niveau": 2,
+      "tempsMinutes": 8,
+      "points": 2,
+      "enonce": "<p>On considère la série ordonnée de 12 valeurs : 2 ; 3 ; 5 ; 6 ; 8 ; 9 ; 11 ; 12 ; 14 ; 15 ; 17 ; 20. Détermine le premier quartile Q₁, le troisième quartile Q₃ et l'écart interquartile, en expliquant ta méthode.</p>"
+    },
+    {
+      "id": "q5",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 12,
+      "points": 2,
+      "enonce": "<p>Dans une entreprise, les salaires mensuels ont pour moyenne 1 800 €, pour médiane 1 650 € et pour étendue 1 200 €.</p><p>a) Chaque salaire augmente de 120 €. Donne la nouvelle moyenne, la nouvelle médiane et la nouvelle étendue.</p><p>b) Au lieu de cela, chaque salaire augmente de 10 %. Donne la nouvelle moyenne, la nouvelle médiane et la nouvelle étendue.</p>"
+    },
+    {
+      "id": "q6",
+      "type": "redaction",
+      "niveau": 3,
+      "tempsMinutes": 13,
+      "points": 2,
+      "enonce": "<p>Deux classes passent le même devoir. Notes de la classe A : 8 ; 9 ; 10 ; 10 ; 11 ; 11 ; 12 ; 12 ; 13 ; 14. Notes de la classe B : 4 ; 6 ; 8 ; 9 ; 11 ; 12 ; 13 ; 14 ; 16 ; 17.</p><p>a) Calcule la moyenne de chaque classe.</p><p>b) Détermine pour chaque classe la médiane, Q₁, Q₃ et l'écart interquartile.</p><p>c) Que peut-on dire de la dispersion des notes dans les deux classes ?</p>"
+    },
+    {
+      "id": "bonus",
+      "type": "qcm",
+      "bonus": true,
+      "domaine": "Qualité de l'air",
+      "enonce": "<p>À la question 6, tu as comparé deux séries grâce à l'écart interquartile, qui mesure la dispersion sans se laisser influencer par les valeurs extrêmes. Dans laquelle de ces situations est-ce l'outil adapté ?</p>",
+      "choix": [
+        "Une association calcule le niveau moyen de pollution relevé par une station sur toute l'année",
+        "Une association calcule le pourcentage d'augmentation du nombre de jours pollués entre deux années",
+        "Une association compare la régularité du taux de pollution de deux villes, sans se laisser influencer par quelques pics exceptionnels",
+        "Une association calcule la probabilité qu'un jour tiré au hasard soit pollué"
+      ]
+    }
+  ]
+}
