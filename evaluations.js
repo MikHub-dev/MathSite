@@ -302,6 +302,8 @@ async function loadEvaluationsPage(classe) {
         </label>
       </header>
 
+      <p class="eval-desactivee" role="status">Évaluations désactivées pour non-respect de la routine initiale (2 évaluations à faire par week-end).</p>
+
       <div class="eval-vignettes${actif ? " eval-vignettes--une" : ""}">
         ${actif ? evalEspaceHtml(annee, actif, empreinte) : EVAL_CLASSES.map(k => evalVignetteHtml(annee, k)).join("")}
       </div>
@@ -361,10 +363,8 @@ function evalVignetteHtml(annee, k) {
         ? `<button type="button" class="eval-btn" onclick="loadEvaluationsPage('${k.key}')">Ouvrir mon espace</button>`
         : `<label class="eval-vignette-code" for="eval-code-${k.key}">Mon code</label>
            <div class="eval-champ-ligne">
-             <input id="eval-code-${k.key}" class="eval-input" placeholder="Votre code ZF" autocomplete="off" spellcheck="false"
-                    onkeydown="if (event.key === 'Enter') evalEntrerCode('${k.key}')"
-                    oninput="document.getElementById('eval-code-erreur-${k.key}').textContent = ''">
-             <button type="button" class="eval-btn" onclick="evalEntrerCode('${k.key}')">Entrer</button>
+             <input id="eval-code-${k.key}" class="eval-input" placeholder="Votre code ZF" autocomplete="off" spellcheck="false" disabled>
+             <button type="button" class="eval-btn" disabled aria-disabled="true" title="Évaluations désactivées">Entrer</button>
            </div>
            <p class="eval-erreur" id="eval-code-erreur-${k.key}" role="alert"></p>`}
     </section>`;

@@ -264,6 +264,30 @@ textarea.eval-input { resize: vertical; line-height: 1.5; }
 .eval-btn:hover { background: #95b5ff; }
 .eval-btn:disabled { opacity: .55; cursor: wait; }
 
+/* Saisie du code désactivée : boutons « Entrer » grisés, non cliquables. */
+.eval-vignette .eval-btn:disabled,
+.eval-vignette .eval-btn:disabled:hover {
+  background: #3a3f4b;
+  border-color: #3a3f4b;
+  color: #8a909c;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.eval-vignette .eval-input:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.eval-desactivee {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--ev-rouge);
+  border-radius: 8px;
+  color: var(--ev-rouge);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .eval-btn--secondaire {
   background: transparent;
   color: var(--ev-bleu);
