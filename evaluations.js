@@ -360,7 +360,7 @@ function evalVignetteHtml(annee, k) {
       </div>
       <p class="eval-vignette-niveau">${k.niveau}, ${kpi ? kpi.total : liste.length} évaluation${pluriel(kpi ? kpi.total : liste.length)}${detail ? ` : ${detail}` : ""}</p>
       ${evalLireCode(k.key)
-        ? `<button type="button" class="eval-btn" onclick="loadEvaluationsPage('${k.key}')">Ouvrir mon espace</button>`
+        ? `<button type="button" class="eval-btn" onclick="loadEvaluationsPage('${k.key}')">Accéder à mon espace</button>`
         : `<label class="eval-vignette-code" for="eval-code-${k.key}">Mon code</label>
            <div class="eval-champ-ligne">
              <input id="eval-code-${k.key}" class="eval-input" placeholder="Votre code ZF" autocomplete="off" spellcheck="false" disabled>

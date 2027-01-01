@@ -8,11 +8,10 @@
 name: Agent évaluations
 
 on:
-  schedule:
-    # GitHub planifie en heure UTC, sans changement d'heure : deux horaires le dimanche, et le script
-    # de préparation ne travaille qu'à partir de 5 h à Paris (3 h UTC en été, 4 h UTC en hiver).
-    - cron: "0 3 * * 0"
-    - cron: "0 4 * * 0"
+  # Passage planifié du dimanche désactivé (création d'évaluations suspendue). Pour le reprendre, ajouter :
+  # schedule:
+  #   - cron: "0 3 * * 0"   # GitHub planifie en UTC ; le script ne travaille qu'à partir de 5 h à Paris
+  #   - cron: "0 4 * * 0"
   workflow_dispatch:
     inputs:
       mode:

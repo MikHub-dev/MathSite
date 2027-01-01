@@ -27,6 +27,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const CLASSES = ["5e", "seconde"];
+const CREATION_DESACTIVEE = true;
 const MARQUEUR = "<!-- mathsite:reponse-evaluation v1 -->";
 const MAX_GENERATIONS = 12;
 const HEURE_PASSAGE = 5;   // heure de Paris à partir de laquelle le passage planifié travaille
@@ -125,6 +126,15 @@ export async function preparer() {
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `niveaux=${niveaux}\n`);
   };
   if (!["hebdomadaire", "creation", "correction", "niveaux"].includes(mode)) throw new Error(`Mode inconnu : ${mode}`);
+
+  // Création de nouvelles évaluations désactivée : ni lot hebdomadaire, ni création à la demande.
+  // Pour la réactiver, passer CREATION_DESACTIVEE à false.
+  if (CREATION_DESACTIVEE && (mode === "hebdomadaire" || mode === "creation")) {
+    console.log(`Mode ${mode} : création d'évaluations désactivée, rien à faire.`);
+    ecrireSorties(false, false, false);
+    ecrireNiveaux(false);
+    return null;
+  }
 
   // Passage planifié trop tôt (3 h UTC en hiver = 4 h à Paris) : rien à faire.
   if (evenement === "schedule" && heureParis() < HEURE_PASSAGE) {
